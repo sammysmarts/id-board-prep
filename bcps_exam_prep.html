@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BCPS&reg; Daily Mastery &mdash; Pharmacotherapy Board Certification Prep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .flashcard-perspective { perspective: 1000px; }
+    .flashcard-inner {
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flashcard-inner.is-flipped { transform: rotateY(180deg); }
+    .flashcard-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back { transform: rotateY(180deg); }
+    .stem-highlight { background-color: #fef08a; padding: 0 2px; border-radius: 2px; cursor: pointer; }
+    .option-struck { text-decoration: line-through; opacity: 0.45; }
+    @media (max-width: 640px) {
+      .nav-label { font-size: 0.72rem; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="stethoscope" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-slate-900 tracking-tight truncate">BCPS&reg; Daily Mastery</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">BPS 2025+ &bull; ADA/GOLD 2026</span>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">SM-2 Spaced Repetition &bull; ABG/CrCl/EBM Lab &bull; BPS Simulator</p>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl" aria-label="Main navigation">
+        <button data-tab="hub" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition bg-white text-slate-900 shadow-sm">Daily Hub</button>
+        <button data-tab="practice" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition text-slate-600 hover:text-slate-900">Practice &amp; Exam</button>
+        <button data-tab="flashcards" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition text-slate-600 hover:text-slate-900">Flashcards</button>
+        <button data-tab="lab" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition text-slate-600 hover:text-slate-900">Clinical &amp; EBM Lab</button>
+        <button data-tab="resources" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition text-slate-600 hover:text-slate-900">Resources &amp; Strategy</button>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold" title="Daily study streak">
+          <i data-lucide="flame" class="w-4 h-4 text-amber-500"></i>
+          <span id="header-streak">0d</span>
+        </div>
+        <button id="btn-settings" class="p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition" title="Settings &amp; Data" aria-label="Settings">
+          <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div class="md:hidden border-t border-slate-100 bg-white px-2 py-1.5 flex justify-around">
+      <button data-tab="hub" class="tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-emerald-700 font-semibold nav-label">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Hub</span>
+      </button>
+      <button data-tab="practice" class="tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-500 nav-label">
+        <i data-lucide="check-square" class="w-4 h-4"></i><span>Practice</span>
+      </button>
+      <button data-tab="flashcards" class="tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-500 nav-label">
+        <i data-lucide="layers" class="w-4 h-4"></i><span>Cards</span>
+      </button>
+      <button data-tab="lab" class="tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-500 nav-label">
+        <i data-lucide="calculator" class="w-4 h-4"></i><span>Lab</span>
+      </button>
+      <button data-tab="resources" class="tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-500 nav-label">
+        <i data-lucide="book-open" class="w-4 h-4"></i><span>Strategy</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- ==================== TAB 1: DAILY HUB ==================== -->
+    <section id="view-hub" class="space-y-6">
+      <div class="bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-emerald-200 text-xs font-semibold">
+              BPS Pharmacotherapy &bull; 150 Items (125 Scored + 25 Pretest) &bull; 3h 45m &bull; Pass: 500/800
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Your Daily BCPS&reg; Readiness Engine</h1>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Built on the <strong class="text-white">BPS 2025+ BCPS Content Outline</strong> (65% Therapeutics, 25% Evidence/Education, 10% Systems/Pop Health), <strong class="text-white">ADA 2026</strong>, <strong class="text-white">GOLD 2026</strong>, and <strong class="text-white">ACC/AHA</strong> guidelines with Auto-Cover retrieval and forward-only pacing.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button id="btn-start-daily" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shadow-sm">
+                <i data-lucide="play" class="w-4 h-4"></i>
+                <span>Start Daily Adaptive Session (<span id="daily-queue-count">10</span> Qs)</span>
+              </button>
+              <button id="btn-start-bps" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition border border-white/15">
+                <i data-lucide="timer" class="w-4 h-4"></i>
+                BPS Forward-Only Sprint (90s/Q)
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+            <div class="bg-white/10 backdrop-blur rounded-xl p-3.5 border border-white/10 text-center">
+              <div class="text-xs text-slate-300 font-medium">Today's Goal</div>
+              <div class="text-2xl font-extrabold mt-1"><span id="stat-today">0</span><span class="text-sm font-normal text-slate-300">/<span id="stat-goal">15</span></span></div>
+              <div class="w-full bg-white/15 h-1.5 rounded-full mt-2 overflow-hidden">
+                <div id="goal-bar" class="bg-emerald-400 h-full rounded-full transition-all" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-xl p-3.5 border border-white/10 text-center">
+              <div class="text-xs text-slate-300 font-medium">Due Reviews</div>
+              <div id="stat-due" class="text-2xl font-extrabold mt-1 text-amber-300">0</div>
+              <div class="text-[11px] text-slate-300 mt-1">SM-2 Queue</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-xl p-3.5 border border-white/10 text-center">
+              <div class="text-xs text-slate-300 font-medium">Accuracy</div>
+              <div id="stat-accuracy" class="text-2xl font-extrabold mt-1 text-emerald-300">&mdash;</div>
+              <div class="text-[11px] text-slate-300 mt-1">Target &ge; 75%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="mb-4">
+            <h2 class="font-bold text-slate-900 text-lg">3-Domain Mastery vs. BPS Exam Weight</h2>
+            <p class="text-xs text-slate-500">Domain 1 (Patient-Centered Pharmacotherapy) is 65%, Domain 2 (Evidence &amp; Education) is 25%, and Domain 3 (Systems &amp; Population Health) is 10%.</p>
+          </div>
+          <div class="relative h-72">
+            <canvas id="domainChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-bold text-slate-900 text-lg">BPS Domains &mdash; Quick Drill</h2>
+              <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">36 Cases</span>
+            </div>
+            <div id="domain-cards-list" class="space-y-2.5"></div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-4 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Daily Study Routine</div>
+            <div class="space-y-1.5 text-sm">
+              <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50">
+                <span class="text-slate-700">1. SM-2 Clinical Flashcards</span>
+                <button id="quick-flashcards" class="text-xs font-semibold text-emerald-700 hover:underline">Open Cards &rarr;</button>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50">
+                <span class="text-slate-700">2. Auto-Cover Case Practice</span>
+                <button id="quick-practice" class="text-xs font-semibold text-emerald-700 hover:underline">Start Set &rarr;</button>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50">
+                <span class="text-slate-700">3. ABG, CrCl &amp; Biostats Lab</span>
+                <button id="quick-lab" class="text-xs font-semibold text-emerald-700 hover:underline">Open Lab &rarr;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PRACTICE & BPS SIMULATOR ==================== -->
+    <section id="view-practice" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="select-mode" class="text-xs font-semibold text-slate-500 uppercase">Mode</label>
+          <select id="select-mode" class="text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">
+            <option value="adaptive">Daily Adaptive Tutor (SM-2 + Interleaved)</option>
+            <option value="bps">BPS Forward-Only Simulator (90s/Q)</option>
+            <option value="domain">Focused Domain Drill</option>
+          </select>
+
+          <select id="select-domain" class="text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">
+            <option value="all">All 3 BPS Domains (Interleaved)</option>
+            <option value="1">Domain 1: Patient-Centered Pharmacotherapy (65%)</option>
+            <option value="2">Domain 2: Evidence to Practice &amp; Education (25%)</option>
+            <option value="3">Domain 3: Healthcare Systems &amp; Pop Health (10%)</option>
+          </select>
+
+          <select id="select-length" class="text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">
+            <option value="10">10 Questions</option>
+            <option value="15">15 Questions</option>
+            <option value="25">25 Questions</option>
+            <option value="all">Full Bank (36 Questions)</option>
+          </select>
+        </div>
+
+        <button id="btn-launch-session" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          New Session
+        </button>
+      </div>
+
+      <div id="bps-banner" class="hidden bg-slate-900 text-white rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 px-2.5 py-1 rounded-md border border-amber-400/30">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i> BPS Forward-Only Navigation
+          </span>
+          <span class="text-xs text-slate-300 hidden sm:inline">Cannot skip or return once confirmed. Target ~90s/item (150 Qs in 3h 45m).</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="text-xs text-slate-300">Pace: <span id="pace-readout" class="font-mono font-bold text-white">0s/q</span></div>
+          <div class="flex items-center gap-1.5 font-mono text-base font-bold text-emerald-300">
+            <i data-lucide="clock" class="w-4 h-4"></i>
+            <span id="timer-readout">15:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="question-container" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2">
+            <span id="q-progress-pill" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-bold">Question 1 of 10</span>
+            <span id="q-domain-pill" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-semibold">Domain 1</span>
+            <span id="q-topic-pill" class="px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-medium">Cardiology</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-auto-cover" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-emerald-500 bg-emerald-50 text-xs font-semibold text-emerald-800 transition" title="Automatically cover options on every new question so you predict first">
+              <i data-lucide="shield" class="w-3.5 h-3.5"></i> Auto-Cover: ON
+            </button>
+            <button id="btn-toggle-highlight" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-amber-50 transition">
+              <i data-lucide="highlighter" class="w-3.5 h-3.5"></i> Highlight Stem
+            </button>
+            <button id="btn-cover-options" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-100 transition">
+              <i data-lucide="eye-off" class="w-3.5 h-3.5"></i> Cover Options
+            </button>
+          </div>
+        </div>
+
+        <!-- 3-Step Test-Taking Coach Bar -->
+        <div id="coach-bar" class="bg-indigo-50/80 border border-indigo-200 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-indigo-950">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="font-bold text-indigo-800 uppercase tracking-wide">3-Step BPS Protocol:</span>
+            <span><strong>1.</strong> Highlight labs, comorbidities &amp; qualifiers</span>
+            <span><strong>2.</strong> Predict drug/stat before revealing</span>
+            <span><strong>3.</strong> Strikeout 2 distractors &amp; commit (&le;90s)</span>
+          </div>
+          <span id="live-q-pace" class="font-mono font-bold text-indigo-700">0s / 90s target</span>
+        </div>
+
+        <div id="q-stem" class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed whitespace-pre-line"></div>
+        <div id="q-options" class="space-y-2.5"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <div class="text-xs text-slate-500">Use <span class="font-semibold">Strikeout</span> to eliminate contraindicated or second-line regimens.</div>
+          <div class="flex items-center gap-2">
+            <button id="btn-submit-answer" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white font-semibold text-sm transition" disabled>Confirm Answer</button>
+            <button id="btn-next-question" class="hidden px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition">Next Question &rarr;</button>
+          </div>
+        </div>
+
+        <div id="rationale-panel" class="hidden border-t border-slate-200 pt-5 space-y-4">
+          <div id="rationale-verdict" class="p-4 rounded-xl border text-sm"></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Clinical &amp; Guideline Rationale</div>
+              <p id="rationale-explanation" class="text-sm text-slate-700 leading-relaxed"></p>
+              <p id="rationale-source" class="text-xs text-slate-500 pt-1 font-medium"></p>
+            </div>
+            <div class="bg-amber-50/70 rounded-xl p-4 border border-amber-200 space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-800">Why Distractors Fail &amp; Exam Pearl</div>
+              <p id="rationale-distractors" class="text-sm text-slate-700 leading-relaxed"></p>
+              <p id="rationale-anchor" class="text-xs font-semibold text-amber-900 pt-1"></p>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 text-white rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-bold">Rate Retrieval Confidence (SM-2 Scheduler)</div>
+              <div class="text-xs text-slate-300">Schedules your next spaced review right before forgetting occurs.</div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button data-sm2="1" class="sm2-btn px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-bold">Again (1d)</button>
+              <button data-sm2="3" class="sm2-btn px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-xs font-bold">Hard (2d)</button>
+              <button data-sm2="4" class="sm2-btn px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold">Good (4d+)</button>
+              <button data-sm2="5" class="sm2-btn px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-bold">Easy (7d+)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="session-summary" class="hidden bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900">Session Complete</h2>
+            <p id="summary-subtitle" class="text-sm text-slate-500"></p>
+          </div>
+          <div class="text-right">
+            <div class="text-xs text-slate-500">Score</div>
+            <div id="summary-score" class="text-3xl font-extrabold text-emerald-600">0%</div>
+          </div>
+        </div>
+        <div id="summary-domain-breakdown" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        <div id="summary-review-list" class="space-y-3"></div>
+        <div class="flex gap-3">
+          <button id="btn-summary-restart" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm">Start Another Session</button>
+          <button id="btn-summary-hub" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm">Back to Daily Hub</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FLASHCARDS ==================== -->
+    <section id="view-flashcards" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold uppercase text-slate-500">Deck:</span>
+          <select id="fc-filter" class="text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">
+            <option value="due">Due Today (SM-2)</option>
+            <option value="all">All 20 High-Yield Cards</option>
+            <option value="Cardiology &amp; Anticoag">Cardiology &amp; Anticoag</option>
+            <option value="Endocrine, Renal &amp; Pulm">Endocrine, Renal &amp; Pulm</option>
+            <option value="Critical Care &amp; Neuro/Psych">Critical Care &amp; Neuro/Psych</option>
+            <option value="Biostats, EBM &amp; Safety">Biostats, EBM &amp; Safety</option>
+          </select>
+        </div>
+        <div class="text-xs font-semibold text-slate-600">
+          Card <span id="fc-index">1</span> of <span id="fc-total">1</span> &bull; Tap card to flip
+        </div>
+      </div>
+
+      <div class="max-w-2xl mx-auto">
+        <div id="fc-card-wrapper" class="flashcard-perspective cursor-pointer select-none">
+          <div id="fc-inner" class="flashcard-inner relative w-full min-h-[340px] sm:min-h-[300px]">
+            <div class="flashcard-face overflow-y-auto absolute inset-0 bg-white rounded-2xl border-2 border-slate-200 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="fc-category" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">Category</span>
+                <span class="text-xs text-slate-400 font-medium">Active Recall Prompt</span>
+              </div>
+              <div id="fc-front" class="text-lg sm:text-xl font-bold text-slate-900 text-center leading-relaxed my-auto py-4"></div>
+              <div class="text-center text-xs text-slate-400">Tap to reveal answer</div>
+            </div>
+            <div class="flashcard-face flashcard-back overflow-y-auto absolute inset-0 bg-slate-900 text-white rounded-2xl border-2 border-emerald-500 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">High-Yield Answer</span>
+                <span id="fc-ref" class="text-xs text-slate-400"></span>
+              </div>
+              <div id="fc-back" class="text-sm sm:text-base text-slate-100 leading-relaxed my-auto py-3 whitespace-pre-line"></div>
+              <div class="text-center text-xs text-emerald-300">Rate recall below</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center gap-2.5 mt-5">
+          <button data-fc-rate="1" class="fc-rate-btn px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold">Again (1d)</button>
+          <button data-fc-rate="3" class="fc-rate-btn px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold">Hard (2d)</button>
+          <button data-fc-rate="4" class="fc-rate-btn px-4 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs font-bold">Good (4d)</button>
+          <button data-fc-rate="5" class="fc-rate-btn px-4 py-2 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-xs font-bold">Easy (7d)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CLINICAL & EBM LAB ==================== -->
+    <section id="view-lab" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- ABG Acid-Base & Compensation Interpreter -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-bold text-slate-900 text-lg">ABG Acid-Base &amp; Compensation Lab</h2>
+              <p class="text-xs text-slate-500">Checks primary disorder, Winter's Formula (metabolic acidosis), and compensation status.</p>
+            </div>
+            <button id="btn-load-abg-bps" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100">Load BPS Example</button>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label for="abg-ph" class="block text-xs font-semibold text-slate-600 mb-1">pH (7.35&ndash;7.45)</label>
+              <input id="abg-ph" type="number" step="0.01" value="7.45" class="abg-input w-full border border-slate-300 rounded-lg px-3 py-1.5 font-mono font-bold text-sm" />
+            </div>
+            <div>
+              <label for="abg-co2" class="block text-xs font-semibold text-slate-600 mb-1">PaCO<sub>2</sub> (35&ndash;45)</label>
+              <input id="abg-co2" type="number" step="1" value="55" class="abg-input w-full border border-slate-300 rounded-lg px-3 py-1.5 font-mono font-bold text-sm" />
+            </div>
+            <div>
+              <label for="abg-hco3" class="block text-xs font-semibold text-slate-600 mb-1">HCO<sub>3</sub><sup>-</sup> (22&ndash;26)</label>
+              <input id="abg-hco3" type="number" step="1" value="40" class="abg-input w-full border border-slate-300 rounded-lg px-3 py-1.5 font-mono font-bold text-sm" />
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+            <div class="text-xs font-bold uppercase text-emerald-800">Interpretation</div>
+            <div id="res-abg-interp" class="text-lg font-extrabold text-emerald-950">Compensated Metabolic Alkalosis</div>
+            <div id="res-abg-detail" class="text-xs text-emerald-800"></div>
+          </div>
+          <div class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <strong>Winter's Formula (Metabolic Acidosis):</strong> Expected PaCO<sub>2</sub> = (1.5 &times; HCO<sub>3</sub><sup>-</sup>) + 8 &plusmn; 2. If measured PaCO<sub>2</sub> exceeds expected, a concurrent respiratory acidosis is present.
+          </div>
+        </div>
+
+        <!-- Cockcroft-Gault CrCl & EBM NNT Calculator -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <h2 class="font-bold text-slate-900 text-lg">Cockcroft-Gault CrCl &amp; EBM NNT Calculator</h2>
+            <p class="text-xs text-slate-500">Uses Ideal Body Weight (IBW) or Adjusted Body Weight (if actual &gt;120% IBW) + NNT/ARR.</p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div>
+              <label for="cg-age" class="block text-[11px] font-semibold text-slate-600 mb-1">Age (yr)</label>
+              <input id="cg-age" type="number" value="65" class="cg-input w-full border border-slate-300 rounded-lg px-2.5 py-1.5 font-mono font-bold text-sm" />
+            </div>
+            <div>
+              <label for="cg-wt" class="block text-[11px] font-semibold text-slate-600 mb-1">Weight (kg)</label>
+              <input id="cg-wt" type="number" value="70" class="cg-input w-full border border-slate-300 rounded-lg px-2.5 py-1.5 font-mono font-bold text-sm" />
+            </div>
+            <div>
+              <label for="cg-scr" class="block text-[11px] font-semibold text-slate-600 mb-1">SCr (mg/dL)</label>
+              <input id="cg-scr" type="number" step="0.1" value="1.2" class="cg-input w-full border border-slate-300 rounded-lg px-2.5 py-1.5 font-mono font-bold text-sm" />
+            </div>
+            <div>
+              <label for="cg-sex" class="block text-[11px] font-semibold text-slate-600 mb-1">Sex</label>
+              <select id="cg-sex" class="cg-input w-full border border-slate-300 rounded-lg px-2 py-1.5 font-bold text-sm">
+                <option value="1">Male</option>
+                <option value="0.85">Female</option>
+              </select>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-semibold text-indigo-800">Estimated CrCl</div>
+              <div class="text-[11px] text-indigo-600">[(140 - Age) &times; Wt] / (72 &times; SCr) &times; Sex</div>
+            </div>
+            <div id="res-cg" class="text-2xl font-extrabold font-mono text-indigo-950">60.8 mL/min</div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-3 grid grid-cols-2 gap-3">
+            <div>
+              <label for="ebm-cer" class="block text-[11px] font-semibold text-slate-600 mb-1">Control Event Rate (%)</label>
+              <input id="ebm-cer" type="number" step="0.1" value="12.0" class="ebm-input w-full border border-slate-300 rounded-lg px-2.5 py-1 font-mono font-bold text-sm" />
+            </div>
+            <div>
+              <label for="ebm-eer" class="block text-[11px] font-semibold text-slate-600 mb-1">Treatment Event Rate (%)</label>
+              <input id="ebm-eer" type="number" step="0.1" value="8.0" class="ebm-input w-full border border-slate-300 rounded-lg px-2.5 py-1 font-mono font-bold text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-semibold text-slate-500">ARR</div>
+              <div id="res-arr" class="text-base font-extrabold font-mono text-slate-900">4.0%</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-semibold text-slate-500">RRR</div>
+              <div id="res-rrr" class="text-base font-extrabold font-mono text-indigo-700">33.3%</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="text-[11px] font-semibold text-amber-800">NNT (1/ARR)</div>
+              <div id="res-nnt" class="text-base font-extrabold font-mono text-amber-900">25</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: RESOURCES & STRATEGY ==================== -->
+    <section id="view-resources" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Top BCPS&reg; Study Resources</h2>
+          <p class="text-sm text-slate-500 mt-1">Official BPS exam blueprint, 2025&ndash;2026 clinical guidelines, and premier pharmacotherapy prep courses.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <a href="https://bpsweb.org/pharmacotherapy/" target="_blank" rel="noopener" class="block p-4 rounded-xl border border-emerald-200 bg-emerald-50/50 hover:border-emerald-400 transition space-y-1.5">
+            <div class="font-bold text-emerald-900 text-sm">1. BPS Official BCPS&reg; Portal</div>
+            <p class="text-xs text-slate-700">2025+ Content Outline (65% / 25% / 10%), eligibility, Continuous Testing FAQs, and official BPS Sample Items.</p>
+          </a>
+          <a href="https://professional.diabetes.org/standards-of-care" target="_blank" rel="noopener" class="block p-4 rounded-xl border border-indigo-200 bg-indigo-50/50 hover:border-indigo-400 transition space-y-1.5">
+            <div class="font-bold text-indigo-900 text-sm">2. ADA Standards of Care 2026</div>
+            <p class="text-xs text-slate-700">Organ-protective GLP-1/SGLT2i/finerenone selection, &lt;120 mmHg high-risk SBP target, and inpatient glycemic management.</p>
+          </a>
+          <a href="https://goldcopd.org/2026-gold-report-and-pocket-guide/" target="_blank" rel="noopener" class="block p-4 rounded-xl border border-indigo-200 bg-indigo-50/50 hover:border-indigo-400 transition space-y-1.5">
+            <div class="font-bold text-indigo-900 text-sm">3. GOLD 2026 COPD Report</div>
+            <p class="text-xs text-slate-700">ABE grouping, LABA+LAMA foundation, blood eosinophil (&ge;300) ICS threshold, and exacerbation management.</p>
+          </a>
+          <a href="http://www.accp.com/education/pharmacotherapyPrepCourse.aspx" target="_blank" rel="noopener" class="block p-4 rounded-xl border border-slate-200 bg-slate-50 hover:border-emerald-400 transition space-y-1.5">
+            <div class="font-bold text-slate-900 text-sm">4. ACCP Pharmacotherapy Prep</div>
+            <p class="text-xs text-slate-700">Comprehensive clinical workbooks, biostatistics review, and case-based Updates in Therapeutics.</p>
+          </a>
+          <a href="https://www.ashp.org/Professional-Development/Board-Certification-Resources/Pharmacotherapy/Pharmacotherapy-Certification-Preparation" target="_blank" rel="noopener" class="block p-4 rounded-xl border border-slate-200 bg-slate-50 hover:border-emerald-400 transition space-y-1.5">
+            <div class="font-bold text-slate-900 text-sm">5. ASHP BCPS&reg; Review Course</div>
+            <p class="text-xs text-slate-700">Scenario-based BCPS lectures, practice exams, and recertification resources.</p>
+          </a>
+          <a href="https://www.idsociety.org/practice-guideline/practice-guidelines/" target="_blank" rel="noopener" class="block p-4 rounded-xl border border-slate-200 bg-slate-50 hover:border-emerald-400 transition space-y-1.5">
+            <div class="font-bold text-slate-900 text-sm">6. IDSA, ACC/AHA &amp; KDIGO</div>
+            <p class="text-xs text-slate-700">Core guideline triad for infectious diseases, heart failure/AFib/lipids, and CKD management.</p>
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">BPS Forward-Only Test-Taking Playbook (Practice Every Question)</h3>
+          <p class="text-xs text-slate-500 mt-0.5">BCPS is 150 items in 3h 45m (90s/item) with strict forward-only navigation. Train these habits daily with Auto-Cover ON.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs text-slate-700">
+          <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-1.5">
+            <div class="font-bold text-emerald-950">1. Predict Before Peeking (Auto-Cover)</div>
+            <p>Read the patient vignette, spot organ dysfunction (SCr, LFTs, EF%) and comorbidities, and name the drug class or stat calculation before revealing A&ndash;D.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 space-y-1.5">
+            <div class="font-bold text-indigo-950">2. Contraindication &amp; Lab Traps</div>
+            <p>Highlight labs and meds first: cilostazol in HF, morphine in oliguric AKI, metformin/SGLT2i renal cutoffs, statin intensity in ASCVD, and pregnancy teratogens.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200 space-y-1.5">
+            <div class="font-bold text-amber-950">3. Invert "EXCEPT" &amp; "MOST" Stems</div>
+            <p>For negative stems, use <strong>Strikeout</strong> to mark the 3 true statements so the lone false option jumps out. For <em>MOST/BEST</em>, pick guideline Class I therapy over acceptable alternatives.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-slate-900">4. USAN Generic Names &amp; No Skipping</div>
+            <p>BPS uses USAN generic names. There is no guessing penalty and no going back&mdash;commit cleanly to every item.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-slate-900">5. 20-Question Pacing Checkpoints</div>
+            <p>Target <strong>20 questions every 30 minutes</strong> (90s/item). At 105 seconds, eliminate 2 distractors, pick your best reasoned choice, and advance.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-slate-900">6. Trust First Clinical Instincts</div>
+            <p>On 50/50 toss-ups, changing your answer without recalling a concrete guideline fact lowers scores. Use the live 90s timer above each stem to train decisive commitment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-bold text-slate-900 text-lg">Study Settings &amp; Backup</h3>
+        <button id="btn-close-settings" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="input-daily-goal" class="block text-xs font-semibold text-slate-600 mb-1">Daily Question Goal</label>
+          <input id="input-daily-goal" type="number" min="5" max="100" value="15" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold" />
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button id="btn-export-json" class="flex-1 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">Export Progress JSON</button>
+          <button id="btn-reset-progress" class="flex-1 px-3 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">Reset All Progress</button>
+        </div>
+        <div id="reset-confirm-box" class="hidden p-3 rounded-lg bg-rose-50 border border-rose-200 space-y-2">
+          <p class="text-xs text-rose-800 font-semibold">Reset streak and SM-2 schedule?</p>
+          <div class="flex gap-2">
+            <button id="btn-confirm-reset" class="px-3 py-1 rounded bg-rose-600 text-white text-xs font-bold">Yes, Reset</button>
+            <button id="btn-cancel-reset" class="px-3 py-1 rounded bg-white border border-slate-300 text-xs font-semibold">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    const DOMAINS = [
+      { id: 1, name: "Patient-Centered Pharmacotherapy", short: "Pharmacotherapy", weight: 65 },
+      { id: 2, name: "Application of Evidence to Practice & Education", short: "Evidence & Ed", weight: 25 },
+      { id: 3, name: "Healthcare Systems & Population Health", short: "Systems & Pop Health", weight: 10 }
+    ];
+
+    const QUESTIONS = [
+      // ==================== DOMAIN 1: PATIENT-CENTERED PHARMACOTHERAPY (23 Qs) ====================
+      {
+        id: "p1", domain: 1, topic: "Endocrine / ADA 2026",
+        stem: "A 56-year-old woman with type 2 diabetes mellitus takes metformin 1,000 mg PO BID. Her A1c is 7.9% and BMI is 32 kg/m2, with no other significant medical history. Which medication is MOST appropriate to add?",
+        options: ["Glipizide 5 mg daily", "Insulin glargine 10 units daily", "Semaglutide", "Sitagliptin 100 mg daily"],
+        correct: 2,
+        rationale: "Per ADA Standards of Care, when weight management and glycemic lowering without hypoglycemia are dual priorities (BMI 32, A1c 7.9%), a high-efficacy GLP-1 receptor agonist (semaglutide) is preferred over sulfonylureas, basal insulin, or DPP-4 inhibitors.",
+        distractors: "Glipizide and insulin glargine cause weight gain and hypoglycemia; sitagliptin is weight-neutral with lower A1c reduction.",
+        anchor: "BPS Official Sample Concept: T2DM + Obesity (BMI >=30) on Metformin -> GLP-1 RA (Semaglutide) or GIP/GLP-1 RA!",
+        source: "BPS Official BCPS Sample Item / ADA 2026"
+      },
+      {
+        id: "p2", domain: 1, topic: "Cardiology / HFrEF",
+        stem: "A patient with symptomatic PAD and chronic HFrEF (NYHA Class II, EF 40%) has increased dyspnea on exertion. Current meds: aspirin 81 mg, furosemide 40 mg, KCl 10 mEq, metoprolol succinate 100 mg, lisinopril 20 mg, and cilostazol 100 mg BID. Which change should be made FIRST?",
+        options: ["Add spironolactone 25 mg daily", "Increase aspirin to 325 mg daily", "Increase furosemide to 60 mg daily", "Discontinue cilostazol 100 mg BID"],
+        correct: 3,
+        rationale: "Cilostazol is a PDE-3 inhibitor carrying a boxed warning / contraindication in heart failure of any severity because PDE-3 inhibitors increase mortality in HF.",
+        distractors: "While spironolactone and diuretic optimization are useful in HFrEF, removing a contraindicated mortality-increasing agent (cilostazol) takes immediate priority.",
+        anchor: "BPS Official Sample Concept: Cilostazol (PDE-3i) is CONTRAINDICATED in Heart Failure!",
+        source: "BPS Official BCPS Sample Item / ACC-AHA HF"
+      },
+      {
+        id: "p3", domain: 1, topic: "Cardiology / Lipids",
+        stem: "A 54-year-old man with T2DM and prior myocardial infarction takes pravastatin 40 mg daily. Labs: Total cholesterol 265, HDL-C 30, LDL-C 143, Triglycerides 370 mg/dL, A1c 7.1%. Which intervention is recommended?",
+        options: ["Add niacin 500 mg daily", "Change pravastatin to atorvastatin 40 mg daily (high-intensity)", "Add fenofibrate 145 mg daily", "Increase pravastatin to 80 mg daily"],
+        correct: 1,
+        rationale: "Clinical ASCVD (prior MI) + T2DM requires a HIGH-INTENSITY statin (atorvastatin 40-80 mg or rosuvastatin 20-40 mg) to achieve >=50% LDL-C reduction. Pravastatin is low/moderate intensity at any dose.",
+        distractors: "ADA 2026 and ACC/AHA advise against adding niacin or fibrates to statins for ASCVD risk reduction (no mortality benefit, added toxicity).",
+        anchor: "BPS Official Sample Concept: ASCVD -> High-intensity statin (Atorva 40-80 or Rosuva 20-40), NOT niacin/fibrate!",
+        source: "BPS Official BCPS Sample Item / ADA 2026"
+      },
+      {
+        id: "p4", domain: 1, topic: "Critical Care / Analgesia",
+        stem: "A 48-year-old patient POD#2 from LVAD placement in the CTICU is intubated on vasopressors. Labs: SCr 1.9 mg/dL (baseline 0.7), UOP 20 mL/24h, AST 37, ALT 24, Total bilirubin 1.0. Which analgesic is BEST?",
+        options: ["Acetaminophen 1,000 mg IV q4h", "Fentanyl 25 mcg/hr continuous IV infusion", "Ketamine 50 mg IV q4h", "Morphine 2 mg/hr continuous IV infusion"],
+        correct: 1,
+        rationale: "In oliguric AKI (SCr 1.9, UOP 20 mL/24h), fentanyl is preferred because it undergoes hepatic metabolism without active renal metabolites, whereas morphine accumulates neurotoxic M3G and active M6G metabolites.",
+        distractors: "Acetaminophen q4h exceeds 4 g/day max (6 g/day); morphine accumulates in AKI; ketamine bolus q4h is not standard primary analgesia here.",
+        anchor: "BPS Official Sample Concept: AKI / Renal Failure Opioids -> Fentanyl or Hydromorphone (avoid Morphine & Codeine!).",
+        source: "BPS Official BCPS Sample Item / SCCM PADIS"
+      },
+      {
+        id: "p5", domain: 1, topic: "Critical Care / Acid-Base",
+        stem: "A patient has 8 L/day nasogastric suction output and respiratory rate 10 bpm. Labs: Na 142, K 4.0, Cl 90, HCO3- 40 mEq/L. ABG: pH 7.45, PaCO2 55 mmHg, PaO2 80 mmHg. What is the acid-base status?",
+        options: ["Compensated metabolic alkalosis", "Compensated respiratory alkalosis", "Uncompensated metabolic alkalosis", "Uncompensated respiratory alkalosis"],
+        correct: 0,
+        rationale: "NG suction causes HCl loss, driving primary metabolic alkalosis (HCO3- 40). Hypoventilation (RR 10, PaCO2 55) compensates, bringing pH back into the normal range (7.45 = compensated).",
+        distractors: "Uncompensated would have pH >7.45; respiratory alkalosis would have low PaCO2.",
+        anchor: "BPS Official Sample Concept: pH 7.35-7.45 with abnormal CO2 & HCO3 = COMPENSATED! High HCO3 + High CO2 = Metabolic Alkalosis.",
+        source: "BPS Official BCPS Sample Item"
+      },
+      {
+        id: "p6", domain: 1, topic: "Neuro / Parkinson",
+        stem: "A patient with Parkinson disease on carbidopa/levodopa 25/250 mg QID recently started entacapone 200 mg with each dose and now has visual hallucinations and dyskinesias. What is the MOST appropriate action?",
+        options: ["Add olanzapine 5 mg daily", "Add ropinirole 0.5 mg TID", "Change entacapone to tolcapone", "Decrease the carbidopa/levodopa dose"],
+        correct: 3,
+        rationale: "Entacapone (COMT inhibitor) blocks peripheral levodopa breakdown, increasing CNS dopamine availability and triggering dopaminergic toxicity (dyskinesias, hallucinations). Reducing the carbidopa/levodopa dose resolves symptoms.",
+        distractors: "Olanzapine blocks dopamine and worsens parkinsonism (if an antipsychotic is ever needed in PD, use pimavanserin or quetiapine/clozapine); ropinirole worsens dyskinesias.",
+        anchor: "BPS Official Sample Concept: Entacapone added -> Dopaminergic excess (hallucinations/dyskinesia) -> Cut Carbidopa/Levodopa dose!",
+        source: "BPS Official BCPS Sample Item"
+      },
+      {
+        id: "p7", domain: 1, topic: "Psych / Lab Interference",
+        stem: "A patient with bipolar disorder admitted for arthroscopic surgery has baseline leukocytosis (WBC 14,500/mm3) without fever or infection signs. Which medication MOST likely caused this benign leukocytosis?",
+        options: ["Clozapine", "Haloperidol", "Lithium", "Valproic acid"],
+        correct: 2,
+        rationale: "Lithium stimulates granulopoiesis and commonly causes a benign, reversible neutrophilic leukocytosis (WBC 11,000-17,000/mm3).",
+        distractors: "Clozapine causes agranulocytosis/neutropenia (though rare leukocytosis can occur, lithium is the classic board pearl); valproic acid causes thrombocytopenia.",
+        anchor: "BPS Official Sample Concept: Lithium = Leukocytosis (and Nephrogenic DI, Hypothyroidism, Tremor)!",
+        source: "BPS Official BCPS Sample Item"
+      },
+      {
+        id: "p8", domain: 1, topic: "Endocrine / ADA 2026",
+        stem: "Per the ADA 2026 Standards of Care, what systolic blood pressure target is recommended for patients with diabetes and high cardiovascular or renal risk (when achievable safely)?",
+        options: ["<140 mmHg", "<130 mmHg", "<120 mmHg", "<150 mmHg"],
+        correct: 2,
+        rationale: "The ADA 2026 Standards of Care updated the systolic BP target to <120 mmHg for individuals with diabetes and high cardiovascular or renal risk (while <130/80 or <140/90 applies in frail older adults).",
+        distractors: "<140/90 is reserved for frail older adults with limited life expectancy or orthostatic risk.",
+        anchor: "ADA 2026 Update: High CV/Renal Risk Diabetes SBP Target = <120 mmHg!",
+        source: "ADA Standards of Care in Diabetes 2026"
+      },
+      {
+        id: "p9", domain: 1, topic: "Cardiology / HFpEF",
+        stem: "A 69-year-old man with T2DM, BMI 34 kg/m2, and symptomatic Stage C HFpEF (LVEF 55%, eGFR 52 mL/min/1.73m2) is on metformin and lisinopril. Which two agents now carry strong guideline support in ADA 2026 / ACC for HFpEF?",
+        options: ["SGLT2 inhibitor (e.g., empagliflozin) and non-steroidal MRA (finerenone) or GLP-1/GIP RA", "Amlodipine and atenolol", "Digoxin and hydralazine", "Diltiazem and pioglitazone"],
+        correct: 0,
+        rationale: "SGLT2 inhibitors are foundational in HFpEF, and ADA 2026 incorporates GIP/GLP-1 RAs (for obesity-related HFpEF) and non-steroidal MRA (finerenone) for symptomatic Stage C HF with EF >40% and diabetes.",
+        distractors: "Pioglitazone (TZD) causes fluid retention and is contraindicated in symptomatic HF; diltiazem is negative inotrope.",
+        anchor: "HFpEF (EF >40%) + Diabetes (2026): SGLT2i + Finerenone / GLP-1 or GIP/GLP-1 RA (NEVER TZDs!).",
+        source: "ADA 2026 Standards of Care / ACC HF"
+      },
+      {
+        id: "p10", domain: 1, topic: "Cardiology / AFib",
+        stem: "A 72-year-old woman with non-valvular atrial fibrillation (CHA2DS2-VASc = 4), CrCl 48 mL/min, and mechanical mitral valve replacement needs chronic anticoagulation. Which anticoagulant is REQUIRED?",
+        options: ["Apixaban 5 mg PO BID", "Rivaroxaban 20 mg PO daily", "Warfarin (target INR 2.5-3.5)", "Dabigatran 150 mg PO BID"],
+        correct: 2,
+        rationale: "DOACs (apixaban, rivaroxaban, dabigatran, edoxaban) are CONTRAINDICATED in mechanical heart valves (RE-ALIGN trial showed excess thrombosis and bleeding). Warfarin is mandatory (INR 2.5-3.5 for mechanical mitral valve).",
+        distractors: "DOACs are preferred for non-valvular AFib, NOT mechanical prosthetic valves or moderate-to-severe mitral stenosis.",
+        anchor: "Anticoagulation Hard Stop: Mechanical Valve or Mod-Severe Mitral Stenosis = WARFARIN ONLY (no DOACs!).",
+        source: "ACC/AHA/HRS Atrial Fibrillation Guidelines"
+      },
+      {
+        id: "p11", domain: 1, topic: "Pulmonary / GOLD 2026",
+        stem: "A 67-year-old smoker with COPD (FEV1 52% predicted) had 2 moderate exacerbations in the past year, mMRC 2, and blood eosinophils of 340 cells/mcL. Which initial maintenance regimen is recommended by GOLD?",
+        options: ["SABA PRN only", "ICS monotherapy", "LABA + LAMA + ICS (single-inhaler triple therapy)", "Theophylline ER daily"],
+        correct: 2,
+        rationale: "GOLD Group E (>=2 moderate exacerbations or >=1 hospitalization) recommends LABA + LAMA, and strongly favors adding ICS (LABA + LAMA + ICS) when blood eosinophils >=300 cells/mcL.",
+        distractors: "ICS monotherapy is never used in COPD (increases pneumonia without bronchodilation); SABA alone is inadequate for Group E.",
+        anchor: "GOLD Group E Rule: LABA + LAMA (+ ICS if Eosinophils >=300 cells/mcL).",
+        source: "GOLD 2026 COPD Report"
+      },
+      {
+        id: "p12", domain: 1, topic: "Pulmonary / Asthma",
+        stem: "Per GINA guidelines, what is the preferred Track 1 reliever and maintenance strategy for adults with mild-to-moderate asthma?",
+        options: ["SABA (albuterol) PRN monotherapy", "As-needed low-dose ICS-formoterol (MART)", "Oral montelukast monotherapy", "Salmeterol monotherapy"],
+        correct: 1,
+        rationale: "GINA Track 1 recommends low-dose ICS-formoterol as-needed (and maintenance + reliever in Step 3-5) because formoterol has rapid onset and paired ICS reduces severe exacerbations compared to SABA alone.",
+        distractors: "LABA monotherapy (salmeterol) increases asthma-related death; SABA-only increases exacerbation risk.",
+        anchor: "GINA Track 1: ICS-Formoterol (MART) replaces SABA-only!",
+        source: "GINA Global Strategy for Asthma"
+      },
+      {
+        id: "p13", domain: 1, topic: "Nephrology / CKD",
+        stem: "A patient with CKD stage 3b (eGFR 38 mL/min/1.73m2, UACR 450 mg/g) without diabetes is on lisinopril 40 mg daily. Which medication should be added to slow CKD progression and reduce CV events?",
+        options: ["Empagliflozin 10 mg PO daily", "Ibuprofen 400 mg TID", "Allopurinol 300 mg daily", "Hydrochlorothiazide 50 mg daily"],
+        correct: 0,
+        rationale: "Per KDIGO CKD Guidelines (EMPA-KIDNEY / DAPA-CKD), SGLT2 inhibitors are recommended in adults with CKD (eGFR >=20) with albuminuria >=200 mg/g regardless of diabetes status.",
+        distractors: "NSAIDs worsen renal perfusion; HCTZ loses diuretic efficacy at low eGFR (though chlorthalidone works); allopurinol does not slow CKD.",
+        anchor: "KDIGO CKD Triad: Max ACEi/ARB + SGLT2i (initiate if eGFR >=20, even without diabetes!).",
+        source: "KDIGO 2024/2025 CKD Guideline"
+      },
+      {
+        id: "p14", domain: 1, topic: "GI / Cirrhosis",
+        stem: "A patient with decompensated cirrhosis and ascites presents with fever, abdominal pain, and ascitic fluid PMN count of 410 cells/mm3. After starting cefotaxime, which adjunctive therapy reduces hepatorenal syndrome and mortality?",
+        options: ["IV albumin (1.5 g/kg day 1, 1 g/kg day 3)", "Oral lactulose", "Furosemide 80 mg IV", "Propranolol 40 mg BID"],
+        correct: 0,
+        rationale: "In spontaneous bacterial peritonitis (SBP: ascitic PMN >=250), IV albumin (1.5 g/kg on day 1 and 1.0 g/kg on day 3) prevents renal impairment and reduces mortality, especially if SCr >1, BUN >30, or bilirubin >4.",
+        distractors: "Furosemide and non-selective beta-blockers can precipitate hepatorenal syndrome during acute SBP.",
+        anchor: "SBP Pearl: PMN >=250 -> Ceftriaxone/Cefotaxime + IV Albumin (1.5 g/kg D1, 1 g/kg D3)!",
+        source: "AASLD Ascites & SBP Guidelines"
+      },
+      {
+        id: "p15", domain: 1, topic: "Hematology / VTE",
+        stem: "A patient with newly diagnosed acute pulmonary embolism (PE) and CrCl 65 mL/min is started on apixaban. What is the correct FDA-approved acute VTE dosing?",
+        options: ["5 mg PO BID indefinitely", "10 mg PO BID for 7 days, then 5 mg PO BID", "2.5 mg PO BID for 7 days, then 5 mg PO BID", "15 mg PO BID for 21 days, then 20 mg daily"],
+        correct: 1,
+        rationale: "Apixaban for acute DVT/PE requires a 7-day lead-in of 10 mg PO BID followed by 5 mg PO BID (no parenteral heparin bridge needed). 15 mg BID x21d then 20 mg daily is rivaroxaban.",
+        distractors: "2.5 mg BID is only for extended secondary VTE prevention after >=6 months of full-dose therapy.",
+        anchor: "DOAC VTE Lead-Ins: Apixaban = 10 BID x7d -> 5 BID. Rivaroxaban = 15 BID x21d -> 20 daily (with food!).",
+        source: "CHEST / ASH VTE Guidelines"
+      },
+      {
+        id: "p16", domain: 1, topic: "Rheumatology / Gout",
+        stem: "A patient with recurrent gout and CrCl 35 mL/min is starting allopurinol for urate-lowering therapy. What is the BEST starting dose and prophylaxis plan?",
+        options: ["Allopurinol 300 mg daily without flare prophylaxis", "Allopurinol 50 mg daily (titrate slowly) + low-dose colchicine or prednisone prophylaxis for 3-6 months", "Probenecid 500 mg BID", "Stop allopurinol during any acute flare"],
+        correct: 1,
+        rationale: "ACR Gout Guidelines recommend starting allopurinol <=100 mg/day (<=50 mg/day in CKD stage >=4) and titrating to target serum urate <6 mg/dL, paired with flare prophylaxis (colchicine/NSAID/prednisone) for 3-6 months.",
+        distractors: "Probenecid is ineffective when CrCl <50; never stop chronic ULT during an acute flare.",
+        anchor: "Gout Rule: Start low (50-100 mg allopurinol), treat to SU <6 mg/dL, give 3-6 mo flare prophylaxis!",
+        source: "ACR 2020 Gout Guideline"
+      },
+      {
+        id: "p17", domain: 1, topic: "Women's Health / Pregnancy",
+        stem: "Which medication is the MOST appropriate first-line option for acute migraine headache during pregnancy?",
+        options: ["Acetaminophen", "Ergotamine", "Valproate", "Topiramate"],
+        correct: 0,
+        rationale: "Acetaminophen is safest first-line for acute migraine in pregnancy. Ergotamine is strictly contraindicated (oxytocic/teratogenic); valproate and topiramate are teratogens.",
+        distractors: "Propranolol is used for migraine prophylaxis (not acute relief); sumatriptan is second-line if acetaminophen fails.",
+        anchor: "BPS Official Sample Concept: Pregnancy Acute Migraine -> Acetaminophen first-line (avoid ergots!).",
+        source: "BPS Official BCPS Sample Item"
+      },
+      {
+        id: "p18", domain: 1, topic: "Neuro / Stroke",
+        stem: "A 64-year-old man presents within 2 hours of acute ischemic stroke symptom onset with BP 196/108 mmHg. He is eligible for IV alteplase/tenecteplase. What BP threshold MUST be achieved BEFORE thrombolytic infusion?",
+        options: ["<220/120 mmHg", "<185/110 mmHg (using labetalol or nicardipine IV)", "<140/90 mmHg", "<120/80 mmHg"],
+        correct: 1,
+        rationale: "Before IV thrombolysis in acute ischemic stroke, BP must be lowered to <185/110 mmHg (and maintained <180/105 mmHg for 24h) using IV labetalol or nicardipine to prevent hemorrhagic transformation.",
+        distractors: "<220/120 applies only to permissive hypertension when NOT receiving thrombolysis.",
+        anchor: "Stroke BP Cutoffs: Thrombolysis = <185/110 before (<180/105 after). No thrombolysis = Permissive <220/120.",
+        source: "AHA/ASA Acute Ischemic Stroke Guidelines"
+      },
+      {
+        id: "p19", domain: 1, topic: "Critical Care / Sepsis",
+        stem: "A patient with septic shock remains hypotensive (MAP 54 mmHg) after 30 mL/kg IV crystalloid resuscitation. Which vasopressor is FIRST-LINE?",
+        options: ["Dopamine", "Norepinephrine", "Phenylephrine", "Vasopressin monotherapy"],
+        correct: 1,
+        rationale: "Surviving Sepsis Campaign Guidelines strongly recommend norepinephrine as the first-line vasopressor for septic shock, adding vasopressin (0.03 units/min) as second-line if MAP remains inadequate.",
+        distractors: "Dopamine increases arrhythmia and mortality risk; phenylephrine is reserved for norepinephrine-induced arrhythmias or salvage.",
+        anchor: "Sepsis Vasopressor Ladder: 1st = Norepinephrine -> 2nd = Vasopressin (0.03 u/min) -> 3rd = Epinephrine (+ Hydrocortisone 200 mg/d if refractory).",
+        source: "Surviving Sepsis Campaign Guidelines"
+      },
+      {
+        id: "p20", domain: 1, topic: "Infectious Diseases / LTBI",
+        stem: "Which patient is the BEST candidate for the 12-dose weekly isoniazid + rifapentine (3HP) regimen for latent tuberculosis infection?",
+        options: ["6-month-old infant", "26-year-old man with HIV on bictegravir/FTC/TAF", "36-year-old pregnant woman", "40-year-old man with hypertension"],
+        correct: 3,
+        rationale: "3HP is contraindicated in children <2 years, pregnancy, and patients taking antiretrovirals with major CYP3A4/UGT interactions with rifapentine (such as bictegravir or protease inhibitors).",
+        distractors: "Rifapentine is a potent CYP3A4/P-gp/UGT inducer that drops bictegravir levels; 3HP is not recommended in pregnancy or <2 yr.",
+        anchor: "BPS Official Sample Concept: 3HP (INH/Rifapentine) -> Avoid in <2 yrs, Pregnancy, & Biktarvy/PIs!",
+        source: "BPS Official BCPS Sample Item / CDC LTBI"
+      },
+      {
+        id: "p21", domain: 1, topic: "Oncology / Supportive Care",
+        stem: "A breast cancer patient receiving doxorubicin + cyclophosphamide (highly emetogenic chemotherapy) needs CINV prophylaxis. Which regimen is guideline-recommended on Day 1?",
+        options: ["Ondansetron monotherapy", "NK1 antagonist (aprepitant) + 5-HT3 antagonist + dexamethasone + olanzapine", "Metoclopramide PO PRN", "Diphenhydramine + lorazepam"],
+        correct: 1,
+        rationale: "ASCO and NCCN guidelines recommend a 4-drug regimen (NK1 RA + 5-HT3 RA + dexamethasone + olanzapine) for highly emetogenic chemotherapy (HEC) such as anthracycline + cyclophosphamide.",
+        distractors: "Single-agent 5-HT3 or metoclopramide is insufficient for HEC.",
+        anchor: "HEC CINV Rule: 4-Drug Quad (NK1 + 5-HT3 + Dex + Olanzapine)!",
+        source: "NCCN / ASCO Antiemesis Guidelines"
+      },
+      {
+        id: "p22", domain: 1, topic: "Derm / OTC",
+        stem: "A 15-year-old with mild papulopustular acne and no prior treatment asks for an initial evidence-based recommendation. What is MOST appropriate?",
+        options: ["Oral doxycycline", "Oral isotretinoin", "Topical azelaic acid monotherapy", "Topical benzoyl peroxide (or topical retinoid)"],
+        correct: 3,
+        rationale: "AAD Acne Guidelines recommend topical benzoyl peroxide and/or a topical retinoid (adapalene) as first-line initial therapy for mild acne.",
+        distractors: "Oral doxycycline is for moderate-to-severe acne (never monotherapy); isotretinoin is for severe nodulocystic/refractory acne.",
+        anchor: "BPS Official Sample Concept: Mild Acne = Topical Benzoyl Peroxide / Adapalene.",
+        source: "BPS Official BCPS Sample Item / AAD Acne"
+      },
+      {
+        id: "p23", domain: 1, topic: "Geriatrics / Beers Criteria",
+        stem: "An 81-year-old woman with insomnia and mild cognitive impairment asks for a sleep aid. Which medication should be AVOIDED per the AGS Beers Criteria due to delirium, falls, and anticholinergic toxicity?",
+        options: ["Sleep hygiene + cognitive behavioral therapy (CBT-I)", "Diphenhydramine 50 mg PO QHS", "Low-dose melatonin", "Ramelteon"],
+        correct: 1,
+        rationale: "First-generation antihistamines (diphenhydramine) and benzodiazepines/Z-drugs are strongly avoided in older adults per AGS Beers Criteria due to confusion, delirium, urinary retention, and falls.",
+        distractors: "CBT-I is first-line for chronic insomnia in older adults.",
+        anchor: "Beers Criteria High-Yield: Avoid Diphenhydramine, Benzodiazepines, Sliding-Scale Insulin alone, & Glyburide in older adults.",
+        source: "AGS Beers Criteria"
+      },
+
+      // ==================== DOMAIN 2: EVIDENCE TO PRACTICE & EDUCATION (9 Qs) ====================
+      {
+        id: "p24", domain: 2, topic: "Biostats / NNT",
+        stem: "In a cardiovascular outcomes trial, 12.0% of placebo patients experienced a major adverse cardiac event vs. 8.0% of patients treated with Drug X (p = 0.01). What is the Number Needed to Treat (NNT)?",
+        options: ["4", "12", "25", "33"],
+        correct: 2,
+        rationale: "Absolute Risk Reduction (ARR) = 12.0% - 8.0% = 4.0% (0.04). NNT = 1 / 0.04 = 25 patients.",
+        distractors: "4 is the ARR (%); 33 is the RRR (4/12 = 33.3%).",
+        anchor: "NNT Formula: 1 / ARR (convert % to decimal first!).",
+        source: "BPS BCPS Domain 2 (Biostatistics)"
+      },
+      {
+        id: "p25", domain: 2, topic: "Biostats / Statistical Tests",
+        stem: "A study compares median hospital length of stay (non-normally distributed continuous data) across THREE independent treatment groups. Which statistical test is MOST appropriate?",
+        options: ["Independent Student t-test", "One-way ANOVA", "Kruskal-Wallis test", "Chi-square test"],
+        correct: 2,
+        rationale: "Kruskal-Wallis is the non-parametric test for comparing >=3 independent groups on ordinal or skewed continuous data (medians).",
+        distractors: "t-test compares 2 normal means; One-way ANOVA compares >=3 normal means; Chi-square compares categorical proportions.",
+        anchor: "Stats Matrix: 2 groups (Parametric = t-test | Non-parametric = Mann-Whitney U). >=3 groups (Parametric = ANOVA | Non-parametric = Kruskal-Wallis).",
+        source: "ACCP Pharmacotherapy Biostatistics"
+      },
+      {
+        id: "p26", domain: 2, topic: "Biostats / Errors",
+        stem: "A clinical trial fails to detect a true difference between Drug A and placebo because the sample size was too small (power = 65%). What type of statistical error occurred?",
+        options: ["Type I error (alpha)", "Type II error (beta)", "Selection bias", "Recall bias"],
+        correct: 1,
+        rationale: "Type II error (beta) is a false negative\u2014failing to reject a false null hypothesis due to inadequate statistical power (Power = 1 - beta, target >=80%).",
+        distractors: "Type I error (alpha) is a false positive (concluding a difference exists when it does not).",
+        anchor: "Error Mnemonic: Type I (alpha) = False Positive. Type II (beta) = False Negative (underpowered!).",
+        source: "ACCP Pharmacotherapy Biostatistics"
+      },
+      {
+        id: "p27", domain: 2, topic: "Biostats / Survival",
+        stem: "An oncology trial reports median overall survival with Drug Y vs. standard care: HR 0.78 (95% CI: 0.64 to 0.95). How should this be interpreted?",
+        options: ["Statistically significant 22% relative reduction in hazard of death", "Not statistically significant", "Drug Y increased mortality by 78%", "Absolute survival increased by 22 months"],
+        correct: 0,
+        rationale: "HR = 0.78 indicates a 22% relative hazard reduction (1 - 0.78), and the 95% CI (0.64-0.95) does not cross 1.0, confirming statistical significance.",
+        distractors: "Hazard ratio is a relative rate measure, not an absolute month difference.",
+        anchor: "Ratio CI Check: 95% CI excludes 1.0 = Significant!",
+        source: "BPS BCPS Domain 2"
+      },
+      {
+        id: "p28", domain: 2, topic: "Pharmacoeconomics",
+        stem: "A health system compares two antihypertensives that have IDENTICAL clinical efficacy and safety profiles to determine which costs less per year. Which pharmacoeconomic analysis is this?",
+        options: ["Cost-minimization analysis (CMA)", "Cost-effectiveness analysis (CEA)", "Cost-utility analysis (CUA)", "Cost-benefit analysis (CBA)"],
+        correct: 0,
+        rationale: "Cost-minimization analysis (CMA) compares pure costs when two interventions have proven equivalent clinical outcomes.",
+        distractors: "CEA measures natural clinical units ($/life-year or $/mmHg lowered); CUA uses QALYs; CBA converts both costs and outcomes to dollars.",
+        anchor: "Pharmacoeconomics 4-Pack: CMA = equal outcomes | CEA = natural units | CUA = QALYs | CBA = $$ vs $$.",
+        source: "BPS BCPS ECO 2.2m"
+      },
+      {
+        id: "p29", domain: 2, topic: "Trial Design / ITT",
+        stem: "Why is an Intention-to-Treat (ITT) analysis preferred over a Per-Protocol analysis for primary efficacy in a superiority randomized controlled trial?",
+        options: ["ITT preserves randomization, minimizes attrition bias, and reflects real-world effectiveness", "ITT excludes all non-adherent patients to maximize drug effect", "ITT eliminates the need for a sample size calculation", "Per-protocol always produces smaller p-values"],
+        correct: 0,
+        rationale: "ITT analyzes all randomized participants in their assigned groups regardless of adherence or crossover, preserving baseline balance from randomization and preventing overestimation of benefit.",
+        distractors: "In non-inferiority trials, both ITT and per-protocol are evaluated because ITT can bias toward equivalence.",
+        anchor: "ITT = 'Once randomized, always analyzed' (preserves randomization in superiority trials).",
+        source: "ACCP Study Design & Literature Evaluation"
+      },
+      {
+        id: "p30", domain: 2, topic: "Patient Education",
+        stem: "When counseling a patient with heart failure on new sacubitril/valsartan and furosemide at hospital discharge, which communication method BEST verifies patient comprehension?",
+        options: ["Handing over a 12-page printed medication guide", "Asking 'Do you have any questions?'", "Using the Teach-Back ('Show-Me') method", "Explaining pharmacology mechanisms in medical terms"],
+        correct: 2,
+        rationale: "The Teach-Back method\u2014asking the patient to explain in their own words how and why they will take their medications\u2014is the gold-standard evidence-based health literacy technique.",
+        distractors: "Yes/no questions ('Do you have questions?') and dense handouts fail to confirm comprehension.",
+        anchor: "BPS BCPS ECO Task 5: Teach-Back / Show-Me = Gold standard for patient counseling!",
+        source: "BPS BCPS Content Outline / AHRQ"
+      },
+      {
+        id: "p31", domain: 2, topic: "Vaccines / ACIP",
+        stem: "Which statement is ACCURATE regarding the human papillomavirus (HPV) vaccine?",
+        options: ["An HPV or Pap test is required before vaccination", "CDC routinely recommends HPV vaccination for ages 9-26 years (starting at 11-12)", "It has no benefit if a patient already acquired one HPV type", "It prevents 100% of all cervical cancers"],
+        correct: 1,
+        rationale: "CDC/ACIP recommends routine HPV vaccination at age 11-12 (can start at 9) with catch-up through age 26 (shared decision-making for 27-45). No pre-screening is needed, and it still protects against other vaccine-covered types.",
+        distractors: "Pre-vaccination Pap/HPV testing is not required.",
+        anchor: "BPS Official Sample Concept: HPV Vaccine = Routine 11-12 (catch-up through 26), no prior test needed!",
+        source: "BPS Official BCPS Sample Item / CDC ACIP"
+      },
+      {
+        id: "p32", domain: 2, topic: "Regulatory / IRB",
+        stem: "A pharmacist plans a retrospective chart review evaluating inpatient vancomycin dosing outcomes using de-identified EHR data. Which regulatory approval or determination is required BEFORE starting?",
+        options: ["FDA IND application", "Institutional Review Board (IRB) review (exempt/expedited determination)", "DEA Form 222", "CMS QualityNet waiver"],
+        correct: 1,
+        rationale: "All human subjects research\u2014even retrospective de-identified chart reviews\u2014must be submitted to the IRB for exempt/expedited determination before data collection begins.",
+        distractors: "FDA IND is for investigational drugs; DEA 222 is for Schedule II controlled substances.",
+        anchor: "Research Ethics Rule: Never start retrospective chart extraction before IRB approval/exemption!",
+        source: "BPS BCPS Domain 2"
+      },
+
+      // ==================== DOMAIN 3: HEALTHCARE SYSTEMS & POPULATION HEALTH (4 Qs) ====================
+      {
+        id: "p33", domain: 3, topic: "Safety / Reporting",
+        stem: "Seven days after receiving an MMR vaccine, a patient develops vaccine-induced thrombocytopenic purpura. Where should the pharmacotherapy specialist report this adverse event?",
+        options: ["CDC/FDA Vaccine Adverse Event Reporting System (VAERS)", "DEA Diversion Control", "The Joint Commission Sentinel Alert", "ISMP National Vaccine Errors Reporting Program (VERP)"],
+        correct: 0,
+        rationale: "Adverse events following vaccination (like post-MMR thrombocytopenia) are reported to VAERS (co-managed by CDC and FDA). ISMP VERP is for vaccine administration/dispensing ERRORS, not adverse reactions.",
+        distractors: "Distinguish vaccine ADVERSE REACTION (VAERS) vs. vaccine ERROR (ISMP VERP) vs. drug ADR (FDA MedWatch).",
+        anchor: "BPS Official Sample Concept: Vaccine Adverse Event -> VAERS. Drug ADR -> MedWatch. Medication Error -> ISMP!",
+        source: "BPS Official BCPS Sample Item"
+      },
+      {
+        id: "p34", domain: 3, topic: "Medication Safety / ISMP",
+        stem: "Which strategy sits at the TOP of the ISMP Hierarchy of Effectiveness for preventing high-alert medication errors (e.g., concentrated potassium chloride or insulin)?",
+        options: ["Staff education and annual competency quizzes", "Forcing functions and constraints (e.g., removing concentrated KCl vials from floor stock)", "Adding bold red warning stickers to vials", "Double-check policies"],
+        correct: 1,
+        rationale: "In ISMP's Hierarchy of Effectiveness, system-level forcing functions and constraints (removing hazards, smart pump hard stops) are the highest-leverage interventions, whereas education and warning labels are weakest.",
+        distractors: "Warning labels, rules/policies, and education rely on human vigilance and sit at the bottom of the ISMP hierarchy.",
+        anchor: "ISMP Hierarchy: Forcing Functions/Constraints > Automation/Barcoding > Reminders > Policies > Education.",
+        source: "ISMP Hierarchy of Effectiveness"
+      },
+      {
+        id: "p35", domain: 3, topic: "Formulary & MUE",
+        stem: "A hospital Pharmacy & Therapeutics (P&T) committee conducts a Medication Use Evaluation (MUE) on IV acetaminophen due to rising costs without clear benefit over PO/rectal routes. What is the BEST next step after identifying inappropriate IV use?",
+        options: ["Immediately ban all acetaminophen", "Implement targeted EHR order-set criteria for use (NPO/intolerance) with prospective audit", "Send a single email to all physicians", "Increase the hospital charge master price"],
+        correct: 1,
+        rationale: "An MUE is a quality-improvement cycle: criteria-based EHR order restrictions (e.g., restricting IV acetaminophen to NPO patients) paired with audit/feedback sustainably align practice with evidence and stewardship.",
+        distractors: "Passive emails rarely change prescribing; banning all acetaminophen harms NPO post-op patients.",
+        anchor: "MUE Best Practice: Criteria-for-Use EHR Guardrails + Ongoing Audit & Feedback.",
+        source: "ASHP Guidelines on MUE / BPS Domain 3"
+      },
+      {
+        id: "p36", domain: 3, topic: "Quality Improvement",
+        stem: "A transitions-of-care pharmacist finds that 18% of discharged HF patients had medication discrepancies on admission. Which systematic process should be implemented to reduce adverse drug events across care transitions?",
+        options: ["Standardized admission and discharge Medication Reconciliation + warm handoff to outpatient pharmacy", "Discontinuing all outpatient meds on admission", "Relying solely on patient memory", "Eliminating discharge summaries"],
+        correct: 0,
+        rationale: "Best Possible Medication History (BPMH) and formal medication reconciliation at admission, transfer, and discharge is a Joint Commission National Patient Safety Goal (NPSG) proven to cut ADEs and readmissions.",
+        distractors: "Informal reliance on patient memory leaves high rates of omission and duplication errors.",
+        anchor: "Transitions of Care: BPMH + Formal Med Rec at every admission, transfer, and discharge (TJC NPSG).",
+        source: "BPS BCPS Domain 3 / TJC NPSG"
+      }
+    ];
+
+    const FLASHCARDS = [
+      { id: "pf1", category: "Cardiology & Anticoag", front: "4 Pillars of HFrEF (EF <=40%) GDMT & Contraindicated Drugs?", back: "\u2022 4 Pillars: ARNI (or ACEi/ARB) + Evidence-based BB (carvedilol, metoprolol succinate, bisoprolol) + MRA (spironolactone/eplerenone) + SGLT2i (dapagliflozin/empagliflozin).\n\u2022 AVOID: Cilostazol (PDE-3i), non-DHP CCBs (diltiazem/verapamil), NSAIDs, TZDs.", ref: "ACC/AHA HF" },
+      { id: "pf2", category: "Cardiology & Anticoag", front: "High-Intensity Statins (>=50% LDL-C reduction) & Mechanical Valve Anticoagulation?", back: "\u2022 High-Intensity Statins: Atorvastatin 40\u201380 mg OR Rosuvastatin 20\u201340 mg.\n\u2022 Mechanical Heart Valves or Mod-Severe Mitral Stenosis: WARFARIN ONLY (DOACs are contraindicated!).", ref: "ACC/AHA" },
+      { id: "pf3", category: "Cardiology & Anticoag", front: "DOAC Acute VTE Lead-In Dosing (Apixaban vs. Rivaroxaban vs. Dabigatran)?", back: "\u2022 Apixaban: 10 mg BID \u00D77d \u2192 5 mg BID.\n\u2022 Rivaroxaban: 15 mg BID \u00D721d \u2192 20 mg daily (take with food!).\n\u2022 Dabigatran / Edoxaban: Require 5\u201310d parenteral heparin/LMWH lead-in FIRST.", ref: "CHEST / ASH VTE" },
+      { id: "pf4", category: "Cardiology & Anticoag", front: "Acute Ischemic Stroke BP Thresholds (Thrombolysis vs. No Thrombolysis)?", back: "\u2022 Receiving tPA/TNK: Lower to <185/110 mmHg before infusion; keep <180/105 for 24h (labetalol/nicardipine IV).\n\u2022 No thrombolysis: Permissive hypertension up to 220/120 mmHg.", ref: "AHA/ASA Stroke" },
+      { id: "pf5", category: "Endocrine, Renal & Pulm", front: "ADA 2026 Key Updates: High-Risk SBP Target, CKD & HFpEF Drug Choices?", back: "\u2022 High CV/Renal risk SBP target: <120 mmHg.\n\u2022 CKD: Max ACEi/ARB + SGLT2i (non-dialysis) + Finerenone/GLP-1 RA.\n\u2022 HFpEF (EF >40%) + T2DM: SGLT2i + Finerenone / GLP-1 or GIP/GLP-1 RA.", ref: "ADA 2026" },
+      { id: "pf6", category: "Endocrine, Renal & Pulm", front: "GOLD COPD Group E Therapy & GINA Asthma Track 1?", back: "\u2022 COPD Group E (>=2 mod exac or >=1 hosp): LABA + LAMA (+ ICS if blood eosinophils \u2265300 cells/mcL).\n\u2022 Asthma Track 1: Low-dose ICS-formoterol PRN/MART (avoid SABA monotherapy).", ref: "GOLD 2026 / GINA" },
+      { id: "pf7", category: "Endocrine, Renal & Pulm", front: "SBP (Spontaneous Bacterial Peritonitis) Diagnostic Cutoff & Albumin Dosing?", back: "\u2022 Diagnosis: Ascitic fluid PMN \u2265250 cells/mm3.\n\u2022 Treatment: Ceftriaxone 2 g IV q24h (or cefotaxime) + IV Albumin 1.5 g/kg Day 1 and 1.0 g/kg Day 3.", ref: "AASLD" },
+      { id: "pf8", category: "Endocrine, Renal & Pulm", front: "Gout Urate-Lowering Therapy (ULT) Initiation & Prophylaxis Rules?", back: "\u2022 Start allopurinol \u2264100 mg/d (\u226450 mg/d if CKD >=4); titrate to serum urate <6 mg/dL.\n\u2022 Pair with 3\u20136 months flare prophylaxis (colchicine/NSAID/steroid); do NOT stop ULT during acute flares.", ref: "ACR Gout" },
+      { id: "pf9", category: "Endocrine, Renal & Pulm", front: "KDIGO CKD SGLT2i Threshold & Nephrotoxic Meds to Avoid?", back: "\u2022 Initiate SGLT2i in CKD if eGFR \u226520 (with or without diabetes), continue until dialysis.\n\u2022 Avoid NSAIDs, contrast/aminoglycosides when possible; adjust renally cleared drugs (DOACs, gabapentin, LMWH).", ref: "KDIGO" },
+      { id: "pf10", category: "Critical Care & Neuro/Psych", front: "ABG Acid-Base Interpretation & Winter's Formula?", back: "\u2022 Normal pH (7.35\u20137.45) with abnormal PaCO2 & HCO3- = Compensated.\n\u2022 Metabolic Acidosis Winter's Formula: Expected PaCO2 = (1.5 \u00D7 HCO3-) + 8 \u00B1 2.", ref: "BPS Critical Care" },
+      { id: "pf11", category: "Critical Care & Neuro/Psych", front: "Septic Shock Vasopressor Order & Opioid Choice in AKI?", back: "\u2022 Sepsis Pressors: 1st Norepinephrine \u2192 2nd Vasopressin (0.03 u/min) \u2192 3rd Epinephrine (+ hydrocortisone 200 mg/d).\n\u2022 AKI Opioid: Fentanyl or Hydromorphone (avoid Morphine M3G/M6G buildup).", ref: "SCC / BPS" },
+      { id: "pf12", category: "Critical Care & Neuro/Psych", front: "Parkinson Disease: Entacapone Toxicity & Safe Antipsychotics?", back: "\u2022 Entacapone + Carbidopa/Levodopa hallucinations/dyskinesias \u2192 Decrease Carbidopa/Levodopa dose.\n\u2022 Safe antipsychotics in PD: Pimavanserin, Quetiapine, Clozapine (avoid haloperidol/risperidone/olanzapine).", ref: "BPS Sample Item" },
+      { id: "pf13", category: "Critical Care & Neuro/Psych", front: "Lithium Lab Effect, Therapeutic Range, & Drugs That Increase Lithium Levels?", back: "\u2022 Causes benign leukocytosis (high WBC).\n\u2022 Maintenance target: 0.6\u20131.2 mEq/L.\n\u2022 NSAIDs, ACEi/ARBs, and Thiazide diuretics DECREASE renal clearance \u2192 Lithium toxicity!", ref: "BPS Psych" },
+      { id: "pf14", category: "Critical Care & Neuro/Psych", front: "AGS Beers Criteria Top Drugs to Avoid in Older Adults & Pregnancy Migraine?", back: "\u2022 Beers Avoid: Diphenhydramine, Benzos/Z-drugs, Glyburide, Sliding-scale insulin alone.\n\u2022 Acute Migraine in Pregnancy: Acetaminophen 1st-line (avoid ergots/valproate/topiramate).", ref: "AGS / BPS" },
+      { id: "pf15", category: "Critical Care & Neuro/Psych", front: "CINV Prophylaxis for Highly Emetogenic Chemotherapy (HEC)?", back: "\u2022 4-Drug Regimen on Day 1: NK1 antagonist + 5-HT3 antagonist + Dexamethasone + Olanzapine.", ref: "NCCN / ASCO" },
+      { id: "pf16", category: "Biostats, EBM & Safety", front: "Statistical Test Matrix (Parametric vs. Non-Parametric)?", back: "\u2022 2 Independent Groups: t-test (normal) | Mann-Whitney U (skewed/ordinal).\n\u2022 \u22653 Independent Groups: One-way ANOVA | Kruskal-Wallis.\n\u2022 Proportions/Nominal: Chi-square or Fisher's exact.", ref: "ACCP Biostats" },
+      { id: "pf17", category: "Biostats, EBM & Safety", front: "Type I vs. Type II Error, Intention-to-Treat (ITT), and NNT?", back: "\u2022 Type I (\u03B1): False positive. Type II (\u03B2): False negative (low power).\n\u2022 ITT: Preserves randomization in superiority trials.\n\u2022 NNT = 1 / ARR (in decimal); 95% CI for HR/RR/OR crossing 1.0 = NOT significant.", ref: "BPS Domain 2" },
+      { id: "pf18", category: "Biostats, EBM & Safety", front: "Pharmacoeconomics: CMA vs. CEA vs. CUA vs. CBA?", back: "\u2022 CMA: Equal clinical outcomes, compare $.\n\u2022 CEA: $/natural unit (mmHg, life-year).\n\u2022 CUA: $/QALY.\n\u2022 CBA: Both cost and benefit in dollars.", ref: "BPS Domain 2" },
+      { id: "pf19", category: "Biostats, EBM & Safety", front: "Reporting Systems: VAERS vs. FDA MedWatch vs. ISMP MERP?", back: "\u2022 Vaccine adverse event \u2192 CDC/FDA VAERS.\n\u2022 Drug ADR / product defect \u2192 FDA MedWatch.\n\u2022 Medication/dispensing/route error \u2192 ISMP MERP.", ref: "BPS Domain 3" },
+      { id: "pf20", category: "Biostats, EBM & Safety", front: "BPS BCPS Exam Format & 2025+ Domain Weights?", back: "\u2022 150 items (125 scored + 25 pretest), 3h 45m (~90s/Q), forward-only, pass = 500/800.\n\u2022 Weights: Domain 1 Pharmacotherapy (65%), Domain 2 Evidence/Ed (25%), Domain 3 Systems/Pop Health (10%).", ref: "BPS Candidate Guide" }
+    ];
+
+    const STORAGE_KEY = "bcps_prep_state_v1";
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+
+    function defaultState() {
+      return { streak: 0, lastStudyDate: null, dailyGoal: 15, todayDate: todayStr(), todayAnswered: 0, questionStats: {}, flashcardStats: {} };
+    }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const st = Object.assign(defaultState(), JSON.parse(raw));
+        if (st.todayDate !== todayStr()) { st.todayDate = todayStr(); st.todayAnswered = 0; }
+        return st;
+      } catch (e) { return defaultState(); }
+    }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+    let state = loadState();
+
+    function updateSM2(rec, q) {
+      let ease = rec.ease || 2.5, reps = rec.reps || 0, interval = rec.interval || 0;
+      if (q < 3) { reps = 0; interval = 1; }
+      else { interval = reps === 0 ? 1 : reps === 1 ? 4 : Math.round(interval * ease); reps += 1; }
+      ease = Math.max(1.3, ease + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)));
+      const d = new Date(); d.setDate(d.getDate() + interval);
+      return { ...rec, ease: Number(ease.toFixed(2)), reps, interval, due: d.toISOString().slice(0, 10) };
+    }
+    const isDue = r => !r || !r.due || r.due <= todayStr();
+
+    function recordDailyActivity() {
+      const t = todayStr();
+      if (state.lastStudyDate !== t) {
+        const diff = state.lastStudyDate ? Math.round((new Date(t) - new Date(state.lastStudyDate)) / 86400000) : 0;
+        state.streak = diff === 1 ? state.streak + 1 : 1;
+        state.lastStudyDate = t;
+      }
+      state.todayAnswered += 1;
+      saveState();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.remove("hidden");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+
+    const tabs = ["hub", "practice", "flashcards", "lab", "resources"];
+    function switchTab(target) {
+      tabs.forEach(t => document.getElementById(`view-${t}`).classList.toggle("hidden", t !== target));
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === target;
+        if (btn.closest("nav")) {
+          btn.className = active
+            ? "tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition bg-white text-slate-900 shadow-sm"
+            : "tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition text-slate-600 hover:text-slate-900";
+        } else {
+          btn.className = active
+            ? "tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-emerald-700 font-semibold nav-label"
+            : "tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-500 nav-label";
+        }
+      });
+      if (target === "hub") renderHub();
+      if (target === "flashcards") renderFlashcard();
+    }
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+    let domainChartInstance = null;
+    function getDomainStats(dId) {
+      const qs = QUESTIONS.filter(q => q.domain === dId);
+      let attempts = 0, correct = 0;
+      qs.forEach(q => { const s = state.questionStats[q.id]; if (s) { attempts += s.attempts || 0; correct += s.correct || 0; } });
+      return { attempts, correct, pct: attempts ? Math.round((correct / attempts) * 100) : 0, totalQ: qs.length };
+    }
+
+    function renderHub() {
+      document.getElementById("header-streak").textContent = `${state.streak}d`;
+      document.getElementById("stat-today").textContent = state.todayAnswered;
+      document.getElementById("stat-goal").textContent = state.dailyGoal;
+      document.getElementById("goal-bar").style.width = `${Math.min(100, Math.round((state.todayAnswered / Math.max(1, state.dailyGoal)) * 100))}%`;
+
+      const dueQs = QUESTIONS.filter(q => isDue(state.questionStats[q.id])).length;
+      document.getElementById("stat-due").textContent = dueQs;
+      document.getElementById("daily-queue-count").textContent = Math.min(10, Math.max(5, dueQs));
+
+      let att = 0, corr = 0;
+      Object.values(state.questionStats).forEach(s => { att += s.attempts || 0; corr += s.correct || 0; });
+      document.getElementById("stat-accuracy").textContent = att ? `${Math.round((corr / att) * 100)}%` : "\u2014";
+
+      const metrics = DOMAINS.map(d => ({ ...d, ...getDomainStats(d.id) }));
+      document.getElementById("domain-cards-list").innerHTML = metrics.map(d => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-slate-900 truncate">D${d.id}: ${d.short} (${d.weight}%)</div>
+            <div class="text-[11px] text-slate-500">${d.totalQ} cases &bull; Accuracy: <span class="font-bold ${d.pct >= 75 ? 'text-emerald-600' : 'text-amber-600'}">${d.attempts ? d.pct + '%' : 'Unassessed'}</span></div>
+          </div>
+          <button data-drill-domain="${d.id}" class="drill-btn shrink-0 px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-emerald-500 text-xs font-semibold text-emerald-700">Drill</button>
+        </div>
+      `).join("");
+      document.querySelectorAll(".drill-btn").forEach(b => b.addEventListener("click", () => {
+        switchTab("practice");
+        document.getElementById("select-mode").value = "domain";
+        document.getElementById("select-domain").value = b.dataset.drillDomain;
+        document.getElementById("select-length").value = "all";
+        startSession();
+      }));
+
+      const ctx = document.getElementById("domainChart").getContext("2d");
+      if (domainChartInstance) domainChartInstance.destroy();
+      domainChartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: metrics.map(d => `D${d.id}: ${d.short}`),
+          datasets: [
+            { label: "Your Accuracy (%)", data: metrics.map(d => d.pct), backgroundColor: metrics.map(d => d.pct >= 75 ? "rgba(5, 150, 105, 0.85)" : "rgba(245, 158, 11, 0.8)"), borderRadius: 6 },
+            { label: "BPS Exam Weight (%)", data: metrics.map(d => d.weight), backgroundColor: "rgba(99, 102, 241, 0.35)", borderColor: "rgba(99, 102, 241, 0.8)", borderWidth: 1, borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100, ticks: { callback: v => v + "%" } } } }
+      });
+    }
+
+    // ==================== PRACTICE ENGINE ====================
+    let autoCoverEnabled = true, qPaceInterval = null;
+    let session = { mode: "adaptive", queue: [], index: 0, selectedOption: null, answered: false, results: [], highlightMode: false, coverOptions: true, struckOptions: new Set(), timerInterval: null, secondsRemaining: 0, totalSeconds: 0, qStartTime: Date.now(), usedCoverThisQ: false };
+
+    function startSession() {
+      clearInterval(session.timerInterval);
+      const mode = document.getElementById("select-mode").value;
+      const dVal = document.getElementById("select-domain").value;
+      const lVal = document.getElementById("select-length").value;
+      let pool = dVal === "all" ? [...QUESTIONS] : QUESTIONS.filter(q => q.domain === Number(dVal));
+
+      if (mode === "adaptive") {
+        pool.sort((a, b) => {
+          const da = isDue(state.questionStats[a.id]) ? 0 : 1, db = isDue(state.questionStats[b.id]) ? 0 : 1;
+          return da !== db ? da - db : (state.questionStats[a.id]?.correct || 0) - (state.questionStats[b.id]?.correct || 0);
+        });
+      } else { pool.sort(() => Math.random() - 0.5); }
+
+      const queue = pool.slice(0, lVal === "all" ? pool.length : Math.min(pool.length, Number(lVal)));
+      session = { mode, queue, index: 0, selectedOption: null, answered: false, results: [], highlightMode: false, coverOptions: true, struckOptions: new Set(), timerInterval: null, secondsRemaining: queue.length * 90, totalSeconds: queue.length * 90, qStartTime: Date.now(), usedCoverThisQ: false };
+
+      document.getElementById("session-summary").classList.add("hidden");
+      document.getElementById("question-container").classList.remove("hidden");
+      const banner = document.getElementById("bps-banner");
+      if (mode === "bps") {
+        banner.classList.remove("hidden");
+        document.getElementById("timer-readout").textContent = formatTime(session.secondsRemaining);
+        session.timerInterval = setInterval(() => {
+          session.secondsRemaining -= 1;
+          document.getElementById("timer-readout").textContent = formatTime(Math.max(0, session.secondsRemaining));
+          const el = session.totalSeconds - session.secondsRemaining;
+          document.getElementById("pace-readout").textContent = `${Math.round(el / Math.max(1, session.results.length))}s/q`;
+          if (session.secondsRemaining <= 0) { clearInterval(session.timerInterval); finishSession(); }
+        }, 1000);
+      } else { banner.classList.add("hidden"); }
+      renderQuestion();
+    }
+
+    const formatTime = s => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+
+    function renderQuestion() {
+      const q = session.queue[session.index];
+      session.selectedOption = null; session.answered = false; session.struckOptions = new Set(); session.qStartTime = Date.now();
+      session.coverOptions = autoCoverEnabled && session.mode !== "bps";
+      session.usedCoverThisQ = session.coverOptions;
+      clearInterval(qPaceInterval);
+      const paceEl = document.getElementById("live-q-pace");
+      if (paceEl) {
+        paceEl.textContent = "0s / 90s target";
+        paceEl.className = "font-mono font-bold text-indigo-700";
+        qPaceInterval = setInterval(() => {
+          if (session.answered) return;
+          const sec = Math.round((Date.now() - session.qStartTime) / 1000);
+          paceEl.textContent = `${sec}s / 90s target`;
+          paceEl.className = sec > 90 ? "font-mono font-bold text-rose-600" : "font-mono font-bold text-indigo-700";
+        }, 1000);
+      }
+
+      document.getElementById("q-progress-pill").textContent = `Question ${session.index + 1} of ${session.queue.length}`;
+      document.getElementById("q-domain-pill").textContent = `Domain ${q.domain}`;
+      document.getElementById("q-topic-pill").textContent = q.topic;
+
+      const stemEl = document.getElementById("q-stem");
+      stemEl.innerHTML = q.stem.split(" ").map(w => `<span class="stem-word rounded px-0.5">${w}</span>`).join(" ");
+      stemEl.querySelectorAll(".stem-word").forEach(sp => sp.addEventListener("click", () => { if (session.highlightMode) sp.classList.toggle("stem-highlight"); }));
+
+      renderOptions();
+      document.getElementById("btn-submit-answer").disabled = true;
+      document.getElementById("btn-submit-answer").classList.remove("hidden");
+      document.getElementById("btn-next-question").classList.add("hidden");
+      document.getElementById("rationale-panel").classList.add("hidden");
+    }
+
+    function renderOptions() {
+      const q = session.queue[session.index], optsEl = document.getElementById("q-options"), letters = ["A", "B", "C", "D"];
+      if (session.coverOptions && !session.answered) {
+        optsEl.innerHTML = `<div class="p-6 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-center space-y-2"><div class="text-sm font-bold text-slate-700">Options Covered (Active Recall)</div><p class="text-xs text-slate-500">Predict your pharmacotherapy answer before revealing A&ndash;D.</p><button id="btn-reveal-covered" class="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">Reveal Options</button></div>`;
+        document.getElementById("btn-reveal-covered").addEventListener("click", () => { session.coverOptions = false; renderOptions(); });
+        return;
+      }
+      optsEl.innerHTML = q.options.map((txt, idx) => {
+        const sel = session.selectedOption === idx, struck = session.struckOptions.has(idx);
+        let cls = "border-slate-200 hover:border-emerald-400 bg-white";
+        if (session.answered) {
+          if (idx === q.correct) cls = "border-emerald-500 bg-emerald-50";
+          else if (sel && idx !== q.correct) cls = "border-rose-400 bg-rose-50";
+          else cls = "border-slate-200 bg-slate-50 opacity-75";
+        } else if (sel) cls = "border-emerald-600 bg-emerald-50 ring-2 ring-emerald-500/20";
+        return `<div class="flex items-stretch gap-2"><button data-opt-idx="${idx}" class="opt-btn flex-1 text-left p-3.5 rounded-xl border transition flex items-start gap-3 ${cls}" ${session.answered ? "disabled" : ""}><span class="w-6 h-6 rounded-md text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${sel ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'}">${letters[idx]}</span><span class="text-sm text-slate-800 leading-snug ${struck ? 'option-struck' : ''}">${txt}</span></button>${!session.answered ? `<button data-strike-idx="${idx}" class="strike-btn px-2.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-400 hover:text-slate-700" title="Strikeout"><i data-lucide="strikethrough" class="w-4 h-4"></i></button>` : ""}</div>`;
+      }).join("");
+      lucide.createIcons();
+      optsEl.querySelectorAll(".opt-btn").forEach(b => b.addEventListener("click", () => { session.selectedOption = Number(b.dataset.optIdx); document.getElementById("btn-submit-answer").disabled = false; renderOptions(); }));
+      optsEl.querySelectorAll(".strike-btn").forEach(b => b.addEventListener("click", () => { const i = Number(b.dataset.strikeIdx); session.struckOptions.has(i) ? session.struckOptions.delete(i) : session.struckOptions.add(i); renderOptions(); }));
+    }
+
+    document.getElementById("btn-auto-cover").addEventListener("click", () => {
+      autoCoverEnabled = !autoCoverEnabled;
+      const b = document.getElementById("btn-auto-cover");
+      b.innerHTML = `<i data-lucide="shield" class="w-3.5 h-3.5"></i> Auto-Cover: ${autoCoverEnabled ? "ON" : "OFF"}`;
+      b.className = autoCoverEnabled
+        ? "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-emerald-500 bg-emerald-50 text-xs font-semibold text-emerald-800 transition"
+        : "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-100 transition";
+      lucide.createIcons();
+      if (!session.answered) { session.coverOptions = autoCoverEnabled; if (autoCoverEnabled) session.usedCoverThisQ = true; renderOptions(); }
+      showToast(autoCoverEnabled ? "Auto-Cover ON: predict before viewing A-D." : "Auto-Cover OFF.");
+    });
+
+    document.getElementById("btn-toggle-highlight").addEventListener("click", () => {
+      session.highlightMode = !session.highlightMode;
+      showToast(session.highlightMode ? "Highlight mode ON: click words in stem." : "Highlight mode OFF.");
+    });
+    document.getElementById("btn-cover-options").addEventListener("click", () => { session.coverOptions = !session.coverOptions; renderOptions(); });
+
+    document.getElementById("btn-submit-answer").addEventListener("click", () => {
+      if (session.selectedOption === null || session.answered) return;
+      const q = session.queue[session.index], isCorrect = session.selectedOption === q.correct, timeSec = Math.round((Date.now() - session.qStartTime) / 1000);
+      session.answered = true;
+      session.results.push({ qId: q.id, domain: q.domain, correct: isCorrect, timeSec, usedStrike: session.struckOptions.size > 0, usedCover: session.usedCoverThisQ });
+      const prev = state.questionStats[q.id] || { ease: 2.5, interval: 0, reps: 0, attempts: 0, correct: 0 };
+      prev.attempts = (prev.attempts || 0) + 1;
+      if (isCorrect) prev.correct = (prev.correct || 0) + 1;
+      state.questionStats[q.id] = updateSM2(prev, isCorrect ? 4 : 1);
+      recordDailyActivity();
+
+      if (session.mode === "bps") {
+        if (session.index + 1 < session.queue.length) { session.index += 1; renderQuestion(); }
+        else finishSession();
+        return;
+      }
+      renderOptions();
+      document.getElementById("btn-submit-answer").classList.add("hidden");
+      document.getElementById("btn-next-question").classList.remove("hidden");
+      document.getElementById("btn-next-question").textContent = session.index + 1 < session.queue.length ? "Next Question \u2192" : "View Summary \u2192";
+      const v = document.getElementById("rationale-verdict");
+      v.className = isCorrect ? "p-4 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 text-sm font-semibold" : "p-4 rounded-xl border border-rose-300 bg-rose-50 text-rose-900 text-sm font-semibold";
+      v.textContent = isCorrect ? `Correct! (${timeSec}s)` : `Incorrect (${timeSec}s) \u2014 Answer: ${["A","B","C","D"][q.correct]}. ${q.options[q.correct]}`;
+      document.getElementById("rationale-explanation").textContent = q.rationale;
+      document.getElementById("rationale-source").textContent = `Reference: ${q.source}`;
+      document.getElementById("rationale-distractors").textContent = q.distractors;
+      document.getElementById("rationale-anchor").textContent = q.anchor;
+      document.getElementById("rationale-panel").classList.remove("hidden");
+    });
+
+    document.querySelectorAll(".sm2-btn").forEach(b => b.addEventListener("click", () => {
+      const q = session.queue[session.index];
+      state.questionStats[q.id] = updateSM2(state.questionStats[q.id] || {}, Number(b.dataset.sm2));
+      saveState(); showToast(`Scheduled in ${state.questionStats[q.id].interval} day(s).`);
+      if (session.index + 1 < session.queue.length) { session.index += 1; renderQuestion(); } else finishSession();
+    }));
+
+    document.getElementById("btn-next-question").addEventListener("click", () => {
+      if (session.index + 1 < session.queue.length) { session.index += 1; renderQuestion(); } else finishSession();
+    });
+
+    function finishSession() {
+      clearInterval(session.timerInterval);
+      document.getElementById("question-container").classList.add("hidden");
+      document.getElementById("bps-banner").classList.add("hidden");
+      document.getElementById("session-summary").classList.remove("hidden");
+      const total = session.results.length, corr = session.results.filter(r => r.correct).length;
+      const avgSec = total ? Math.round(session.results.reduce((s, r) => s + r.timeSec, 0) / total) : 0;
+      const strikePct = total ? Math.round((session.results.filter(r => r.usedStrike).length / total) * 100) : 0;
+      const coverPct = total ? Math.round((session.results.filter(r => r.usedCover).length / total) * 100) : 0;
+      document.getElementById("summary-score").textContent = `${total ? Math.round((corr / total) * 100) : 0}%`;
+      document.getElementById("summary-subtitle").textContent = `${corr} of ${total} correct \u2022 Avg pace: ${avgSec}s/q (target \u226490s) \u2022 Used Cover: ${coverPct}% \u2022 Used Strikeout: ${strikePct}%`;
+      const byD = {};
+      session.results.forEach(r => { if (!byD[r.domain]) byD[r.domain] = { c: 0, t: 0 }; byD[r.domain].t++; if (r.correct) byD[r.domain].c++; });
+      document.getElementById("summary-domain-breakdown").innerHTML = Object.entries(byD).map(([id, v]) => {
+        const d = DOMAINS.find(x => x.id === Number(id)), p = Math.round((v.c / v.t) * 100);
+        return `<div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><div class="text-xs font-bold text-slate-600">D${d.id}: ${d.short}</div><div class="text-lg font-extrabold ${p >= 75 ? 'text-emerald-600' : 'text-amber-600'}">${v.c}/${v.t} (${p}%)</div></div>`;
+      }).join("");
+      const missed = session.results.filter(r => !r.correct);
+      document.getElementById("summary-review-list").innerHTML = missed.length === 0
+        ? `<div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-semibold text-emerald-800">Clean sweep! Zero missed items.</div>`
+        : missed.map(m => { const q = QUESTIONS.find(x => x.id === m.qId); return `<div class="p-4 rounded-xl border border-rose-200 bg-rose-50/40 space-y-1"><div class="text-sm font-bold text-slate-900">${q.stem}</div><div class="text-xs font-semibold text-emerald-700">Correct: ${q.options[q.correct]}</div><div class="text-xs text-slate-700">${q.rationale}</div></div>`; }).join("");
+    }
+
+    document.getElementById("btn-launch-session").addEventListener("click", startSession);
+    document.getElementById("btn-summary-restart").addEventListener("click", startSession);
+    document.getElementById("btn-summary-hub").addEventListener("click", () => switchTab("hub"));
+    document.getElementById("btn-start-daily").addEventListener("click", () => { switchTab("practice"); document.getElementById("select-mode").value = "adaptive"; document.getElementById("select-domain").value = "all"; document.getElementById("select-length").value = "10"; startSession(); });
+    document.getElementById("btn-start-bps").addEventListener("click", () => { switchTab("practice"); document.getElementById("select-mode").value = "bps"; document.getElementById("select-domain").value = "all"; document.getElementById("select-length").value = "15"; startSession(); });
+    document.getElementById("quick-flashcards").addEventListener("click", () => switchTab("flashcards"));
+    document.getElementById("quick-practice").addEventListener("click", () => { switchTab("practice"); startSession(); });
+    document.getElementById("quick-lab").addEventListener("click", () => switchTab("lab"));
+
+    // ==================== FLASHCARDS ====================
+    let fcIndex = 0, fcDeck = [...FLASHCARDS];
+    function filterFlashcards() {
+      const f = document.getElementById("fc-filter").value;
+      fcDeck = f === "due" ? FLASHCARDS.filter(c => isDue(state.flashcardStats[c.id])) : f === "all" ? [...FLASHCARDS] : FLASHCARDS.filter(c => c.category === f);
+      if (fcDeck.length === 0) fcDeck = [...FLASHCARDS];
+      fcIndex = 0; renderFlashcard();
+    }
+    function renderFlashcard() {
+      const card = fcDeck[fcIndex % fcDeck.length];
+      document.getElementById("fc-inner").classList.remove("is-flipped");
+      document.getElementById("fc-index").textContent = (fcIndex % fcDeck.length) + 1;
+      document.getElementById("fc-total").textContent = fcDeck.length;
+      document.getElementById("fc-category").textContent = card.category;
+      document.getElementById("fc-front").textContent = card.front;
+      document.getElementById("fc-back").textContent = card.back;
+      document.getElementById("fc-ref").textContent = card.ref;
+    }
+    document.getElementById("fc-card-wrapper").addEventListener("click", () => document.getElementById("fc-inner").classList.toggle("is-flipped"));
+    document.getElementById("fc-filter").addEventListener("change", filterFlashcards);
+    document.querySelectorAll(".fc-rate-btn").forEach(b => b.addEventListener("click", () => {
+      const card = fcDeck[fcIndex % fcDeck.length];
+      state.flashcardStats[card.id] = updateSM2(state.flashcardStats[card.id] || {}, Number(b.dataset.fcRate));
+      saveState(); showToast(`Card scheduled in ${state.flashcardStats[card.id].interval} day(s).`);
+      fcIndex = (fcIndex + 1) % fcDeck.length; renderFlashcard();
+    }));
+
+    // ==================== CLINICAL & EBM LAB ====================
+    function calcABG() {
+      const ph = Number(document.getElementById("abg-ph").value) || 7.40;
+      const co2 = Number(document.getElementById("abg-co2").value) || 40;
+      const hco3 = Number(document.getElementById("abg-hco3").value) || 24;
+      const comp = (ph >= 7.35 && ph <= 7.45 && (co2 < 35 || co2 > 45 || hco3 < 22 || hco3 > 26));
+      let primary = "Normal Acid-Base Balance", detail = "pH, PaCO2, and HCO3- are within reference ranges.";
+      if (ph < 7.40 && (hco3 < 22 || co2 > 45)) {
+        if (hco3 < 22 && (ph < 7.35 || co2 < 35)) {
+          const expCo2 = 1.5 * hco3 + 8;
+          primary = (comp ? "Compensated" : "Uncompensated/Partial") + " Metabolic Acidosis";
+          detail = `Winter's expected PaCO2: ${(expCo2 - 2).toFixed(0)}-${(expCo2 + 2).toFixed(0)} mmHg (measured: ${co2}).`;
+        } else {
+          primary = (comp ? "Compensated" : "Uncompensated") + " Respiratory Acidosis";
+          detail = "Elevated PaCO2 driving acidemia.";
+        }
+      } else if (ph > 7.40 && (hco3 > 26 || co2 < 35)) {
+        if (hco3 > 26 && (ph > 7.45 || co2 > 45)) {
+          primary = (comp ? "Compensated" : "Uncompensated") + " Metabolic Alkalosis";
+          detail = "Elevated HCO3- with compensatory CO2 retention.";
+        } else {
+          primary = (comp ? "Compensated" : "Uncompensated") + " Respiratory Alkalosis";
+          detail = "Low PaCO2 driving alkalemia.";
+        }
+      }
+      document.getElementById("res-abg-interp").textContent = primary;
+      document.getElementById("res-abg-detail").textContent = detail;
+    }
+    function calcCG() {
+      const age = Math.max(18, Number(document.getElementById("cg-age").value) || 65);
+      const wt = Math.max(20, Number(document.getElementById("cg-wt").value) || 70);
+      const scr = Math.max(0.2, Number(document.getElementById("cg-scr").value) || 1.0);
+      const sex = Number(document.getElementById("cg-sex").value) || 1;
+      const crcl = (((140 - age) * wt) / (72 * scr)) * sex;
+      document.getElementById("res-cg").textContent = `${crcl.toFixed(1)} mL/min`;
+    }
+    function calcEBM() {
+      const cer = Math.max(0, Number(document.getElementById("ebm-cer").value) || 0) / 100;
+      const eer = Math.max(0, Number(document.getElementById("ebm-eer").value) || 0) / 100;
+      const arr = Math.abs(cer - eer), rrr = cer > 0 ? (arr / cer) : 0, nnt = arr > 0 ? (1 / arr) : 0;
+      document.getElementById("res-arr").textContent = `${(arr * 100).toFixed(1)}%`;
+      document.getElementById("res-rrr").textContent = `${(rrr * 100).toFixed(1)}%`;
+      document.getElementById("res-nnt").textContent = arr > 0 ? `${Math.round(nnt)}` : "\u2014";
+    }
+    document.querySelectorAll(".abg-input").forEach(i => i.addEventListener("input", calcABG));
+    document.querySelectorAll(".cg-input").forEach(i => i.addEventListener("input", calcCG));
+    document.querySelectorAll(".ebm-input").forEach(i => i.addEventListener("input", calcEBM));
+    document.getElementById("btn-load-abg-bps").addEventListener("click", () => {
+      document.getElementById("abg-ph").value = 7.45;
+      document.getElementById("abg-co2").value = 55;
+      document.getElementById("abg-hco3").value = 40;
+      calcABG();
+      showToast("Loaded BPS NG-suction case (Compensated Metabolic Alkalosis).");
+    });
+
+    // ==================== SETTINGS ====================
+    document.getElementById("btn-settings").addEventListener("click", () => { document.getElementById("input-daily-goal").value = state.dailyGoal; document.getElementById("reset-confirm-box").classList.add("hidden"); document.getElementById("settings-modal").classList.remove("hidden"); });
+    document.getElementById("btn-close-settings").addEventListener("click", () => { state.dailyGoal = Math.max(5, Math.min(100, Number(document.getElementById("input-daily-goal").value) || 15)); saveState(); renderHub(); document.getElementById("settings-modal").classList.add("hidden"); });
+    document.getElementById("btn-export-json").addEventListener("click", () => { const b = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }); const u = URL.createObjectURL(b); const a = document.createElement("a"); a.href = u; a.download = `bcps_prep_${todayStr()}.json`; a.click(); URL.revokeObjectURL(u); showToast("Progress exported."); });
+    document.getElementById("btn-reset-progress").addEventListener("click", () => document.getElementById("reset-confirm-box").classList.remove("hidden"));
+    document.getElementById("btn-cancel-reset").addEventListener("click", () => document.getElementById("reset-confirm-box").classList.add("hidden"));
+    document.getElementById("btn-confirm-reset").addEventListener("click", () => { state = defaultState(); saveState(); renderHub(); document.getElementById("settings-modal").classList.add("hidden"); showToast("Progress reset."); });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      renderHub();
+      calcABG();
+      calcCG();
+      calcEBM();
+      startSession();
+    });
+  </script>
+</body>
+</html>
