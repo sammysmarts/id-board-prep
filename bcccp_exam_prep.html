@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BCCCP&reg; Daily Mastery &mdash; Critical Care Pharmacy Board Prep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .flashcard-perspective { perspective: 1000px; }
+    .flashcard-inner {
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flashcard-inner.is-flipped { transform: rotateY(180deg); }
+    .flashcard-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back { transform: rotateY(180deg); }
+    .stem-highlight { background-color: #fef08a; padding: 0 2px; border-radius: 2px; cursor: pointer; }
+    .option-struck { text-decoration: line-through; opacity: 0.45; }
+    @media (max-width: 640px) {
+      .nav-label { font-size: 0.72rem; }
+    }
+    body.tv-mode #q-stem { font-size: 1.55rem; line-height: 1.5; font-weight: 600; }
+    body.tv-mode .opt-btn span:last-child { font-size: 1.25rem; line-height: 1.45; }
+    body.tv-mode .opt-btn { padding: 1.15rem 1.35rem; min-height: 68px; }
+    body.tv-mode .opt-btn.tv-focus, body.tv-mode button:focus { outline: 4px solid #0284c7; outline-offset: 2px; }
+    body.tv-mode #fc-front, body.tv-mode #fc-back { font-size: 1.5rem; line-height: 1.5; }
+    body.tv-mode #rationale-explanation, body.tv-mode #rationale-distractors { font-size: 1.125rem; line-height: 1.55; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="stethoscope" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-slate-900 tracking-tight truncate">BCCCP&reg; Daily Mastery</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">BPS&reg; BCCCP &bull; SCCM/KDIGO 2026</span>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">SM-2 Spaced Repetition &bull; ICU ABG/PK/EBM Lab &bull; BPS Simulator</p>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl" aria-label="Main navigation">
+        <button data-tab="hub" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition bg-white text-slate-900 shadow-sm">Daily Hub</button>
+        <button data-tab="practice" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition text-slate-600 hover:text-slate-900">Practice &amp; Exam</button>
+        <button data-tab="flashcards" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition text-slate-600 hover:text-slate-900">Flashcards</button>
+        <button data-tab="lab" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition text-slate-600 hover:text-slate-900">ICU &amp; PK Lab</button>
+        <button data-tab="resources" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition text-slate-600 hover:text-slate-900">Resources &amp; Strategy</button>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold" title="Daily study streak">
+          <i data-lucide="flame" class="w-4 h-4 text-amber-500"></i>
+          <span id="header-streak">0d</span>
+        </div>
+        <button id="btn-tv-mode" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition" title="Large text &amp; remote shortcuts for Android TV / Treadmill">Treadmill TV</button>
+        <button id="btn-settings" class="p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition" title="Settings &amp; Data" aria-label="Settings">
+          <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div class="md:hidden border-t border-slate-100 bg-white px-2 py-1.5 flex justify-around">
+      <button data-tab="hub" class="tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-rose-700 font-semibold nav-label">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Hub</span>
+      </button>
+      <button data-tab="practice" class="tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-500 nav-label">
+        <i data-lucide="check-square" class="w-4 h-4"></i><span>Practice</span>
+      </button>
+      <button data-tab="flashcards" class="tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-500 nav-label">
+        <i data-lucide="layers" class="w-4 h-4"></i><span>Cards</span>
+      </button>
+      <button data-tab="lab" class="tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-500 nav-label">
+        <i data-lucide="calculator" class="w-4 h-4"></i><span>Lab</span>
+      </button>
+      <button data-tab="resources" class="tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-500 nav-label">
+        <i data-lucide="book-open" class="w-4 h-4"></i><span>Strategy</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- ==================== TAB 1: DAILY HUB ==================== -->
+    <section id="view-hub" class="space-y-6">
+      <div class="bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-emerald-200 text-xs font-semibold">
+              BPS Critical Care Pharmacy &bull; 150 Items (125 Scored + 25 Pretest) &bull; 3h 45m &bull; Pass: 500/800
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Your Daily BCCCP&reg; Readiness Engine</h1>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Built on the <strong class="text-white">BPS&reg; BCCCP Content Outline</strong> (65% Clinical ICU, 15% Practice Mgmt, 20% EBM &amp; Ed), <strong class="text-white">Surviving Sepsis 2026</strong>, <strong class="text-white">SCCM PADIS 2025</strong>, and <strong class="text-white">KDIGO 2026 AKI</strong> guidelines.</p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button id="btn-start-daily" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shadow-sm">
+                <i data-lucide="play" class="w-4 h-4"></i>
+                <span>Start Daily Adaptive Session (<span id="daily-queue-count">10</span> Qs)</span>
+              </button>
+              <button id="btn-start-bps" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition border border-white/15">
+                <i data-lucide="timer" class="w-4 h-4"></i>
+                BPS Forward-Only Sprint (90s/Q)
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+            <div class="bg-white/10 backdrop-blur rounded-xl p-3.5 border border-white/10 text-center">
+              <div class="text-xs text-slate-300 font-medium">Today's Goal</div>
+              <div class="text-2xl font-extrabold mt-1"><span id="stat-today">0</span><span class="text-sm font-normal text-slate-300">/<span id="stat-goal">15</span></span></div>
+              <div class="w-full bg-white/15 h-1.5 rounded-full mt-2 overflow-hidden">
+                <div id="goal-bar" class="bg-emerald-400 h-full rounded-full transition-all" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-xl p-3.5 border border-white/10 text-center">
+              <div class="text-xs text-slate-300 font-medium">Due Reviews</div>
+              <div id="stat-due" class="text-2xl font-extrabold mt-1 text-amber-300">0</div>
+              <div class="text-[11px] text-slate-300 mt-1">SM-2 Queue</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-xl p-3.5 border border-white/10 text-center">
+              <div class="text-xs text-slate-300 font-medium">Accuracy</div>
+              <div id="stat-accuracy" class="text-2xl font-extrabold mt-1 text-emerald-300">&mdash;</div>
+              <div class="text-[11px] text-slate-300 mt-1">Target &ge; 75%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="mb-4">
+            <h2 class="font-bold text-slate-900 text-lg">3-Domain Mastery vs. BPS Exam Weight</h2>
+            <p class="text-xs text-slate-500">Domain 1 (Clinical Knowledge &amp; Application) is 65%, Domain 2 (Practice Management &amp; QI) is 15%, and Domain 3 (EBM, Scholarship &amp; Education) is 20%.</p>
+          </div>
+          <div class="relative h-72">
+            <canvas id="domainChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-bold text-slate-900 text-lg">BPS Domains &mdash; Quick Drill</h2>
+              <span class="text-xs font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full">130 Cases</span>
+            </div>
+            <div id="domain-cards-list" class="space-y-2.5"></div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-4 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Daily Study Routine</div>
+            <div class="space-y-1.5 text-sm">
+              <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50">
+                <span class="text-slate-700">1. SM-2 Clinical Flashcards</span>
+                <button id="quick-flashcards" class="text-xs font-semibold text-rose-700 hover:underline">Open Cards &rarr;</button>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50">
+                <span class="text-slate-700">2. Auto-Cover Case Practice</span>
+                <button id="quick-practice" class="text-xs font-semibold text-rose-700 hover:underline">Start Set &rarr;</button>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50">
+                <span class="text-slate-700">3. ABG, CrCl &amp; Biostats Lab</span>
+                <button id="quick-lab" class="text-xs font-semibold text-rose-700 hover:underline">Open Lab &rarr;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PRACTICE & BPS SIMULATOR ==================== -->
+    <section id="view-practice" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="select-mode" class="text-xs font-semibold text-slate-500 uppercase">Mode</label>
+          <select id="select-mode" class="text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">
+            <option value="adaptive">Daily Adaptive Tutor (SM-2 + Interleaved)</option>
+            <option value="bps">BPS Forward-Only Simulator (90s/Q)</option>
+            <option value="domain">Focused Domain Drill</option>
+          </select>
+
+          <select id="select-domain" class="text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">
+            <option value="all">All 3 BPS Domains (Interleaved)</option>
+            <option value="1">Domain 1: Patient-Centered Pharmacotherapy (65%)</option>
+            <option value="2">Domain 2: Evidence to Practice &amp; Education (25%)</option>
+            <option value="3">Domain 3: Healthcare Systems &amp; Pop Health (10%)</option>
+          </select>
+
+          <select id="select-length" class="text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">
+            <option value="10">10 Questions</option>
+            <option value="15">15 Questions</option>
+            <option value="25">25 Questions</option>
+            <option value="all">Full Bank (130 Questions)</option>
+          </select>
+        </div>
+
+        <button id="btn-launch-session" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          New Session
+        </button>
+      </div>
+
+      <div id="bps-banner" class="hidden bg-slate-900 text-white rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 px-2.5 py-1 rounded-md border border-amber-400/30">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i> BPS Forward-Only Navigation
+          </span>
+          <span class="text-xs text-slate-300 hidden sm:inline">Cannot skip or return once confirmed. Target ~90s/item (150 Qs in 3h 45m).</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="text-xs text-slate-300">Pace: <span id="pace-readout" class="font-mono font-bold text-white">0s/q</span></div>
+          <div class="flex items-center gap-1.5 font-mono text-base font-bold text-emerald-300">
+            <i data-lucide="clock" class="w-4 h-4"></i>
+            <span id="timer-readout">15:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="question-container" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2">
+            <span id="q-progress-pill" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-bold">Question 1 of 10</span>
+            <span id="q-domain-pill" class="px-2.5 py-1 rounded-lg bg-rose-50 text-emerald-800 text-xs font-semibold">Domain 1</span>
+            <span id="q-topic-pill" class="px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-medium">Cardiology</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-auto-cover" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-emerald-500 bg-rose-50 text-xs font-semibold text-emerald-800 transition" title="Automatically cover options on every new question so you predict first">
+              <i data-lucide="shield" class="w-3.5 h-3.5"></i> Auto-Cover: ON
+            </button>
+            <button id="btn-toggle-highlight" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-amber-50 transition">
+              <i data-lucide="highlighter" class="w-3.5 h-3.5"></i> Highlight Stem
+            </button>
+            <button id="btn-cover-options" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-100 transition">
+              <i data-lucide="eye-off" class="w-3.5 h-3.5"></i> Cover Options
+            </button>
+          </div>
+        </div>
+
+        <!-- 3-Step Test-Taking Coach Bar -->
+        <div id="coach-bar" class="bg-indigo-50/80 border border-indigo-200 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-indigo-950">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="font-bold text-indigo-800 uppercase tracking-wide">3-Step BPS Protocol:</span>
+            <span><strong>1.</strong> Highlight labs, comorbidities &amp; qualifiers</span>
+            <span><strong>2.</strong> Predict drug/stat before revealing</span>
+            <span><strong>3.</strong> Strikeout 2 distractors &amp; commit (&le;90s)</span>
+          </div>
+          <span id="live-q-pace" class="font-mono font-bold text-indigo-700">0s / 90s target</span>
+        </div>
+
+        <div id="q-stem" class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed whitespace-pre-line"></div>
+        <div id="q-options" class="space-y-2.5"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <div class="text-xs text-slate-500">Use <span class="font-semibold">Strikeout</span> to eliminate contraindicated or second-line regimens.</div>
+          <div class="flex items-center gap-2">
+            <button id="btn-submit-answer" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-40 text-white font-semibold text-sm transition" disabled>Confirm Answer</button>
+            <button id="btn-next-question" class="hidden px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition">Next Question &rarr;</button>
+          </div>
+        </div>
+
+        <div id="rationale-panel" class="hidden border-t border-slate-200 pt-5 space-y-4">
+          <div id="rationale-verdict" class="p-4 rounded-xl border text-sm"></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-rose-700">Clinical &amp; Guideline Rationale</div>
+              <p id="rationale-explanation" class="text-sm text-slate-700 leading-relaxed"></p>
+              <p id="rationale-source" class="text-xs text-slate-500 pt-1 font-medium"></p>
+            </div>
+            <div class="bg-amber-50/70 rounded-xl p-4 border border-amber-200 space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-800">Why Distractors Fail &amp; Exam Pearl</div>
+              <p id="rationale-distractors" class="text-sm text-slate-700 leading-relaxed"></p>
+              <p id="rationale-anchor" class="text-xs font-semibold text-amber-900 pt-1"></p>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 text-white rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-bold">Rate Retrieval Confidence (SM-2 Scheduler)</div>
+              <div class="text-xs text-slate-300">Schedules your next spaced review right before forgetting occurs.</div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button data-sm2="1" class="sm2-btn px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-bold">Again (1d)</button>
+              <button data-sm2="3" class="sm2-btn px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-xs font-bold">Hard (2d)</button>
+              <button data-sm2="4" class="sm2-btn px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-bold">Good (4d+)</button>
+              <button data-sm2="5" class="sm2-btn px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-bold">Easy (7d+)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="session-summary" class="hidden bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900">Session Complete</h2>
+            <p id="summary-subtitle" class="text-sm text-slate-500"></p>
+          </div>
+          <div class="text-right">
+            <div class="text-xs text-slate-500">Score</div>
+            <div id="summary-score" class="text-3xl font-extrabold text-rose-600">0%</div>
+          </div>
+        </div>
+        <div id="summary-domain-breakdown" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        <div id="summary-review-list" class="space-y-3"></div>
+        <div class="flex gap-3">
+          <button id="btn-summary-restart" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm">Start Another Session</button>
+          <button id="btn-summary-hub" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm">Back to Daily Hub</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FLASHCARDS ==================== -->
+    <section id="view-flashcards" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold uppercase text-slate-500">Deck:</span>
+          <select id="fc-filter" class="text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">
+            <option value="due">Due Today (SM-2)</option>
+            <option value="all">All 75 High-Yield Cards</option>
+            <option value="Cardiology &amp; Anticoag">Cardiology &amp; Anticoag</option>
+            <option value="Endocrine, Renal &amp; Pulm">Endocrine, Renal &amp; Pulm</option>
+            <option value="Critical Care &amp; Neuro/Psych">Critical Care &amp; Neuro/Psych</option>
+            <option value="Biostats, EBM &amp; Safety">Biostats, EBM &amp; Safety</option>
+          </select>
+        </div>
+        <div class="text-xs font-semibold text-slate-600">
+          Card <span id="fc-index">1</span> of <span id="fc-total">1</span> &bull; Tap card to flip
+        </div>
+      </div>
+
+      <div class="max-w-2xl mx-auto">
+        <div id="fc-card-wrapper" class="flashcard-perspective cursor-pointer select-none">
+          <div id="fc-inner" class="flashcard-inner relative w-full min-h-[340px] sm:min-h-[300px]">
+            <div class="flashcard-face overflow-y-auto absolute inset-0 bg-white rounded-2xl border-2 border-slate-200 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="fc-category" class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold">Category</span>
+                <span class="text-xs text-slate-400 font-medium">Active Recall Prompt</span>
+              </div>
+              <div id="fc-front" class="text-lg sm:text-xl font-bold text-slate-900 text-center leading-relaxed my-auto py-4"></div>
+              <div class="text-center text-xs text-slate-400">Tap to reveal answer</div>
+            </div>
+            <div class="flashcard-face flashcard-back overflow-y-auto absolute inset-0 bg-slate-900 text-white rounded-2xl border-2 border-emerald-500 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-full bg-rose-500/20 text-emerald-300 text-xs font-bold">High-Yield Answer</span>
+                <span id="fc-ref" class="text-xs text-slate-400"></span>
+              </div>
+              <div id="fc-back" class="text-sm sm:text-base text-slate-100 leading-relaxed my-auto py-3 whitespace-pre-line"></div>
+              <div class="text-center text-xs text-emerald-300">Rate recall below</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center gap-2.5 mt-5">
+          <button data-fc-rate="1" class="fc-rate-btn px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold">Again (1d)</button>
+          <button data-fc-rate="3" class="fc-rate-btn px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold">Hard (2d)</button>
+          <button data-fc-rate="4" class="fc-rate-btn px-4 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs font-bold">Good (4d)</button>
+          <button data-fc-rate="5" class="fc-rate-btn px-4 py-2 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-xs font-bold">Easy (7d)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CLINICAL & EBM LAB ==================== -->
+    <section id="view-lab" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- ABG Acid-Base & Compensation Interpreter -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-bold text-slate-900 text-lg">ABG Acid-Base &amp; Compensation Lab</h2>
+              <p class="text-xs text-slate-500">Checks primary disorder, Winter's Formula (metabolic acidosis), and compensation status.</p>
+            </div>
+            <button id="btn-load-abg-bps" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100">Load BPS Example</button>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label for="abg-ph" class="block text-xs font-semibold text-slate-600 mb-1">pH (7.35&ndash;7.45)</label>
+              <input id="abg-ph" type="number" step="0.01" value="7.45" class="abg-input w-full border border-slate-300 rounded-lg px-3 py-1.5 font-mono font-bold text-sm" />
+            </div>
+            <div>
+              <label for="abg-co2" class="block text-xs font-semibold text-slate-600 mb-1">PaCO<sub>2</sub> (35&ndash;45)</label>
+              <input id="abg-co2" type="number" step="1" value="55" class="abg-input w-full border border-slate-300 rounded-lg px-3 py-1.5 font-mono font-bold text-sm" />
+            </div>
+            <div>
+              <label for="abg-hco3" class="block text-xs font-semibold text-slate-600 mb-1">HCO<sub>3</sub><sup>-</sup> (22&ndash;26)</label>
+              <input id="abg-hco3" type="number" step="1" value="40" class="abg-input w-full border border-slate-300 rounded-lg px-3 py-1.5 font-mono font-bold text-sm" />
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
+            <div class="text-xs font-bold uppercase text-emerald-800">Interpretation</div>
+            <div id="res-abg-interp" class="text-lg font-extrabold text-emerald-950">Compensated Metabolic Alkalosis</div>
+            <div id="res-abg-detail" class="text-xs text-emerald-800"></div>
+          </div>
+          <div class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <strong>Winter's Formula (Metabolic Acidosis):</strong> Expected PaCO<sub>2</sub> = (1.5 &times; HCO<sub>3</sub><sup>-</sup>) + 8 &plusmn; 2. If measured PaCO<sub>2</sub> exceeds expected, a concurrent respiratory acidosis is present.
+          </div>
+        </div>
+
+        <!-- Cockcroft-Gault CrCl & EBM NNT Calculator -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <h2 class="font-bold text-slate-900 text-lg">Cockcroft-Gault CrCl &amp; EBM NNT Calculator</h2>
+            <p class="text-xs text-slate-500">Uses Ideal Body Weight (IBW) or Adjusted Body Weight (if actual &gt;120% IBW) + NNT/ARR.</p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div>
+              <label for="cg-age" class="block text-[11px] font-semibold text-slate-600 mb-1">Age (yr)</label>
+              <input id="cg-age" type="number" value="65" class="cg-input w-full border border-slate-300 rounded-lg px-2.5 py-1.5 font-mono font-bold text-sm" />
+            </div>
+            <div>
+              <label for="cg-wt" class="block text-[11px] font-semibold text-slate-600 mb-1">Weight (kg)</label>
+              <input id="cg-wt" type="number" value="70" class="cg-input w-full border border-slate-300 rounded-lg px-2.5 py-1.5 font-mono font-bold text-sm" />
+            </div>
+            <div>
+              <label for="cg-scr" class="block text-[11px] font-semibold text-slate-600 mb-1">SCr (mg/dL)</label>
+              <input id="cg-scr" type="number" step="0.1" value="1.2" class="cg-input w-full border border-slate-300 rounded-lg px-2.5 py-1.5 font-mono font-bold text-sm" />
+            </div>
+            <div>
+              <label for="cg-sex" class="block text-[11px] font-semibold text-slate-600 mb-1">Sex</label>
+              <select id="cg-sex" class="cg-input w-full border border-slate-300 rounded-lg px-2 py-1.5 font-bold text-sm">
+                <option value="1">Male</option>
+                <option value="0.85">Female</option>
+              </select>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-semibold text-indigo-800">Estimated CrCl</div>
+              <div class="text-[11px] text-indigo-600">[(140 - Age) &times; Wt] / (72 &times; SCr) &times; Sex</div>
+            </div>
+            <div id="res-cg" class="text-2xl font-extrabold font-mono text-indigo-950">60.8 mL/min</div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-3 grid grid-cols-2 gap-3">
+            <div>
+              <label for="ebm-cer" class="block text-[11px] font-semibold text-slate-600 mb-1">Control Event Rate (%)</label>
+              <input id="ebm-cer" type="number" step="0.1" value="12.0" class="ebm-input w-full border border-slate-300 rounded-lg px-2.5 py-1 font-mono font-bold text-sm" />
+            </div>
+            <div>
+              <label for="ebm-eer" class="block text-[11px] font-semibold text-slate-600 mb-1">Treatment Event Rate (%)</label>
+              <input id="ebm-eer" type="number" step="0.1" value="8.0" class="ebm-input w-full border border-slate-300 rounded-lg px-2.5 py-1 font-mono font-bold text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-semibold text-slate-500">ARR</div>
+              <div id="res-arr" class="text-base font-extrabold font-mono text-slate-900">4.0%</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-semibold text-slate-500">RRR</div>
+              <div id="res-rrr" class="text-base font-extrabold font-mono text-indigo-700">33.3%</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="text-[11px] font-semibold text-amber-800">NNT (1/ARR)</div>
+              <div id="res-nnt" class="text-base font-extrabold font-mono text-amber-900">25</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: RESOURCES & STRATEGY ==================== -->
+    <section id="view-resources" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Top BCCCP&reg; Study Resources</h2>
+          <p class="text-sm text-slate-500 mt-1">Official BPS exam blueprint, 2025&ndash;2026 clinical guidelines, and premier pharmacotherapy prep courses.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <a href="https://bpsweb.org/pharmacotherapy/" target="_blank" rel="noopener" class="block p-4 rounded-xl border border-rose-200 bg-rose-50/50 hover:border-rose-400 transition space-y-1.5">
+            <div class="font-bold text-rose-900 text-sm">1. BPS Official BCCCP&reg; Portal</div>
+            <p class="text-xs text-slate-700">2025+ Content Outline (65% / 25% / 10%), eligibility, Continuous Testing FAQs, and official BPS Sample Items.</p>
+          </a>
+          <a href="https://professional.diabetes.org/standards-of-care" target="_blank" rel="noopener" class="block p-4 rounded-xl border border-indigo-200 bg-indigo-50/50 hover:border-indigo-400 transition space-y-1.5">
+            <div class="font-bold text-indigo-900 text-sm">2. ADA Standards of Care 2026</div>
+            <p class="text-xs text-slate-700">Organ-protective GLP-1/SGLT2i/finerenone selection, &lt;120 mmHg high-risk SBP target, and inpatient glycemic management.</p>
+          </a>
+          <a href="https://goldcopd.org/2026-gold-report-and-pocket-guide/" target="_blank" rel="noopener" class="block p-4 rounded-xl border border-indigo-200 bg-indigo-50/50 hover:border-indigo-400 transition space-y-1.5">
+            <div class="font-bold text-indigo-900 text-sm">3. GOLD 2026 COPD Report</div>
+            <p class="text-xs text-slate-700">ABE grouping, LABA+LAMA foundation, blood eosinophil (&ge;300) ICS threshold, and exacerbation management.</p>
+          </a>
+          <a href="http://www.accp.com/education/pharmacotherapyPrepCourse.aspx" target="_blank" rel="noopener" class="block p-4 rounded-xl border border-slate-200 bg-slate-50 hover:border-rose-400 transition space-y-1.5">
+            <div class="font-bold text-slate-900 text-sm">4. ACCP Pharmacotherapy Prep</div>
+            <p class="text-xs text-slate-700">Comprehensive clinical workbooks, biostatistics review, and case-based Updates in Therapeutics.</p>
+          </a>
+          <a href="https://www.ashp.org/Professional-Development/Board-Certification-Resources/Pharmacotherapy/Pharmacotherapy-Certification-Preparation" target="_blank" rel="noopener" class="block p-4 rounded-xl border border-slate-200 bg-slate-50 hover:border-rose-400 transition space-y-1.5">
+            <div class="font-bold text-slate-900 text-sm">5. ASHP/ACCP BCCCP&reg; Review Course</div>
+            <p class="text-xs text-slate-700">Scenario-based BCCCP critical care lectures, practice exams, and recertification resources.</p>
+          </a>
+          <a href="https://www.idsociety.org/practice-guideline/practice-guidelines/" target="_blank" rel="noopener" class="block p-4 rounded-xl border border-slate-200 bg-slate-50 hover:border-rose-400 transition space-y-1.5">
+            <div class="font-bold text-slate-900 text-sm">6. IDSA, ACC/AHA &amp; KDIGO</div>
+            <p class="text-xs text-slate-700">Core guideline triad for infectious diseases, heart failure/AFib/lipids, and CKD management.</p>
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">BPS Forward-Only Test-Taking Playbook (Practice Every Question)</h3>
+          <p class="text-xs text-slate-500 mt-0.5">BCCCP is 150 items in 3h 45m (90s/item) with strict forward-only navigation. Train these habits daily with Auto-Cover ON.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs text-slate-700">
+          <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-200 space-y-1.5">
+            <div class="font-bold text-emerald-950">1. Predict Before Peeking (Auto-Cover)</div>
+            <p>Read the patient vignette, spot organ dysfunction (SCr, LFTs, EF%) and comorbidities, and name the drug class or stat calculation before revealing A&ndash;D.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 space-y-1.5">
+            <div class="font-bold text-indigo-950">2. Contraindication &amp; Lab Traps</div>
+            <p>Highlight labs and meds first: cilostazol in HF, morphine in oliguric AKI, metformin/SGLT2i renal cutoffs, statin intensity in ASCVD, and pregnancy teratogens.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200 space-y-1.5">
+            <div class="font-bold text-amber-950">3. Invert "EXCEPT" &amp; "MOST" Stems</div>
+            <p>For negative stems, use <strong>Strikeout</strong> to mark the 3 true statements so the lone false option jumps out. For <em>MOST/BEST</em>, pick guideline Class I therapy over acceptable alternatives.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-slate-900">4. USAN Generic Names &amp; No Skipping</div>
+            <p>BPS uses USAN generic names. There is no guessing penalty and no going back&mdash;commit cleanly to every item.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-slate-900">5. 20-Question Pacing Checkpoints</div>
+            <p>Target <strong>20 questions every 30 minutes</strong> (90s/item). At 105 seconds, eliminate 2 distractors, pick your best reasoned choice, and advance.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-slate-900">6. Trust First Clinical Instincts</div>
+            <p>On 50/50 toss-ups, changing your answer without recalling a concrete guideline fact lowers scores. Use the live 90s timer above each stem to train decisive commitment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <footer class="bg-white rounded-2xl border border-slate-200 p-4 text-center text-xs text-slate-500 shadow-sm">
+      <strong class="text-slate-700">About:</strong> Free evidence-based board prep &bull; Progress is saved locally in your browser.
+      Spotted a bug or have a suggestion? Email <a href="mailto:samcin@gmail.com?subject=Exam%20Prep%20App%20Feedback" class="text-teal-700 hover:underline font-semibold">samcin@gmail.com</a>.
+    </footer>
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-bold text-slate-900 text-lg">Study Settings &amp; Backup</h3>
+        <button id="btn-close-settings" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="input-daily-goal" class="block text-xs font-semibold text-slate-600 mb-1">Daily Question Goal</label>
+          <input id="input-daily-goal" type="number" min="5" max="100" value="15" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold" />
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button id="btn-export-json" class="flex-1 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">Export Progress JSON</button>
+          <button id="btn-reset-progress" class="flex-1 px-3 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">Reset All Progress</button>
+        </div>
+        <div id="reset-confirm-box" class="hidden p-3 rounded-lg bg-rose-50 border border-rose-200 space-y-2">
+          <p class="text-xs text-rose-800 font-semibold">Reset streak and SM-2 schedule?</p>
+          <div class="flex gap-2">
+            <button id="btn-confirm-reset" class="px-3 py-1 rounded bg-rose-600 text-white text-xs font-bold">Yes, Reset</button>
+            <button id="btn-cancel-reset" class="px-3 py-1 rounded bg-white border border-slate-300 text-xs font-semibold">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    const DOMAINS = [
+      { id: 1, name: "Clinical Knowledge and Application", short: "Clinical ICU", weight: 65 },
+      { id: 2, name: "Practice Management, Policy & Quality Improvement", short: "Practice Mgmt", weight: 15 },
+      { id: 3, name: "Evidence-Based Medicine, Scholarship & Education", short: "EBM & Ed", weight: 20 }
+    ];
+
+    const QUESTIONS = [
+      {
+        id: "cc1", domain: 1, topic: "Shock / SSC 2026",
+        stem: "A 68-year-old man (70 kg) with urosepsis has BP 74/42 mmHg (MAP 52 mmHg) and lactate 4.6 mmol/L after receiving 2,100 mL of balanced crystalloid. Which vasopressor should be initiated first-line?",
+        options: ["Norepinephrine", "Dopamine", "Phenylephrine", "Vasopressin"],
+        answer: 0,
+        explanation: "Per Surviving Sepsis Campaign 2026 guidelines, norepinephrine is strongly recommended as the first-line vasopressor for adults with septic shock.",
+        distractors: ["Dopamine increases arrhythmia risk and mortality.", "Phenylephrine is reserved for salvage or norepinephrine-induced tachyarrhythmias.", "Vasopressin is added second-line to norepinephrine, not started as monotherapy."]
+      },
+      {
+        id: "cc2", domain: 1, topic: "Shock / SSC 2026",
+        stem: "In a 72-year-old patient with septic shock on norepinephrine, what initial MAP target range is suggested by the 2026 Surviving Sepsis Campaign guidelines for adults aged 65 years or older?",
+        options: ["60-65 mmHg", "75-80 mmHg", "85-90 mmHg", "50-55 mmHg"],
+        answer: 0,
+        explanation: "SSC 2026 suggests an initial MAP target of 60-65 mmHg over higher ranges in adults >=65 years old with septic shock, avoiding unnecessary vasopressor toxicity.",
+        distractors: ["Higher MAP targets (75-85 mmHg) increase arrhythmia risk without survival benefit unless chronic hypertension dictates.", "50-55 mmHg risks end-organ hypoperfusion."]
+      },
+      {
+        id: "cc3", domain: 1, topic: "Shock / Fluid Selection",
+        stem: "A 45-year-old man with severe traumatic brain injury (TBI) develops septic shock from ventilator-associated pneumonia. Which crystalloid is preferred for initial volume resuscitation?",
+        options: ["0.9% sodium chloride", "Lactated Ringer's", "Plasma-Lyte A", "5% albumin"],
+        answer: 0,
+        explanation: "While SSC 2026 and KDIGO 2026 suggest balanced crystalloids for most septic/AKI patients, 0.9% sodium chloride is specifically suggested in patients with TBI to avoid hypotonic worsening of cerebral edema.",
+        distractors: ["Lactated Ringer's is slightly hypotonic (273 mOsm/L) and can worsen cerebral edema in TBI.", "Plasma-Lyte is avoided in TBI per SSC 2026 remarks.", "Albumin is not first-line for TBI resuscitation."]
+      },
+      {
+        id: "cc4", domain: 1, topic: "Shock / Refractory",
+        stem: "A patient with septic shock requires norepinephrine 0.45 mcg/kg/min and vasopressin 0.03 units/min to maintain MAP 65 mmHg. Which corticosteroid regimen is most appropriate?",
+        options: ["Hydrocortisone 200 mg/day IV (50 mg q6h or continuous infusion)", "Methylprednisolone 1,000 mg IV daily x 3 days", "Dexamethasone 20 mg IV q12h", "Fludrocortisone 0.5 mg PO daily alone"],
+        answer: 0,
+        explanation: "SSC 2026 suggests IV hydrocortisone (typically 200 mg/day as 50 mg IV q6h or continuous infusion) for adults with septic shock and ongoing vasopressor requirement.",
+        distractors: ["Pulse-dose methylprednisolone increases superinfection and hyperglycemia.", "High-dose dexamethasone is not standard for septic shock.", "Oral fludrocortisone alone is poorly absorbed in shock."]
+      },
+      {
+        id: "cc5", domain: 1, topic: "Cardiogenic Shock",
+        stem: "A 64-year-old woman with acute decompensated heart failure and cardiogenic shock (CI 1.6 L/min/m2, SVR 1,650 dyn*s/cm5, BP 84/56 mmHg) is on home carvedilol 25 mg BID. Which inotrope retains full efficacy despite beta-blockade?",
+        options: ["Milrinone", "Dobutamine", "Dopamine", "Isoproterenol"],
+        answer: 0,
+        explanation: "Milrinone is a PDE-3 inhibitor that increases intracellular cAMP independent of beta-adrenergic receptors, making it effective in patients on chronic beta-blockers (monitor for hypotension and renal clearance).",
+        distractors: ["Dobutamine acts via beta-1 receptors, which are blunted by carvedilol.", "Dopamine and isoproterenol also rely on adrenergic receptor agonism."]
+      },
+      {
+        id: "cc6", domain: 1, topic: "Shock / Vasopressin",
+        stem: "When adding fixed-dose vasopressin to norepinephrine in septic shock, what is the standard adult infusion rate?",
+        options: ["0.03 units/min", "0.1 units/min", "0.5 units/min", "1.0 units/min"],
+        answer: 0,
+        explanation: "Standard fixed-dose vasopressin in septic shock is 0.03 units/min (up to 0.04 units/min); higher rates increase digital/mesenteric ischemia and cardiac arrest risk.",
+        distractors: ["Rates >=0.1 units/min cause severe splanchnic and coronary vasoconstriction (used only briefly in variceal bleeding at 0.2-0.4 units/min)."]
+      },
+      {
+        id: "cc7", domain: 1, topic: "Vasoplegia",
+        stem: "A post-cardiopulmonary bypass patient has refractory vasoplegic syndrome despite high-dose norepinephrine and vasopressin, with normal cardiac index (3.2 L/min/m2). Which rescue agent inhibits guanylate cyclase?",
+        options: ["Methylene blue", "Angiotensin II", "Midodrine", "Epinephrine"],
+        answer: 0,
+        explanation: "Methylene blue (1-2 mg/kg IV) inhibits nitric oxide synthase and soluble guanylate cyclase, reversing refractory post-CPB vasoplegia. Avoid in G6PD deficiency and patients on serotonergic agents (serotonin syndrome risk).",
+        distractors: ["Angiotensin II activates AT1 receptors, not guanylate cyclase.", "Midodrine is oral for weaning low-dose pressors.", "Epinephrine is an adrenergic agonist."]
+      },
+      {
+        id: "cc8", domain: 1, topic: "Anaphylactic Shock",
+        stem: "A patient in the ICU develops acute bronchospasm, urticaria, and BP 68/40 mmHg 3 minutes after IV cefepime. What is the immediate first-line pharmacotherapy?",
+        options: ["Epinephrine 0.3-0.5 mg IM (lateral thigh) or IV bolus/infusion if refractory", "Diphenhydramine 50 mg IV + famotidine 20 mg IV", "Methylprednisolone 125 mg IV", "Norepinephrine infusion alone"],
+        answer: 0,
+        explanation: "Epinephrine is the only first-line life-saving treatment for anaphylaxis, reversing vasodilation, bronchospasm, and mast-cell degranulation.",
+        distractors: ["Antihistamines and steroids are adjuncts and do not reverse acute airway edema or shock."]
+      },
+      {
+        id: "cc9", domain: 1, topic: "Cardiogenic Shock / LVAD",
+        stem: "A patient with a HeartMate 3 LVAD presents with dark urine, LDH >1,500 U/L, and power spikes concerning for pump thrombosis. Which anticoagulation goal is appropriate while evaluating?",
+        options: ["Systemic UFH infusion targeting anti-Xa 0.3-0.7 IU/mL (or therapeutic aPTT) + aspirin", "Immediate thrombolysis in all cases before imaging", "Hold all anticoagulation", "Subcutaneous enoxaparin 40 mg daily"],
+        answer: 0,
+        explanation: "Suspected LVAD pump thrombosis requires immediate therapeutic systemic anticoagulation (IV UFH) alongside antiplatelet therapy while evaluating hemolysis and pump parameters.",
+        distractors: ["Prophylactic enoxaparin is subtherapeutic.", "Holding anticoagulation worsens thrombus propagation."]
+      },
+      {
+        id: "cc10", domain: 1, topic: "Hemodynamics / Shock Index",
+        stem: "A trauma patient arrives with HR 132 bpm and SBP 88 mmHg. What is the Shock Index and its clinical implication?",
+        options: ["1.5; indicates severe hemodynamic instability and occult shock", "0.67; indicates normal compensated perfusion", "1.5; indicates isolated neurogenic bradycardia", "44; indicates narrow pulse pressure only"],
+        answer: 0,
+        explanation: "Shock Index = HR / SBP = 132 / 88 = 1.5 (normal 0.5-0.7). Values >=1.0 strongly predict massive transfusion need and mortality.",
+        distractors: ["0.67 is SBP/HR (inverted).", "Neurogenic shock causes bradycardia with hypotension."]
+      },
+      {
+        id: "cc11", domain: 1, topic: "Shock / Angiotensin II",
+        stem: "Before initiating synthetic human angiotensin II (Giapreza) for refractory vasodilatory shock, which adverse event risk requires routine VTE prophylaxis?",
+        options: ["Arterial and venous thromboembolism", "Severe hypoglycemia", "Methemoglobinemia", "Acute pancreatitis"],
+        answer: 0,
+        explanation: "In ATHOS-3, angiotensin II carried a ~13% incidence of venous/arterial thromboembolism; concurrent VTE prophylaxis is recommended.",
+        distractors: ["Methemoglobinemia is associated with high-dose methylene blue or nitrates, not angiotensin II."]
+      },
+      {
+        id: "cc12", domain: 1, topic: "Shock / Transfusion",
+        stem: "A 60-year-old stabilized septic shock patient (no active hemorrhage, no acute coronary ischemia) has hemoglobin 7.4 g/dL. Per SSC 2026, what is the transfusion threshold?",
+        options: ["Transfuse only if hemoglobin drops <7.0 g/dL (restrictive strategy)", "Transfuse immediately to target >10.0 g/dL", "Transfuse 2 units PRBCs to target >9.0 g/dL", "Administer erythropoietin 40,000 units"],
+        answer: 0,
+        explanation: "SSC 2026 strongly recommends a restrictive RBC transfusion threshold (<7.0 g/dL) in adults with sepsis/septic shock without active bleeding or acute myocardial ischemia (TRISS trial).",
+        distractors: ["Liberal transfusion (>9-10 g/dL) increases volume overload and infection risk without mortality benefit."]
+      },
+      {
+        id: "cc13", domain: 1, topic: "Shock / Extravasation",
+        stem: "A patient receiving peripheral norepinephrine develops blanching, coolness, and induration at the IV site. After stopping the infusion, what is the antidote of choice for local infiltration?",
+        options: ["Phentolamine 5-10 mg diluted in 10 mL 0.9% NaCl injected subcutaneously around the site", "Topical nitroglycerin ointment alone without infiltration", "Sodium thiosulfate IV", "Hyaluronidase 150 units SC"],
+        answer: 0,
+        explanation: "Phentolamine is an alpha-adrenergic antagonist that reverses catecholamine-induced local vasoconstriction and prevents tissue necrosis; terbutaline is an alternative if phentolamine is unavailable.",
+        distractors: ["Sodium thiosulfate treats mechlorethamine/cisplatin extravasation; hyaluronidase treats vinca alkaloids/hyperosmolar fluids."]
+      },
+      {
+        id: "cc14", domain: 1, topic: "Shock / Albumin",
+        stem: "When is supplemental albumin suggested during fluid resuscitation of septic shock per SSC 2026?",
+        options: ["In patients who have already received large crystalloid volumes or have cirrhosis", "As first-line monotherapy for all sepsis patients", "In patients with traumatic brain injury", "Whenever serum albumin is <3.5 g/dL"],
+        answer: 0,
+        explanation: "SSC 2026 suggests crystalloids alone over crystalloids + albumin initially, noting supplemental albumin may be appropriate after large crystalloid volumes or in cirrhosis.",
+        distractors: ["SAFE trial showed higher mortality with albumin in TBI."]
+      },
+      {
+        id: "cc15", domain: 1, topic: "PADIS 2025 / Sedation",
+        stem: "Per the 2025 SCCM PADIS Focused Update, which sedative is conditionally suggested over propofol to maintain light sedation and reduce delirium in mechanically ventilated adults?",
+        options: ["Dexmedetomidine", "Midazolam", "Lorazepam", "Etomidate"],
+        answer: 0,
+        explanation: "The 2025 PADIS Focused Update conditionally suggests dexmedetomidine over propofol for light sedation in mechanically ventilated adults because it probably reduces delirium prevalence (RR 0.55) despite higher bradycardia risk.",
+        distractors: ["Benzodiazepines increase delirium and mechanical ventilation duration.", "Etomidate is contraindicated for continuous infusion due to adrenal suppression."]
+      },
+      {
+        id: "cc16", domain: 1, topic: "PADIS 2025 / Delirium",
+        stem: "An ICU patient develops hyperactive delirium (CAM-ICU positive) pulling at lines, without QTc prolongation. What does the 2025 PADIS Focused Update recommend regarding routine antipsychotic use to treat ICU delirium?",
+        options: ["Insufficient evidence to issue a recommendation for antipsychotics; prioritize nonpharmacologic ABCDEF bundle measures", "Haloperidol 5 mg IV q4h scheduled reduces delirium duration", "Quetiapine 200 mg BID is strongly recommended first-line", "Lorazepam 2 mg IV q4h is preferred for ICU delirium"],
+        answer: 0,
+        explanation: "Both the 2018 and 2025 PADIS updates state there is insufficient evidence to recommend antipsychotics to treat ICU delirium (MIND-USA trial); reserve short-term use only for severe agitation posing safety risk.",
+        distractors: ["Benzodiazepines worsen delirium."]
+      },
+      {
+        id: "cc17", domain: 1, topic: "PADIS 2025 / Sleep & Anxiety",
+        stem: "Which pharmacologic agent received a conditional recommendation in the 2025 PADIS Focused Update for sleep disruption in critically ill adults?",
+        options: ["Melatonin", "Zolpidem", "Diphenhydramine", "Alprazolam"],
+        answer: 0,
+        explanation: "The 2025 PADIS Focused Update conditionally recommends melatonin for sleep in ICU adults and emphasizes nonpharmacologic interventions (music, light/noise reduction) for anxiety.",
+        distractors: ["Anticholinergics (diphenhydramine) and benzodiazepines precipitate delirium."]
+      },
+      {
+        id: "cc18", domain: 1, topic: "Sedation / PRIS",
+        stem: "A trauma patient on propofol 85 mcg/kg/min for 5 days develops unexplained high anion gap metabolic acidosis (lactate 8.2 mmol/L), rhabdomyolysis (CK 14,000 U/L), hyperkalemia, and Brugada-like ECG changes. What is the diagnosis and immediate action?",
+        options: ["Propofol-related infusion syndrome (PRIS); stop propofol immediately and switch to an alternative sedative", "Normal propofol tolerance; increase dose to 100 mcg/kg/min", "Malignant hyperthermia; give dantrolene", "Acute pancreatitis; switch to dexmedetomidine and continue propofol"],
+        answer: 0,
+        explanation: "PRIS occurs with prolonged (>48h) or high-dose (>67-80 mcg/kg/min) propofol infusions, causing mitochondrial uncoupling, lactic acidosis, rhabdomyolysis, lipemia, and cardiac failure. Immediate cessation is mandatory.",
+        distractors: ["Dantrolene treats malignant hyperthermia from volatile anesthetics/succinylcholine."]
+      },
+      {
+        id: "cc19", domain: 1, topic: "Sedation / Lorazepam Toxicity",
+        stem: "A patient on lorazepam 8 mg/hr IV infusion for alcohol withdrawal develops an osmolar gap of 28 mOsm/kg and anion gap metabolic acidosis. Which excipient is responsible?",
+        options: ["Propylene glycol", "Benzyl alcohol", "Polysorbate 80", "Sulfobutylether-beta-cyclodextrin"],
+        answer: 0,
+        explanation: "IV lorazepam and diazepam contain propylene glycol, which accumulates at high infusion rates or in renal/hepatic dysfunction, causing hyperosmolarity, lactic acidosis, and AKI.",
+        distractors: ["SBECD is in IV voriconazole/remdesivir; benzyl alcohol causes gasping syndrome in neonates."]
+      },
+      {
+        id: "cc20", domain: 1, topic: "Status Epilepticus",
+        stem: "A 75-kg adult presents with generalized convulsive status epilepticus lasting 8 minutes. After IV lorazepam 4 mg x 2, seizures persist. Which second-line agent is correctly dosed?",
+        options: ["Levetiracetam 60 mg/kg IV (max 4,500 mg) over 10 min", "Levetiracetam 500 mg IV push", "Phenytoin 5 mg/kg IV", "Oral valproate 500 mg"],
+        answer: 0,
+        explanation: "ESETT confirmed equal efficacy (~47% termination) for levetiracetam 60 mg/kg (max 4,500 mg), fosphenytoin 20 mg PE/kg (max 1,500 mg PE), and valproate 40 mg/kg (max 3,000 mg).",
+        distractors: ["500 mg levetiracetam and 5 mg/kg phenytoin are grossly underdosed for status epilepticus."]
+      },
+      {
+        id: "cc21", domain: 1, topic: "Neuro / Elevated ICP",
+        stem: "A patient with severe TBI has ICP spikes to 28 mmHg. Serum sodium is 138 mEq/L, and the patient is hypotensive (MAP 62 mmHg). Which osmotherapy agent is preferred?",
+        options: ["Hypertonic saline (e.g., 23.4% 30 mL or 3% 250 mL IV)", "Mannitol 1 g/kg IV", "5% dextrose in water", "Furosemide 80 mg IV"],
+        answer: 0,
+        explanation: "Hypertonic saline rapidly lowers ICP without inducing osmotic diuresis/hypovolemia, making it preferred over mannitol in hypotensive or hypovolemic patients.",
+        distractors: ["Mannitol causes osmotic diuresis and can worsen hypotension."]
+      },
+      {
+        id: "cc22", domain: 1, topic: "Neuro / SAH",
+        stem: "A 54-year-old woman is admitted with aneurysmal subarachnoid hemorrhage (aSAH). Which medication must be started within 96 hours and continued for 21 days to improve neurologic outcomes?",
+        options: ["Nimodipine 60 mg PO/enteral every 4 hours", "Nifedipine XL 60 mg daily", "Nicardipine infusion for 21 days", "Clopidogrel 75 mg daily"],
+        answer: 0,
+        explanation: "Oral/enteral nimodipine 60 mg q4h x 21 days is Class I recommended in aSAH to reduce poor outcomes from delayed cerebral ischemia. If hypotension occurs, split to 30 mg q2h rather than stopping.",
+        distractors: ["Other CCBs do not replace nimodipine; avoid IV administration (fatal hypotension warning)."]
+      },
+      {
+        id: "cc23", domain: 1, topic: "Neuro / Ischemic Stroke",
+        stem: "A 62-year-old man presents 2.5 hours after acute ischemic stroke onset with BP 198/108 mmHg. Before administering IV tenecteplase (0.25 mg/kg) or alteplase, what BP threshold must be achieved?",
+        options: ["<185/110 mmHg before thrombolysis, then <180/105 mmHg for 24h", "<140/90 mmHg immediately", "<220/120 mmHg", "<120/80 mmHg"],
+        answer: 0,
+        explanation: "AHA/ASA guidelines require BP <185/110 mmHg (using labetalol or nicardipine) prior to IV thrombolysis and <180/105 mmHg for the first 24 hours post-infusion to minimize hemorrhagic transformation.",
+        distractors: ["Over-aggressive lowering (<140 mmHg) compromises ischemic penumbra perfusion."]
+      },
+      {
+        id: "cc24", domain: 1, topic: "Neuro / ICH",
+        stem: "A patient presents with acute spontaneous intracerebral hemorrhage (ICH) and SBP 205 mmHg. Which target SBP and agent are most appropriate?",
+        options: ["Titrate nicardipine or labetalol to SBP 130-140 mmHg smoothly (avoiding >60-90 mmHg drop/hour)", "Permissive hypertension up to 220/120 mmHg", "IV nitroprusside to SBP <100 mmHg", "Oral lisinopril 40 mg"],
+        answer: 0,
+        explanation: "AHA/ASA ICH guidelines support early smooth SBP lowering toward 130-140 mmHg (INTERACT2/ATACH-2) using titratable IV agents (nicardipine, clevidipine, labetalol) while avoiding precipitous drops.",
+        distractors: ["Nitroprusside increases ICP via cerebral vasodilation."]
+      },
+      {
+        id: "cc25", domain: 1, topic: "Neuro / RSI",
+        stem: "Which neuromuscular blocker used for rapid sequence intubation is contraindicated in a patient 72 hours after a major crush injury or 40% TBSA burn due to lethal hyperkalemia?",
+        options: ["Succinylcholine", "Rocuronium", "Vecuronium", "Cisatracurium"],
+        answer: 0,
+        explanation: "Up-regulation of extrajunctional acetylcholine receptors after burns (>24-48h), crush injury, denervation, or prolonged immobility causes massive K+ efflux and cardiac arrest with succinylcholine.",
+        distractors: ["Rocuronium 1.2 mg/kg IV is the preferred non-depolarizing RSI alternative."]
+      },
+      {
+        id: "cc26", domain: 1, topic: "Neuro / Post-Arrest TTM",
+        stem: "During targeted temperature management (hypothermia at 33-36 C) after cardiac arrest, how does drug clearance change?",
+        options: ["CYP450 metabolism and renal clearance decrease, increasing half-life of fentanyl, midazolam, and propofol", "Hepatic clearance doubles due to stress response", "Drug elimination is unchanged", "Only vancomycin clearance increases"],
+        answer: 0,
+        explanation: "Hypothermia reduces CYP enzyme activity, glomerular filtration, and tubular secretion, leading to drug accumulation and delayed awakening if infusions are not conservatively titrated.",
+        distractors: ["Clearance decreases rather than increases."]
+      },
+      {
+        id: "cc27", domain: 1, topic: "Neuro / Myasthenic Crisis",
+        stem: "A patient with myasthenia gravis is intubated for myasthenic crisis and develops pneumonia. Which antibiotic class should be AVOIDED because it worsens neuromuscular blockade?",
+        options: ["Aminoglycosides (e.g., gentamicin) and fluoroquinolones", "Cefepime", "Vancomycin", "Linezolid"],
+        answer: 0,
+        explanation: "Aminoglycosides, fluoroquinolones, macrolides, and polymyxins impair neuromuscular transmission and can precipitate or prolong myasthenic crisis.",
+        distractors: ["Beta-lactams (cefepime) and vancomycin are generally safe in myasthenia gravis."]
+      },
+      {
+        id: "cc28", domain: 1, topic: "PADIS / Pain Assessment",
+        stem: "Which pain assessment scales are validated and recommended by SCCM PADIS guidelines for critically ill adults unable to self-report?",
+        options: ["Behavioral Pain Scale (BPS) and Critical-Care Pain Observation Tool (CPOT)", "Visual Analog Scale (VAS) only", "RASS and SAS", "Glasgow Coma Scale"],
+        answer: 0,
+        explanation: "BPS and CPOT are the gold-standard behavioral pain tools for non-communicative ICU patients; vital signs alone should not be used to assess pain.",
+        distractors: ["RASS/SAS measure agitation/sedation, not pain."]
+      },
+      {
+        id: "cc29", domain: 1, topic: "Neuro / Alcohol Withdrawal",
+        stem: "A patient with severe alcohol withdrawal is refractory to 80 mg of IV lorazepam over 6 hours. Which adjunct targets glutamate/NMDA hyperactivity?",
+        options: ["Phenobarbital (GABA-A + NMDA antagonism) or dexmedetomidine/ketamine adjunct", "Haloperidol monotherapy", "Naltrexone 50 mg PO", "Flumazenil 0.2 mg IV"],
+        answer: 0,
+        explanation: "Phenobarbital provides long-acting GABA-A agonism plus NMDA inhibition and is widely used in benzodiazepine-refractory alcohol withdrawal.",
+        distractors: ["Flumazenil precipitates status epilepticus; haloperidol lowers seizure threshold."]
+      },
+      {
+        id: "cc30", domain: 1, topic: "Neuro / Paroxysmal Sympathetic Hyperactivity",
+        stem: "A severe TBI patient develops episodic tachycardia, tachypnea, diaphoresis, hyperthermia, and posturing after ruling out sepsis. Which regimen treats paroxysmal sympathetic hyperactivity (PSH)?",
+        options: ["Propranolol + bromocriptine / gabapentin / clonidine", "Dantrolene + cefepime", "Atropine + epinephrine", "Midazolam monotherapy"],
+        answer: 0,
+        explanation: "PSH (sympathetic storming) is managed with nonselective lipophilic beta-blockers (propranolol), alpha-2 agonists (clonidine/dexmedetomidine), bromocriptine, and gabapentin.",
+        distractors: ["Dantrolene is for malignant hyperthermia."]
+      },
+      {
+        id: "cc31", domain: 1, topic: "Neuro / Phenytoin PK",
+        stem: "A malnourished ICU patient has total phenytoin 9.5 mcg/mL, albumin 2.0 g/dL, and CrCl 75 mL/min. Using Winter-Tozer, what is the corrected phenytoin concentration?",
+        options: ["19.0 mcg/mL (supratherapeutic; hold/reduce dose)", "9.5 mcg/mL (therapeutic)", "4.8 mcg/mL (subtherapeutic; load)", "12.0 mcg/mL (therapeutic)"],
+        answer: 0,
+        explanation: "Corrected phenytoin = Measured / [(0.2 x Albumin) + 0.1] = 9.5 / [(0.2 x 2.0) + 0.1] = 9.5 / 0.5 = 19.0 mcg/mL (therapeutic 10-20 mcg/mL). Even better, check a free phenytoin level (1-2 mcg/mL) in ICU patients.",
+        distractors: ["Failure to correct for hypoalbuminemia leads to dangerous overdosing."]
+      },
+      {
+        id: "cc32", domain: 1, topic: "Neuro / Shivering",
+        stem: "During post-cardiac arrest TTM, a patient develops sustained shivering. Which non-sedating stepped protocol is most appropriate initially?",
+        options: ["Acetaminophen + IV magnesium sulfate + buspirone + skin counterwarming", "Immediate pancuronium infusion without analgesia", "Dantrolene 2.5 mg/kg IV", "Naloxone 0.4 mg IV"],
+        answer: 0,
+        explanation: "The Bedside Shivering Assessment Scale (BSAS) protocol starts with acetaminophen, buspirone, IV magnesium, and skin counterwarming before escalating to meperidine/dexmedetomidine/propofol or NMBA.",
+        distractors: ["NMBAs should never be given without adequate analgesia and sedation."]
+      },
+      {
+        id: "cc33", domain: 1, topic: "ARDS / SSC 2026",
+        stem: "A 70-kg PBW patient with severe ARDS (PaO2/FiO2 85 mmHg) is mechanically ventilated. Per ARDSNet and SSC 2026, what tidal volume and plateau pressure limits are recommended?",
+        options: ["Tidal volume 4-8 mL/kg PBW (target 6 mL/kg) and plateau pressure <=30 cm H2O", "Tidal volume 10-12 mL/kg actual body weight and plateau <=40 cm H2O", "Tidal volume 2 mL/kg PBW", "Zero PEEP with 12 mL/kg PBW"],
+        answer: 0,
+        explanation: "Low tidal volume ventilation (4-8 mL/kg predicted body weight) with plateau pressure <=30 cm H2O reduces barotrauma and mortality in ARDS.",
+        distractors: ["High tidal volumes (>10 mL/kg) worsen ventilator-induced lung injury."]
+      },
+      {
+        id: "cc34", domain: 1, topic: "ARDS / Prone & NMBA",
+        stem: "For an adult with sepsis and moderate-to-severe ARDS (PaO2/FiO2 <150 mmHg), what do SSC 2026 guidelines suggest regarding prone positioning and neuromuscular blockade?",
+        options: ["Prone ventilation >12 hours/day and intermittent NMBA boluses over continuous infusion", "Supine only with routine 48-hour continuous cisatracurium", "Incremental PEEP titration recruitment maneuvers", "High-frequency oscillatory ventilation first-line"],
+        answer: 0,
+        explanation: "SSC 2026 suggests prone ventilation >12 h/day (PROSEVA), intermittent NMBA boluses over continuous infusion (ROSE trial), and recommends AGAINST incremental PEEP titration.",
+        distractors: ["ROSE trial showed no mortality benefit of routine continuous cisatracurium over light sedation + PRN boluses."]
+      },
+      {
+        id: "cc35", domain: 1, topic: "Pulmonary / Status Asthmaticus",
+        stem: "A 28-year-old intubated for near-fatal asthma has severe bronchospasm despite continuous albuterol, ipratropium, and IV methylprednisolone. Which IV adjunct provides bronchodilation?",
+        options: ["Magnesium sulfate 2 g IV over 20 minutes (and/or ketamine infusion)", "Propranolol 1 mg IV", "Morphine 10 mg IV", "Acetylcysteine nebulized"],
+        answer: 0,
+        explanation: "IV magnesium sulfate 2 g relaxes bronchial smooth muscle; ketamine provides bronchodilation and sedation in refractory status asthmaticus.",
+        distractors: ["Beta-blockers worsen bronchospasm; histamine-releasing opioids and nebulized NAC can trigger bronchospasm."]
+      },
+      {
+        id: "cc36", domain: 1, topic: "Pulmonary / Inhaled Vasodilators",
+        stem: "A patient with severe ARDS and acute right ventricular failure has refractory hypoxemia. Which inhaled agent selectively vasodilates well-ventilated alveoli to improve V/Q matching without systemic hypotension?",
+        options: ["Inhaled epoprostenol (iEPO) or inhaled nitric oxide (iNO)", "IV nitroglycerin", "IV epoprostenol", "Oral sildenafil 100 mg"],
+        answer: 0,
+        explanation: "Inhaled epoprostenol and iNO improve oxygenation and reduce pulmonary vascular resistance in refractory hypoxemia/RV failure without causing systemic hypotension.",
+        distractors: ["IV vasodilators worsen V/Q mismatch and systemic hypotension."]
+      },
+      {
+        id: "cc37", domain: 1, topic: "Pulmonary / VAP Prevention",
+        stem: "Which intervention is recommended as part of ventilator-associated event (VAE) prevention in critically ill adults?",
+        options: ["Head-of-bed elevation 30-45 degrees and daily spontaneous awakening/breathing trials (SAT/SBT)", "Routine scheduled IV cefazolin prophylaxis", "Continuous deep sedation with midazolam", "Routine stress ulcer prophylaxis for all intubated patients regardless of risk"],
+        answer: 0,
+        explanation: "HOB elevation 30-45 degrees and daily SAT/SBT shorten mechanical ventilation duration and reduce VAP/VAE.",
+        distractors: ["Systemic antibiotic prophylaxis promotes MDR resistance without benefit."]
+      },
+      {
+        id: "cc38", domain: 1, topic: "Pulmonary / COPD Exacerbation",
+        stem: "An ICU patient with acute COPD exacerbation requires noninvasive ventilation. What systemic corticosteroid dose is supported by evidence (REDUCE trial)?",
+        options: ["Prednisone 40 mg PO (or methylprednisolone 40 mg IV) daily for 5 days", "Methylprednisolone 250 mg IV q6h for 14 days", "Dexamethasone 20 mg IV q6h for 10 days", "Inhaled fluticasone alone"],
+        answer: 0,
+        explanation: "A 5-day course of systemic corticosteroids (40 mg/day prednisone equivalent) is non-inferior to 14 days and minimizes hyperglycemia and myopathy.",
+        distractors: ["High-dose prolonged steroids increase ICU-acquired weakness and infection."]
+      },
+      {
+        id: "cc39", domain: 1, topic: "Pulmonary / Cisatracurium",
+        stem: "Why is cisatracurium preferred over vecuronium or pancuronium for continuous neuromuscular blockade in ICU patients with multiorgan failure?",
+        options: ["It undergoes organ-independent Hofmann elimination", "It is 100% renally cleared unchanged", "It has an active metabolite cleared by the liver", "It reverses with naloxone"],
+        answer: 0,
+        explanation: "Cisatracurium undergoes spontaneous pH- and temperature-dependent Hofmann elimination, preventing accumulation in hepatic or renal failure.",
+        distractors: ["Vecuronium and pancuronium have active metabolites (3-desacetylvecuronium) that accumulate in renal failure."]
+      },
+      {
+        id: "cc40", domain: 1, topic: "Pulmonary / NMBA Monitoring",
+        stem: "When titrating a continuous cisatracurium infusion for severe ARDS dyssynchrony, what is the standard Train-of-Four (TOF) target?",
+        options: ["1-2 twitches out of 4 (alongside clinical ventilator synchrony)", "4 out of 4 twitches", "0 twitches at all times", "BIS >90"],
+        answer: 0,
+        explanation: "Targeting 1-2/4 TOF twitches (or lowest dose achieving ventilator synchrony) prevents overdose and prolonged ICU-acquired weakness.",
+        distractors: ["0/4 indicates excessive blockade; BIS >90 indicates inadequate sedation."]
+      },
+      {
+        id: "cc41", domain: 1, topic: "Pulmonary / Massive Hemoptysis",
+        stem: "In addition to airway protection and bronchoscopy/IR, which nebulized or systemic antifibrinolytic is used as an adjunct for non-massive/bridging hemoptysis?",
+        options: ["Tranexamic acid (TXA) nebulized 500 mg TID or IV", "Protamine sulfate", "Alteplase", "Vitamin K 1 mg PO"],
+        answer: 0,
+        explanation: "Nebulized or IV TXA stabilizes clots by inhibiting plasminogen activation and can reduce hemoptysis volume as a bridge to definitive therapy.",
+        distractors: ["Alteplase is a fibrinolytic that worsens bleeding."]
+      },
+      {
+        id: "cc42", domain: 1, topic: "Pulmonary / Auto-PEEP",
+        stem: "An intubated COPD patient develops sudden hypotension and elevated peak pressures due to dynamic hyperinflation (auto-PEEP). Besides ventilator adjustments (increasing expiratory time), which pharmacologic step helps?",
+        options: ["Bronchodilators (albuterol/ipratropium) and adequate sedation to reduce respiratory rate", "Fluid restriction", "Aminophylline loading", "Flumazenil"],
+        answer: 0,
+        explanation: "Reducing airway resistance with bronchodilators and controlling tachypnea with sedation allows complete exhalation and resolves auto-PEEP hypotension.",
+        distractors: ["Aminophylline has narrow therapeutic index and arrhythmia risk."]
+      },
+      {
+        id: "cc43", domain: 1, topic: "Sepsis / Antimicrobial Timing",
+        stem: "Per Surviving Sepsis Campaign 2026, when should antimicrobials be administered in an adult with probable or definite sepsis WITHOUT shock?",
+        options: ["Immediately, ideally within 1 hour of recognition (or within 3 hours if sepsis is possible but unconfirmed)", "Wait 12 hours for blood culture speciation", "Within 24 hours of ICU admission", "Only after procalcitonin >2.0 ng/mL"],
+        answer: 0,
+        explanation: "SSC 2026 strongly recommends administering antimicrobials immediately, ideally within 1 hour of recognition for definite/probable sepsis or septic shock.",
+        distractors: ["Delaying antibiotics in septic shock increases mortality ~7-8% per hour."]
+      },
+      {
+        id: "cc44", domain: 1, topic: "ICU ID / Augmented Renal Clearance",
+        stem: "A 26-year-old trauma patient (CrCl 175 mL/min by 8-hour urine collection) is treated for Pseudomonas VAP with standard-dose cefepime 1 g IV q8h. Why is treatment failure likely?",
+        options: ["Augmented renal clearance (ARC, CrCl >130 mL/min) causes subtherapeutic beta-lactam fT>MIC", "Cefepime is hepatically cleared", "Trauma decreases volume of distribution", "Cefepime has post-antibiotic effect lasting 24h"],
+        answer: 0,
+        explanation: "ARC (common in young trauma, burn, TBI, and sepsis patients) accelerates renal clearance of beta-lactams and vancomycin, requiring higher doses (e.g., cefepime 2 g q8h) and extended infusions.",
+        distractors: ["Beta-lactams require time above MIC (fT>MIC), not short post-antibiotic effects."]
+      },
+      {
+        id: "cc45", domain: 1, topic: "ICU ID / Extended Infusion",
+        stem: "What is the primary pharmacokinetic/pharmacodynamic advantage of administering piperacillin-tazobactam or meropenem as a 3- to 4-hour extended infusion in septic shock?",
+        options: ["Maximizes free time above the MIC (fT>MIC) for time-dependent bactericidal activity", "Increases peak Cmax/MIC ratio", "Eliminates nephrotoxicity completely", "Reduces need for renal dose adjustment"],
+        answer: 0,
+        explanation: "Beta-lactams are time-dependent; extended or continuous infusions maintain free concentrations above the pathogen MIC across the dosing interval, improving outcomes in critically ill patients (BLING III).",
+        distractors: ["Cmax/MIC applies to aminoglycosides."]
+      },
+      {
+        id: "cc46", domain: 1, topic: "ICU ID / Candidemia",
+        stem: "A critically ill patient with a femoral central line grows Candida glabrata in 2/2 blood cultures. What is the first-line empiric and targeted therapy?",
+        options: ["An echinocandin (micafungin 100 mg IV daily or caspofungin) + central line removal", "Fluconazole 400 mg IV daily", "Flucytosine monotherapy", "Voriconazole PO"],
+        answer: 0,
+        explanation: "IDSA guidelines strongly recommend an echinocandin first-line for candidemia in critically ill patients (especially C. glabrata with reduced azole susceptibility) plus source control.",
+        distractors: ["Fluconazole is reserved for stable non-neutropenic patients with confirmed susceptibility."]
+      },
+      {
+        id: "cc47", domain: 1, topic: "ICU ID / Necrotizing Fasciitis",
+        stem: "A patient presents with rapidly spreading necrotizing fasciitis of the thigh and septic shock. What is the optimal empiric antimicrobial regimen?",
+        options: ["Vancomycin (or linezolid) + piperacillin-tazobactam (or meropenem) + clindamycin (or linezolid) for antitoxin effect", "Cefazolin monotherapy", "Ciprofloxacin + metronidazole", "Azithromycin + ceftriaxone"],
+        answer: 0,
+        explanation: "Polymicrobial necrotizing fasciitis requires broad-spectrum coverage (MRSA + Gram-negatives + anaerobes) PLUS a protein synthesis inhibitor (clindamycin or linezolid) to suppress streptococcal/staphylococcal exotoxins, alongside urgent surgical debridement.",
+        distractors: ["Cefazolin lacks MRSA, Gram-negative, and antitoxin coverage."]
+      },
+      {
+        id: "cc48", domain: 1, topic: "ICU ID / Bacterial Meningitis",
+        stem: "A 66-year-old alcoholic man presents with fever, nuchal rigidity, and altered mental status. Empiric therapy should include:",
+        options: ["Vancomycin + ceftriaxone 2 g IV q12h + ampicillin 2 g IV q4h + dexamethasone", "Ceftriaxone 1 g IV q24h alone", "Piperacillin-tazobactam 4.5 g IV q6h", "Doxycycline + metronidazole"],
+        answer: 0,
+        explanation: "Age >50 or alcoholism requires Listeria coverage (ampicillin) in addition to S. pneumoniae/N. meningitidis (vancomycin + high-dose ceftriaxone 2 g q12h) and early dexamethasone.",
+        distractors: ["Piperacillin-tazobactam has poor CSF penetration."]
+      },
+      {
+        id: "cc49", domain: 1, topic: "ICU ID / CRRT Dosing",
+        stem: "A patient on CVVHDF (effluent 25 mL/kg/h) is started on meropenem for ESBL E. coli bacteremia. How should meropenem be dosed initially?",
+        options: ["Full loading dose (e.g., 1-2 g IV) followed by renally/CRRT-adjusted maintenance (e.g., 1 g IV q8h or extended infusion)", "250 mg IV q24h without a loading dose", "Meropenem is completely non-dialyzable; use 2 g q4h", "Hold meropenem until RRT stops"],
+        answer: 0,
+        explanation: "Critically ill patients have expanded volume of distribution; always give a full unadjusted loading dose first, then adjust maintenance to effluent flow rate and residual renal function (meropenem is significantly cleared by CRRT).",
+        distractors: ["Omitting the loading dose causes prolonged subtherapeutic levels."]
+      },
+      {
+        id: "cc50", domain: 1, topic: "ICU ID / Invasive Aspergillosis",
+        stem: "A neutropenic ICU patient with acute myeloid leukemia develops halo sign on chest CT and positive BAL galactomannan. Which agent is preferred first-line?",
+        options: ["Voriconazole or isavuconazole", "Micafungin monotherapy", "Fluconazole 800 mg IV daily", "Terbinafine"],
+        answer: 0,
+        explanation: "Voriconazole (with TDM targeting trough 1-5.5 mcg/mL) or isavuconazole is first-line for invasive pulmonary aspergillosis; IV voriconazole uses SBECD vehicle (monitor in severe renal impairment, though oral/isavuconazole avoid SBECD).",
+        distractors: ["Fluconazole has no Aspergillus activity."]
+      },
+      {
+        id: "cc51", domain: 1, topic: "ICU ID / C. difficile",
+        stem: "An ICU patient develops fulminant Clostridioides difficile infection with ileus, hypotension, and lactate 5.0 mmol/L. What is the recommended regimen?",
+        options: ["Vancomycin 500 mg PO/NG q6h + metronidazole 500 mg IV q8h (+ rectal vancomycin if ileus)", "Oral metronidazole 500 mg TID alone", "Fidaxomicin 200 mg IV", "Rifaximin 400 mg TID"],
+        answer: 0,
+        explanation: "Fulminant CDI (hypotension, shock, ileus, megacolon) requires high-dose oral vancomycin 500 mg q6h PLUS IV metronidazole 500 mg q8h (plus vancomycin retention enemas if ileus prevents oral transit).",
+        distractors: ["Fidaxomicin is oral only and not established in fulminant ileus."]
+      },
+      {
+        id: "cc52", domain: 1, topic: "ICU ID / CRE",
+        stem: "A critically ill patient has KPC-producing Klebsiella pneumoniae bacteremia (meropenem MIC 16 mcg/mL). Per IDSA 2026 AMR Guidance, what is preferred?",
+        options: ["Ceftazidime-avibactam, meropenem-vaborbactam, or imipenem-cilastatin-relebactam", "High-dose polymyxin B + tigecycline", "Cefepime 2 g q8h", "Piperacillin-tazobactam"],
+        answer: 0,
+        explanation: "IDSA 2026 AMR Guidance prefers newer beta-lactam/beta-lactamase inhibitors (ceftazidime-avibactam, meropenem-vaborbactam, imipenem-relebactam) over polymyxins due to superior survival and lower nephrotoxicity.",
+        distractors: ["Polymyxins carry high AKI rates and inferior efficacy."]
+      },
+      {
+        id: "cc53", domain: 1, topic: "ICU ID / Daptomycin",
+        stem: "Why is daptomycin inappropriate for treating MRSA ventilator-associated pneumonia?",
+        options: ["It is inactivated by pulmonary surfactant", "It cannot penetrate lung tissue", "It only covers Gram-negatives", "It causes severe bronchospasm"],
+        answer: 0,
+        explanation: "Daptomycin binds irreversibly to pulmonary surfactant, rendering it ineffective for bronchoalveolar pneumonia (use vancomycin or linezolid instead).",
+        distractors: ["Daptomycin is effective for MRSA bacteremia and endocarditis, not pneumonia."]
+      },
+      {
+        id: "cc54", domain: 1, topic: "ICU ID / Linezolid",
+        stem: "A patient on linezolid 600 mg IV q12h for 16 days develops platelets 48,000/mm3 and is also on a norepinephrine/SSRI regimen. Which toxicities must be monitored?",
+        options: ["Myelosuppression (thrombocytopenia, especially >14 days) and serotonin syndrome", "Ototoxicity and red man syndrome", "QTc prolongation and tendon rupture", "Hepatitis and orange tears"],
+        answer: 0,
+        explanation: "Linezolid causes reversible bone marrow suppression (thrombocytopenia after 10-14 days) and is a weak MAO-A/B inhibitor that can trigger serotonin syndrome with SSRIs/SNRIs.",
+        distractors: ["Ototoxicity/vancomycin infusion reaction apply to vancomycin."]
+      },
+      {
+        id: "cc55", domain: 1, topic: "ICU ID / Vancomycin Nephrotoxicity",
+        stem: "Which antibiotic combination carries the highest synergistic risk of acute kidney injury in ICU patients?",
+        options: ["Vancomycin + piperacillin-tazobactam", "Vancomycin + cefepime", "Linezolid + meropenem", "Ceftriaxone + azithromycin"],
+        answer: 0,
+        explanation: "Vancomycin + piperacillin-tazobactam is consistently associated with higher AKI rates than vancomycin + cefepime or meropenem (though cystatin C studies debate true glomerular vs tubular secretion effects).",
+        distractors: ["Vancomycin + cefepime has significantly lower AKI incidence."]
+      },
+      {
+        id: "cc56", domain: 1, topic: "ICU ID / Procalcitonin",
+        stem: "How should procalcitonin (PCT) be used in ICU sepsis management per SSC 2026?",
+        options: ["To support shortening/discontinuing antimicrobials when clinical status is improving, NOT to delay initial antibiotics", "To withhold initial antibiotics in septic shock if PCT <0.5", "To diagnose fungal infections", "To replace blood cultures"],
+        answer: 0,
+        explanation: "Serial PCT trends help guide safe antibiotic de-escalation/discontinuation, but PCT should never delay empiric antibiotic initiation in suspected sepsis.",
+        distractors: ["Negative initial PCT cannot rule out early bacterial sepsis."]
+      },
+      {
+        id: "cc57", domain: 1, topic: "Renal / KDIGO 2026 AKI",
+        stem: "Per KDIGO 2026 AKI guidelines, what is the standard delivered total effluent dose recommended for continuous renal replacement therapy (CRRT)?",
+        options: ["20-25 mL/kg/hour", "5-10 mL/kg/hour", "45-60 mL/kg/hour", "100 mL/kg/hour"],
+        answer: 0,
+        explanation: "RENAL and ATN trials showed no survival advantage above 25 mL/kg/h; KDIGO recommends 20-25 mL/kg/h delivered effluent dose (prescribe ~25-30 mL/kg/h to account for downtime).",
+        distractors: ["Higher doses (>35-40 mL/kg/h) cause dialytrauma (hypophosphatemia, nutrient/drug loss) without survival benefit."]
+      },
+      {
+        id: "cc58", domain: 1, topic: "Renal / Citrate Toxicity",
+        stem: "A patient on CRRT with regional citrate anticoagulation develops ionized calcium 0.88 mmol/L, total calcium 12.4 mg/dL (3.1 mmol/L), and worsening anion gap metabolic acidosis. What is the ratio and diagnosis?",
+        options: ["Total-to-ionized Ca ratio = 3.5 (>2.5); citrate accumulation/toxicity (stop citrate)", "Normal citrate metabolism; double citrate rate", "Hyperparathyroidism", "Heparin-induced thrombocytopenia"],
+        answer: 0,
+        explanation: "When liver/muscle fails to metabolize citrate (e.g., shock liver), calcium-citrate complexes accumulate: total Ca rises while ionized Ca falls (Total Ca [mmol/L] / iCa [mmol/L] >2.5), causing high anion gap acidosis.",
+        distractors: ["Increasing citrate worsens toxicity."]
+      },
+      {
+        id: "cc59", domain: 1, topic: "Electrolytes / Hyperkalemia",
+        stem: "An ICU patient has K+ 7.1 mEq/L with peaked T waves and widened QRS. What is the immediate first medication to stabilize the myocardium?",
+        options: ["Calcium gluconate 1-2 g IV (or calcium chloride 1 g IV via central line) over 2-5 min", "Sodium polystyrene sulfonate 30 g PO", "Furosemide 40 mg IV alone", "Normal saline 2 L bolus"],
+        answer: 0,
+        explanation: "IV calcium rapidly antagonizes potassium-induced cardiac membrane excitability within 1-3 minutes (does not lower serum K+); follow immediately with insulin + dextrose and albuterol to shift K+ intracellularly.",
+        distractors: ["Potassium binders take hours and do not stabilize the myocardium."]
+      },
+      {
+        id: "cc60", domain: 1, topic: "Electrolytes / Hyponatremia",
+        stem: "A patient with chronic severe hyponatremia (Na 112 mEq/L) has a seizure. After a 100 mL bolus of 3% NaCl stops the seizure, what is the maximum safe 24-hour sodium correction limit?",
+        options: ["<=8 mEq/L in 24 hours (target 4-6 mEq/L initially) to prevent osmotic demyelination syndrome", "20-25 mEq/L in 24 hours", "Normalize to 140 mEq/L within 6 hours", "15 mEq/L in 12 hours"],
+        answer: 0,
+        explanation: "Overly rapid correction (>8-10 mEq/L/24h) of chronic hyponatremia causes osmotic demyelination syndrome (ODS). If overcorrection occurs, give D5W +/- desmopressin to re-lower Na.",
+        distractors: ["Rapid correction >12 mEq/L/day carries high ODS risk."]
+      },
+      {
+        id: "cc61", domain: 1, topic: "Acid-Base / KDIGO 2026",
+        stem: "Per KDIGO 2026 AKI guidelines, for critically ill adults with AKI and severe metabolic acidemia (pH <7.20), which intervention is suggested over immediate RRT unless another urgent RRT indication exists?",
+        options: ["Intravenous sodium bicarbonate", "Tris-hydroxymethyl aminomethane (THAM) first-line", "Acetazolamide 500 mg IV", "0.9% sodium chloride bolus"],
+        answer: 0,
+        explanation: "BICAR-ICU and KDIGO 2026 suggest IV sodium bicarbonate for AKI with severe acidemia (pH <7.20) to correct acidosis, attenuate hyperkalemia, and reduce RRT need.",
+        distractors: ["0.9% NaCl causes hyperchloremic metabolic acidosis."]
+      },
+      {
+        id: "cc62", domain: 1, topic: "Acid-Base / Winter's Formula",
+        stem: "A patient with DKA has pH 7.18 and HCO3- 10 mEq/L. Using Winter's Formula, what is the expected PaCO2 for appropriate respiratory compensation?",
+        options: ["21-25 mmHg (23 +/- 2)", "35-45 mmHg", "10-14 mmHg", "30-34 mmHg"],
+        answer: 0,
+        explanation: "Winter's Formula: Expected PaCO2 = (1.5 x HCO3-) + 8 +/- 2 = (1.5 x 10) + 8 +/- 2 = 23 +/- 2 mmHg. If measured PaCO2 is >25, a concurrent respiratory acidosis is present.",
+        distractors: ["35-45 mmHg in a patient with HCO3- 10 indicates severe concomitant respiratory acidosis."]
+      },
+      {
+        id: "cc63", domain: 1, topic: "Renal / TLS",
+        stem: "A patient with Burkitt lymphoma develops uric acid 14.2 mg/dL, K+ 6.1 mEq/L, PO4 7.8 mg/dL, and SCr 2.8 mg/dL (tumor lysis syndrome). Which agent rapidly converts existing uric acid to allantoin?",
+        options: ["Rasburicase (check G6PD status; avoid in G6PD deficiency)", "Allopurinol 300 mg PO daily", "Febuxostat 80 mg PO", "Sodium polystyrene sulfonate"],
+        answer: 0,
+        explanation: "Rasburicase (recombinant urate oxidase) enzymatically degrades existing uric acid to soluble allantoin within hours; allopurinol only prevents new uric acid formation. Contraindicated in G6PD deficiency (hemolysis/methemoglobinemia).",
+        distractors: ["Allopurinol does not clear pre-existing uric acid."]
+      },
+      {
+        id: "cc64", domain: 1, topic: "Electrolytes / Hypomagnesemia",
+        stem: "A patient with torsades de pointes has QTc 580 ms and serum Mg 1.1 mg/dL. What is the immediate treatment?",
+        options: ["Magnesium sulfate 2 g IV over 1-2 minutes (pulseless) or 10-15 min (with pulse)", "Amiodarone 300 mg IV push", "Procainamide infusion", "Sotalol 80 mg IV"],
+        answer: 0,
+        explanation: "IV magnesium sulfate stabilizes the myocardium and terminates torsades de pointes without lowering QTc immediately; amiodarone, procainamide, and sotalol prolong QTc further.",
+        distractors: ["Class Ia/III antiarrhythmics worsen torsades."]
+      },
+      {
+        id: "cc65", domain: 1, topic: "Renal / Fluid Overload",
+        stem: "A stabilized post-sepsis patient is 8 L positive with pulmonary edema and diuretic resistance on furosemide 80 mg IV BID. Which strategy overcomes loop diuretic resistance?",
+        options: ["Loop diuretic continuous infusion or higher dose + sequential nephron blockade (IV chlorothiazide or metolazone)", "Switch to 0.9% saline", "Add spironolactone 12.5 mg PO once", "Hold all diuretics"],
+        answer: 0,
+        explanation: "Adding a thiazide-like diuretic (IV chlorothiazide or enteral metolazone) blocks distal convoluted tubule sodium reabsorption (sequential nephron blockade) to overcome loop resistance.",
+        distractors: ["Low-dose spironolactone alone is too weak for acute volume overload."]
+      },
+      {
+        id: "cc66", domain: 1, topic: "Acid-Base / Contraction Alkalosis",
+        stem: "An ICU patient with high nasogastric tube output and aggressive loop diuresis develops pH 7.53, PaCO2 48 mmHg, HCO3- 38 mEq/L, and urine Cl- 8 mEq/L. What corrects this metabolic alkalosis?",
+        options: ["Volume and chloride repletion with 0.9% NaCl + KCl", "IV sodium bicarbonate", "Hyperventilation", "Furosemide 80 mg IV"],
+        answer: 0,
+        explanation: "Saline-responsive metabolic alkalosis (urine Cl- <20 mEq/L) requires chloride and volume repletion (0.9% NaCl + KCl) so the kidney can excrete excess bicarbonate; acetazolamide is an adjunct if volume-overloaded.",
+        distractors: ["Additional loop diuretics worsen contraction alkalosis."]
+      },
+      {
+        id: "cc67", domain: 1, topic: "CV / Aortic Dissection",
+        stem: "A 64-year-old man presents with acute Type A aortic dissection (HR 108 bpm, BP 204/112 mmHg). In what exact order must antihypertensives be given?",
+        options: ["Beta-blocker first (esmolol or labetalol) to target HR <60 bpm, THEN vasodilator (nicardipine/clevidipine) for SBP 100-120 mmHg", "Nicardipine first, then esmolol", "Hydralazine 20 mg IV push alone", "Nitroprusside monotherapy"],
+        answer: 0,
+        explanation: "Vasodilators alone cause reflex tachycardia and increased aortic wall shear stress (dP/dt). Always control HR (<60 bpm) with a titratable IV beta-blocker FIRST, then lower SBP to 100-120 mmHg.",
+        distractors: ["Unopposed vasodilation increases aortic shear stress and dissection propagation."]
+      },
+      {
+        id: "cc68", domain: 1, topic: "CV / HIT",
+        stem: "A post-CABG patient on UFH for 7 days has platelets drop from 240k to 88k and a new DVT (4Ts score 7). Which anticoagulant is preferred?",
+        options: ["Argatroban or bivalirudin (or fondaparinux if stable/normal renal function); stop all heparin immediately", "Switch to enoxaparin 1 mg/kg q12h", "Start warfarin 10 mg PO immediately", "Give platelet transfusion"],
+        answer: 0,
+        explanation: "Suspected HIT (4Ts >=4) requires immediate cessation of all heparins (including flushes) and initiation of a non-heparin parenteral anticoagulant (argatroban, bivalirudin). Never start warfarin until platelets recover >150k (venous limb gangrene risk).",
+        distractors: ["LMWH cross-reacts with HIT antibodies; platelet transfusion fuels thrombosis."]
+      },
+      {
+        id: "cc69", domain: 1, topic: "Anticoagulation / Warfarin Reversal",
+        stem: "A patient on warfarin (INR 4.8) presents with acute intracranial hemorrhage. What is the fastest reversal regimen?",
+        options: ["4-Factor PCC (weight/INR-based) + Vitamin K 10 mg IV over 10-30 minutes", "Fresh frozen plasma (FFP) 2 units alone", "Vitamin K 10 mg PO alone", "Protamine sulfate 50 mg IV"],
+        answer: 0,
+        explanation: "4F-PCC reverses INR within 10-15 minutes with minimal volume; IV vitamin K 10 mg is given concurrently to sustain factor synthesis and prevent rebound INR rise.",
+        distractors: ["FFP takes hours to thaw/infuse and risks volume overload; protamine reverses UFH/LMWH."]
+      },
+      {
+        id: "cc70", domain: 1, topic: "Anticoagulation / DOAC Reversal",
+        stem: "A patient on apixaban 5 mg BID (last dose 4 hours ago) has life-threatening GI hemorrhage and hemodynamic instability. Which reversal agent is indicated?",
+        options: ["Andexanet alfa (or 4F-PCC if andexanet is unavailable)", "Idarucizumab 5 g IV", "Protamine sulfate", "Vitamin K 10 mg IV"],
+        answer: 0,
+        explanation: "Andexanet alfa specifically reverses factor Xa inhibitors (apixaban, rivaroxaban); 4F-PCC is an accepted alternative per guidelines. Idarucizumab is specific for dabigatran.",
+        distractors: ["Idarucizumab does not reverse apixaban; vitamin K has no effect on DOACs."]
+      },
+      {
+        id: "cc71", domain: 1, topic: "Anticoagulation / Dabigatran Reversal",
+        stem: "A patient taking dabigatran 150 mg BID requires emergent craniotomy for subdural hematoma. What is the specific reversal agent?",
+        options: ["Idarucizumab 5 g IV (two 2.5 g vials)", "Andexanet alfa", "Protamine 50 mg IV", "Cryoprecipitate"],
+        answer: 0,
+        explanation: "Idarucizumab is a monoclonal antibody fragment that binds dabigatran with 350x higher affinity than thrombin, providing immediate reversal.",
+        distractors: ["Andexanet alfa reverses factor Xa inhibitors, not direct thrombin inhibitors."]
+      },
+      {
+        id: "cc72", domain: 1, topic: "CV / Massive PE",
+        stem: "A 55-year-old woman has saddle PE with BP 78/48 mmHg and RV strain (massive/high-risk PE). What is the standard systemic thrombolytic dose?",
+        options: ["Alteplase 100 mg IV over 2 hours (or weight-based tenecteplase)", "Alteplase 0.9 mg/kg (max 90 mg) over 1h", "Heparin 5,000 units SC TID", "Aspirin 325 mg alone"],
+        answer: 0,
+        explanation: "Systemic thrombolysis for massive PE (sustained hypotension) is alteplase 100 mg IV over 2 hours (50 mg bolus/15 min in cardiac arrest). 0.9 mg/kg is the ischemic stroke dose.",
+        distractors: ["Subcutaneous prophylactic heparin is inadequate for massive PE."]
+      },
+      {
+        id: "cc73", domain: 1, topic: "CV / ACLS Refractory VF",
+        stem: "During cardiac arrest with shock-refractory ventricular fibrillation after 3 defibrillations and epinephrine 1 mg, which antiarrhythmic is recommended?",
+        options: ["Amiodarone 300 mg IV/IO bolus (or lidocaine 1-1.5 mg/kg)", "Adenosine 6 mg IV", "Diltiazem 20 mg IV", "Atropine 1 mg IV"],
+        answer: 0,
+        explanation: "AHA ACLS recommends amiodarone 300 mg IV/IO (second dose 150 mg) or lidocaine 1-1.5 mg/kg for shock-refractory VF/pVT.",
+        distractors: ["Adenosine and diltiazem are for SVT/AFib, not VF arrest."]
+      },
+      {
+        id: "cc74", domain: 1, topic: "CV / Atrial Fibrillation in ICU",
+        stem: "A septic shock patient on norepinephrine develops new-onset rapid atrial fibrillation (HR 155 bpm, BP 92/58 mmHg). Which rate/rhythm agent causes the least negative inotropy and hypotension?",
+        options: ["Amiodarone 150 mg IV load + infusion (or digoxin if non-adrenergic)", "Diltiazem 20 mg IV push", "Metoprolol 5 mg IV q5min x 3", "Flecainide 200 mg PO"],
+        answer: 0,
+        explanation: "IV diltiazem and beta-blockers can precipitate severe hypotension in shock; amiodarone is better tolerated hemodynamically while correcting underlying sepsis triggers.",
+        distractors: ["Flecainide is contraindicated in structural heart disease and acute ischemia."]
+      },
+      {
+        id: "cc75", domain: 1, topic: "CV / ACS Dual Antiplatelet",
+        stem: "A patient with STEMI undergoes primary PCI with a drug-eluting stent. Which P2Y12 inhibitor is contraindicated if the patient has a prior history of ischemic stroke/TIA?",
+        options: ["Prasugrel", "Ticagrelor", "Clopidogrel", "Cangrelor"],
+        answer: 0,
+        explanation: "Prasugrel carries a boxed warning and is contraindicated in patients with a history of prior stroke or TIA due to increased intracranial hemorrhage (TRITON-TIMI 38).",
+        distractors: ["Ticagrelor and clopidogrel are not contraindicated by prior stroke."]
+      },
+      {
+        id: "cc76", domain: 1, topic: "CV / Hypertensive Emergency",
+        stem: "A patient with acute sympathetic crisis from cocaine intoxication has BP 220/124 mmHg and chest pain. Which drug should be AVOIDED due to unopposed alpha-mediated vasoconstriction?",
+        options: ["Propranolol (pure beta-blocker)", "Lorazepam", "Nitroglycerin", "Nicardipine"],
+        answer: 0,
+        explanation: "Pure beta-blockers (especially nonselective propranolol) in acute cocaine toxicity can cause unopposed alpha-1 vasoconstriction, worsening coronary vasospasm and hypertension; treat first with benzodiazepines and vasodilators.",
+        distractors: ["Benzodiazepines and nitroglycerin are first-line."]
+      },
+      {
+        id: "cc77", domain: 1, topic: "Tox / CCB & BB Overdose",
+        stem: "A patient with massive amlodipine and metoprolol overdose remains in shock (MAP 48 mmHg, HR 42 bpm, BG 240 mg/dL) despite atropine, calcium, and norepinephrine. What high-efficacy metabolic therapy is indicated?",
+        options: ["High-dose insulin euglycemic therapy (HIET): 1 unit/kg IV bolus + 1-10 units/kg/h infusion with dextrose/K+ monitoring", "Insulin 0.1 units/kg/h DKA protocol", "Flumazenil 0.5 mg IV", "Physostigmine 2 mg IV"],
+        answer: 0,
+        explanation: "HIET (1 unit/kg bolus, then 1-10 units/kg/h) improves myocardial carbohydrate uptake, inotropy, and vascular tone in severe CCB/beta-blocker toxicity.",
+        distractors: ["DKA insulin dosing (0.1 U/kg/h) is 10-fold too low for CCB/BB shock."]
+      },
+      {
+        id: "cc78", domain: 1, topic: "Tox / TCA Overdose",
+        stem: "A patient with amitriptyline overdose has BP 80/50 mmHg and QRS duration 138 ms on ECG. What is the immediate antidote?",
+        options: ["Sodium bicarbonate 1-2 mEq/kg IV bolus (target arterial pH 7.45-7.55 and QRS narrowing)", "Amiodarone 150 mg IV", "Procainamide infusion", "Physostigmine 2 mg IV"],
+        answer: 0,
+        explanation: "Sodium bicarbonate overcomes fast sodium-channel blockade (high Na+ load) and reduces free TCA via alkalinization (pH 7.45-7.55). Physostigmine and Class Ia/Ic/III antiarrhythmics can cause asystole.",
+        distractors: ["Physostigmine is contraindicated in TCA overdose."]
+      },
+      {
+        id: "cc79", domain: 1, topic: "Tox / Toxic Alcohol",
+        stem: "A patient presents with severe high anion gap acidosis, osmolar gap 42 mOsm/kg, and calcium oxalate crystals in urine (ethylene glycol poisoning). What is the antidote?",
+        options: ["Fomepizole 15 mg/kg IV load, then 10 mg/kg q12h (+ hemodialysis if severe acidosis/AKI)", "N-acetylcysteine", "Methylene blue", "Deferoxamine"],
+        answer: 0,
+        explanation: "Fomepizole inhibits alcohol dehydrogenase, preventing formation of toxic glycolic/oxalic acids; pyridoxine and thiamine are cofactors, and hemodialysis removes parent alcohol and toxic metabolites.",
+        distractors: ["NAC is for acetaminophen; deferoxamine is for iron."]
+      },
+      {
+        id: "cc80", domain: 1, topic: "Endocrine / Thyroid Storm",
+        stem: "A patient with thyroid storm (HR 160 bpm, temp 40.2 C, delirium) requires immediate pharmacotherapy. In what sequence must thioamide and iodine be given?",
+        options: ["Propylthiouracil (PTU) + propranolol + hydrocortisone FIRST, then potassium iodide (SSKI) at least 1 hour AFTER PTU", "Potassium iodide first, then PTU 6 hours later", "Levothyroxine 200 mcg IV", "Amiodarone 300 mg IV"],
+        answer: 0,
+        explanation: "PTU blocks new thyroid hormone synthesis AND peripheral T4->T3 conversion; iodine must be given >=1 hour AFTER PTU to prevent the Jod-Basedow effect (fueling new hormone synthesis). Hydrocortisone also blocks T4->T3 conversion.",
+        distractors: ["Giving iodine before thioamides worsens thyrotoxicosis."]
+      },
+      {
+        id: "cc81", domain: 1, topic: "Endocrine / DKA & SSC Glycemia",
+        stem: "An adult with sepsis without DKA has two consecutive blood glucose readings of 192 mg/dL and 198 mg/dL. Per SSC 2026, when should IV insulin be initiated and what is the target?",
+        options: ["Initiate insulin at >=180 mg/dL, targeting 144-180 mg/dL", "Target 80-110 mg/dL aggressively", "Wait until glucose >300 mg/dL", "Give sliding-scale regular insulin SC q12h"],
+        answer: 0,
+        explanation: "Per NICE-SUGAR and SSC 2026, initiate insulin at >=180 mg/dL and target 144-180 mg/dL; tight control (80-110 mg/dL) increases severe hypoglycemia and mortality.",
+        distractors: ["Tight glycemic control (80-110) increased 90-day mortality in NICE-SUGAR."]
+      },
+      {
+        id: "cc82", domain: 1, topic: "GI / Variceal Bleed",
+        stem: "A cirrhotic patient is admitted to the ICU with acute esophageal variceal hemorrhage. Which 3-drug pharmacologic bundle should be started immediately?",
+        options: ["Octreotide IV (50 mcg bolus + 50 mcg/h) + ceftriaxone 1 g IV daily + IV PPI", "Propranolol 40 mg PO + warfarin", "Tranexamic acid + heparin", "Sucralfate alone"],
+        answer: 0,
+        explanation: "Octreotide reduces portal pressure, IV ceftriaxone (x 7 days) reduces spontaneous bacterial peritonitis and mortality in cirrhotic GI bleeds, and IV PPI covers peptic ulcer overlap.",
+        distractors: ["Beta-blockers are contraindicated during acute hemorrhagic shock."]
+      },
+      {
+        id: "cc83", domain: 1, topic: "Prophylaxis / VTE & Stress Ulcer",
+        stem: "Per SSC 2026, which pharmacologic VTE prophylaxis agent is recommended over unfractionated heparin in critically ill adults with sepsis (absent contraindications/severe renal failure)?",
+        options: ["Low molecular weight heparin (LMWH, e.g., enoxaparin)", "Aspirin 81 mg daily", "Warfarin 2 mg daily", "Inferior vena cava filter"],
+        answer: 0,
+        explanation: "SSC 2026 strongly recommends LMWH over UFH for VTE prophylaxis in sepsis/septic shock due to lower DVT/PE and HIT risk.",
+        distractors: ["Aspirin and routine IVC filters are not recommended for ICU VTE prophylaxis."]
+      },
+      {
+        id: "cc84", domain: 1, topic: "Nutrition / Refeeding Syndrome",
+        stem: "A severely malnourished patient starts enteral nutrition and within 48 hours develops phosphorus 1.1 mg/dL, K+ 2.8 mEq/L, Mg 1.2 mg/dL, and respiratory weakness. What is the diagnosis and key prevention?",
+        options: ["Refeeding syndrome; give thiamine 100-300 mg IV before feeds, start low-calorie (10-20 kcal/kg/day), and replete PO4/K/Mg", "Propofol infusion syndrome; stop tube feeds permanently", "Hyperosmolar hyperglycemic state", "Lactic acidosis from metformin"],
+        answer: 0,
+        explanation: "Insulin surge during refeeding drives PO4, K+, Mg, and thiamine intracellularly, risking respiratory failure and arrhythmias. Give thiamine before calories and advance nutrition slowly.",
+        distractors: ["Stopping feeds permanently worsens malnutrition; slow advancement with aggressive repletion is indicated."]
+      },
+      {
+        id: "cc85", domain: 2, topic: "ICU Safety / Smart Pumps",
+        stem: "An ICU quality review finds 14 near-misses where norepinephrine was programmed at 10x the intended rate. Which smart infusion pump safeguard directly reduces this error?",
+        options: ["Enforcing hard upper limits in the Drug Error Reduction System (DERS) and standardizing to a single concentration", "Allowing free-text basic infusion mode without library limits", "Stocking 3 different concentrations of norepinephrine in the ADC", "Removing decimal points from EHR orders only"],
+        answer: 0,
+        explanation: "ISMP guidelines recommend standardized single concentrations and hard limits in smart-pump DERS libraries with high compliance (avoiding basic-mode bypass).",
+        distractors: ["Multiple concentrations and basic-mode bypasses increase 10-fold dosing errors."]
+      },
+      {
+        id: "cc86", domain: 2, topic: "ICU Bundle / ABCDEF",
+        stem: "In the SCCM ICU Liberation (ABCDEF) Bundle, what do 'A', 'B', and 'C' represent for daily pharmacist rounding?",
+        options: ["Assess/prevent/manage Pain; Both SAT and SBT; Choice of analgesia and sedation", "Antibiotics; Blood pressure; Central lines", "Albumin; Bicarbonate; CRRT", "Airway; Breathing; Circulation"],
+        answer: 0,
+        explanation: "ABCDEF: A = Pain, B = Both SAT/SBT, C = Choice of analgesia/sedation, D = Delirium, E = Early mobility, F = Family engagement.",
+        distractors: ["A-C in ABCDEF specifically standardize pain, daily awakening/breathing, and sedative choice."]
+      },
+      {
+        id: "cc87", domain: 2, topic: "Medication Safety / NMBAs",
+        stem: "Which ISMP-recommended safety strategy prevents accidental administration of neuromuscular blocking agents (e.g., rocuronium) to non-ventilated patients?",
+        options: ["Segregated storage in red/warning-labeled bins or sealed intubation kits, plus auxiliary 'Warning: Paralyzing Agent' labels and EHR order-set restrictions", "Storing rocuronium next to midazolam in alphabetical order", "Pre-drawing rocuronium syringes at the bedside", "Removing barcode scanning in emergencies"],
+        answer: 0,
+        explanation: "ISMP Targeted Medication Safety Best Practices require segregating NMBAs from routine stock with prominent warning labels and restricted ADC access.",
+        distractors: ["Alphabetical storage near sedatives is a classic cause of fatal NMBA mix-ups."]
+      },
+      {
+        id: "cc88", domain: 2, topic: "Transitions of Care / ICU",
+        stem: "A patient is transferring from the medical ICU to a general medical floor after recovering from septic shock. Which ICU-initiated medications should the pharmacist proactively deprescribe if no longer indicated?",
+        options: ["Stress ulcer prophylaxis (PPI), atypical antipsychotics started for ICU delirium, and midodrine if not needed", "Home beta-blocker for HFrEF", "Secondary prevention statin after STEMI", "Levothyroxine for chronic hypothyroidism"],
+        answer: 0,
+        explanation: "Up to 30-50% of patients are inappropriately discharged on ICU stress ulcer prophylaxis or antipsychotics; ICU transfer reconciliation is a critical pharmacist intervention.",
+        distractors: ["Guideline-directed chronic therapies should be resumed when hemodynamically stable."]
+      },
+      {
+        id: "cc89", domain: 2, topic: "Drug Shortages / ICU",
+        stem: "During a national IV norepinephrine shortage, which pharmacy practice management action best preserves supply for septic shock patients?",
+        options: ["Implement formulary restriction criteria, use alternative agents (e.g., epinephrine/phenylephrine/dopamine) where clinically appropriate, and optimize vial-size/beyond-use dating", "Hoard 100% of vials in a single unit without notifying clinicians", "Dilute norepinephrine to 1/10th concentration without changing pump library", "Substitute oral midodrine for septic shock"],
+        answer: 0,
+        explanation: "ASHP drug shortage guidelines emphasize multidisciplinary P&T criteria, safe therapeutic alternatives, and smart-pump library updates before changing concentrations.",
+        distractors: ["Changing concentrations without pump/EHR updates causes severe dosing errors."]
+      },
+      {
+        id: "cc90", domain: 2, topic: "Antimicrobial Stewardship / ICU",
+        stem: "Which ICU stewardship intervention is most effective at reducing unnecessary broad-spectrum antibiotic days without increasing mortality?",
+        options: ["Daily 48-72 hour prospective audit and feedback with de-escalation based on cultures and MRSA nasal PCR", "Automatic hard-stop of all antibiotics at 24 hours without review", "Banning all carbapenems from the hospital", "Eliminating loading doses"],
+        answer: 0,
+        explanation: "Prospective audit and feedback + rapid diagnostic/MRSA nasal PCR de-escalation safely reduces broad-spectrum exposure and C. difficile rates.",
+        distractors: ["Unreviewed hard-stops risk interrupting necessary therapy."]
+      },
+      {
+        id: "cc91", domain: 2, topic: "Quality Metrics / Pharmacy ROI",
+        stem: "When presenting the value of a dedicated critical care pharmacist to hospital leadership, which outcome metrics carry the strongest evidence?",
+        options: ["Reduced adverse drug events, shorter ICU length of stay, lower antimicrobial costs, and reduced mortality in sepsis/thromboembolism", "Total number of pills dispensed per shift", "Number of phone calls answered", "Parking garage utilization"],
+        answer: 0,
+        explanation: "SCCM/ACCP position papers document that ICU pharmacists reduce ADEs by ~60-70%, shorten ICU LOS, and improve sepsis/anticoagulation survival.",
+        distractors: ["Dispensing volume does not capture clinical cognitive impact."]
+      },
+      {
+        id: "cc92", domain: 2, topic: "High-Alert Meds / Electrolytes",
+        stem: "How should concentrated potassium chloride (KCl) vials be managed in adult ICUs per Joint Commission / ISMP standards?",
+        options: ["Remove concentrated KCl vials from all ICU floor stock/ADCs and dispense only commercially premixed IV bags", "Keep 40 mEq vials in the bedside drawer for fast access", "Store concentrated KCl next to 0.9% NaCl flushes", "Allow verbal-only orders for IV push KCl"],
+        answer: 0,
+        explanation: "Removing concentrated KCl from patient care areas eliminates fatal accidental IV push KCl errors.",
+        distractors: ["IV push concentrated KCl is immediately fatal."]
+      },
+      {
+        id: "cc93", domain: 2, topic: "Tele-ICU Pharmacy",
+        stem: "In a rural health system implementing tele-ICU pharmacy coverage overnight, what is a key operational priority?",
+        options: ["Real-time EHR/smart-pump interoperability, standardized ICU order sets, and clear escalation protocols with bedside nurses and intensivists", "Relying on faxed paper MARs every 12 hours", "Disabling clinical decision support alerts", "Eliminating pharmacist verification for high-alert drips"],
+        answer: 0,
+        explanation: "Effective tele-ICU pharmacy requires integrated EHR access, standardized protocols, and rapid two-way communication.",
+        distractors: ["Delayed paper workflows defeat real-time critical care intervention."]
+      },
+      {
+        id: "cc94", domain: 2, topic: "ICU Protocols / Insulin",
+        stem: "Which design feature of a nurse-driven ICU IV insulin protocol minimizes severe hypoglycemia?",
+        options: ["Clear rate-of-change titration rules, hourly glucose checks until stable, and automatic dextrose 50% rescue triggers at BG <70 mg/dL", "Fixed 5 units/h rate regardless of glucose trend", "Checking glucose every 6 hours on initiation", "Targeting BG 60-80 mg/dL"],
+        answer: 0,
+        explanation: "Dynamic protocols accounting for current BG and rate of drop, paired with q1h POC checks and built-in hypoglycemia rescue, prevent severe hypoglycemia.",
+        distractors: ["Fixed rates and infrequent checks cause dangerous hypoglycemia."]
+      },
+      {
+        id: "cc95", domain: 2, topic: "Safety / Look-Alike Sound-Alike",
+        stem: "Which pair represents a high-risk look-alike/sound-alike (LASA) hazard in the ICU requiring Tall Man lettering and barcode scanning?",
+        options: ["nicardipine / nifedipine and hydromorphone / morphine", "acetaminophen / ibuprofen", "omeprazole / pantoprazole", "amoxicillin / cephalexin"],
+        answer: 0,
+        explanation: "ISMP highlights nicardipine vs nifedipine, hydromorphone vs morphine, and epINEPHrine vs ePHEDrine as critical LASA hazards.",
+        distractors: ["Tall Man lettering + BCMA prevent wrong-drug selection."]
+      },
+      {
+        id: "cc96", domain: 2, topic: "Policy / Stress Ulcer Stewardship",
+        stem: "An ICU P&T committee wants to reduce inappropriate PPI use. Which patient meets guideline criteria for stress ulcer prophylaxis?",
+        options: ["Mechanically ventilated >48 hours or coagulopathy (platelets <50k, INR >1.5, or aPTT >2x control)", "Every ICU patient regardless of ventilation or bleeding risk", "A patient on low-dose aspirin alone", "A patient with mild hyponatremia eating a full diet"],
+        answer: 0,
+        explanation: "Mechanical ventilation >48h and coagulopathy (plus GI bleed history/TBI/burn) are primary indications for SUP; routine SUP in low-risk patients increases C. difficile and pneumonia risk.",
+        distractors: ["Low-risk ICU patients do not benefit from SUP."]
+      },
+      {
+        id: "cc97", domain: 2, topic: "Disaster / Mass Casualty ICU",
+        stem: "During a crisis-level drug shortage or mass casualty event, what framework guides ICU resource allocation?",
+        options: ["Transparent institutional crisis standards of care, conservation protocols, and multidisciplinary ethics/triage oversight", "First-come, first-served without documentation", "Ad-hoc individual clinician rationing without policy", "Stopping all pain management"],
+        answer: 0,
+        explanation: "SCCM Crisis-Level Shortage guidelines emphasize transparent, equitable, multidisciplinary allocation protocols and drug conservation.",
+        distractors: ["Ad-hoc rationing creates inequity and moral distress."]
+      },
+      {
+        id: "cc98", domain: 2, topic: "Competency / Code Blue",
+        stem: "What is the critical care pharmacist's primary role during an in-hospital cardiac arrest (Code Blue)?",
+        options: ["Rapid medication preparation/dosing, timing epinephrine/antiarrhythmic intervals, identifying reversible causes (H's and T's), and documenting meds", "Performing chest compressions exclusively while no one prepares drugs", "Waiting outside until ROSC", "Ordering outpatient discharge meds"],
+        answer: 0,
+        explanation: "Pharmacist participation on code teams reduces medication errors and improves ACLS guideline adherence.",
+        distractors: ["Rapid accurate drug prep and H's/T's review are core pharmacist duties."]
+      },
+      {
+        id: "cc99", domain: 2, topic: "Compatibility / Y-Site",
+        stem: "A patient with one double-lumen central line needs continuous norepinephrine, vasopressin, cefepime, and phenytoin. How should phenytoin be administered?",
+        options: ["Through a dedicated line (or flushed with 0.9% NaCl before/after) because phenytoin precipitates in dextrose and with most Y-site drugs", "Y-sited directly into the norepinephrine/D5W lumen", "Mixed in a 250 mL D5W bag", "Administered via arterial line"],
+        answer: 0,
+        explanation: "IV phenytoin (pH ~12) precipitates rapidly in dextrose and with acidic infusions; flush with 0.9% NaCl or use a dedicated lumen (never arterial).",
+        distractors: ["Arterial drug injection causes limb ischemia/necrosis."]
+      },
+      {
+        id: "cc100", domain: 2, topic: "Pharmacoeconomics / Formulary",
+        stem: "A P&T committee evaluates adding a $3,000/dose reversal agent that reduces ICU LOS by 1.5 days ($4,500/day ICU cost) compared with standard care. This analysis is best described as:",
+        options: ["Cost-benefit / net cost-minimization analysis favoring adoption if clinical outcomes are equal or superior", "Simple acquisition-cost-only review", "Post-marketing surveillance", "Case-control study"],
+        answer: 0,
+        explanation: "Evaluating total episode-of-care cost (drug acquisition minus ICU bed-day savings) captures true health-system pharmacoeconomic value.",
+        distractors: ["Siloed drug-budget-only thinking ignores downstream ICU savings."]
+      },
+      {
+        id: "cc101", domain: 2, topic: "Quality Improvement / PDSA",
+        stem: "After implementing a new sepsis 1-hour antibiotic order set, median time-to-antibiotic drops from 95 min to 42 min, but vancomycin loading doses are missed 20% of the time. In a PDSA cycle, what is the 'Act' step?",
+        options: ["Modify the order set to default-check weight-based vancomycin loading doses and re-audit next month", "Abandon the sepsis protocol", "Ignore the 20% gap", "Publish a randomized trial immediately"],
+        answer: 0,
+        explanation: "Plan-Do-Study-Act (PDSA) iterates on workflow defects identified during 'Study' by refining the system ('Act') and re-measuring.",
+        distractors: ["PDSA is an iterative QI cycle."]
+      },
+      {
+        id: "cc102", domain: 2, topic: "Safety / Extracorporeal Sequestration",
+        stem: "When a patient is placed on ECMO, which drug property predicts significant drug sequestration in the ECMO circuit?",
+        options: ["High lipophilicity (high logP, e.g., fentanyl, midazolam, propofol, voriconazole) and high protein binding", "100% water solubility and zero protein binding", "Molecular weight <50 Da", "Oral-only bioavailability"],
+        answer: 0,
+        explanation: "Lipophilic and highly protein-bound drugs adsorb extensively to PVC tubing and oxygenator membranes, requiring higher initial doses and close TDM.",
+        distractors: ["Hydrophilic drugs are more affected by expanded volume of distribution than circuit binding."]
+      },
+      {
+        id: "cc103", domain: 2, topic: "Accreditation / Sepsis Core Measure",
+        stem: "For CMS SEP-1 bundle compliance in severe sepsis/septic shock, which elements are required within 3 hours?",
+        options: ["Initial lactate, blood cultures prior to antibiotics, broad-spectrum IV antibiotics, and 30 mL/kg crystalloid for hypotension/lactate >=4", "Only chest X-ray and procalcitonin", "24-hour urine collection", "Routine albumin 25%"],
+        answer: 0,
+        explanation: "SEP-1 3-hour bundle requires lactate, blood cultures before antibiotics, IV broad-spectrum antibiotics, and 30 mL/kg crystalloid (if hypotensive or lactate >=4 mmol/L).",
+        distractors: ["Blood cultures must be drawn prior to antibiotic administration when feasible."]
+      },
+      {
+        id: "cc104", domain: 2, topic: "Safety / Medication Reconciliation",
+        stem: "Upon ICU admission for an intubated patient, what is the highest-yield source for accurate home medication reconciliation?",
+        options: ["Combining pharmacy fill history (Surescripts), outpatient EHR, and family/caregiver verification", "Assuming the patient takes no medications if unconscious", "Copying a 3-year-old discharge summary without verification", "Checking vital signs only"],
+        answer: 0,
+        explanation: "Triangulating fill records, EHR, and family input prevents missed anticoagulants, antiepileptics, beta-blockers, and immunosuppressants.",
+        distractors: ["Outdated lists cause dangerous omissions or duplications."]
+      },
+      {
+        id: "cc105", domain: 3, topic: "EBM / NNT Calculation",
+        stem: "In a randomized ICU trial, 28-day mortality is 28% in the control group and 21% in the intervention group (p = 0.02). What are the ARR and NNT?",
+        options: ["ARR = 7%; NNT = 15 (1 / 0.07 = 14.3, rounded up to 15)", "ARR = 25%; NNT = 4", "ARR = 7%; NNT = 7", "RRR = 7%; NNT = 100"],
+        answer: 0,
+        explanation: "ARR = 0.28 - 0.21 = 0.07 (7%). NNT = 1 / ARR = 1 / 0.07 = 14.3 -> 15 patients needed to treat to prevent 1 death. RRR = 0.07 / 0.28 = 25%.",
+        distractors: ["Do not confuse RRR (25%) with ARR (7%)."]
+      },
+      {
+        id: "cc106", domain: 3, topic: "EBM / Non-Inferiority Trials",
+        stem: "A new ICU antibiotic is compared with meropenem in a non-inferiority trial with a prespecified margin of -10%. The 95% CI for difference in cure rate (new minus meropenem) is -7.5% to +3.2%. How do you interpret this?",
+        options: ["Non-inferiority is met because the lower bound (-7.5%) does not cross the -10% margin", "Superiority is proven", "Non-inferiority failed because the CI crosses zero", "The study is invalid because p > 0.05"],
+        answer: 0,
+        explanation: "In a non-inferiority trial, the entire 95% CI must lie above (not cross) the prespecified non-inferiority margin (-10%). Crossing 0 only means superiority was not demonstrated.",
+        distractors: ["Crossing 0 is expected in non-inferiority trials."]
+      },
+      {
+        id: "cc107", domain: 3, topic: "EBM / Fragility Index",
+        stem: "An ICU RCT reports p = 0.04 for mortality reduction with a Fragility Index of 1. What does this indicate?",
+        options: ["If just 1 patient in the intervention group had a different outcome, statistical significance (p < 0.05) would be lost", "The result is rock-solid and immune to bias", "The trial had 1,000% power", "NNT equals 1"],
+        answer: 0,
+        explanation: "A low Fragility Index (e.g., 1-3) means the statistically significant finding hinges on very few events and should be interpreted cautiously.",
+        distractors: ["High fragility = low robustness."]
+      },
+      {
+        id: "cc108", domain: 3, topic: "EBM / Immortal Time Bias",
+        stem: "An observational ICU study compares patients who received drug X at any point during their ICU stay with never-treated patients and finds dramatic survival benefit. Why is this prone to immortal time bias?",
+        options: ["Treated patients had to survive long enough to receive drug X, artificially inflating survival in the treated group", "Randomized blinding failed", "Sample size was too large", "Drug X caused immediate toxicity"],
+        answer: 0,
+        explanation: "Immortal time bias occurs when follow-up time before treatment initiation is misclassified as 'treated' time; time-varying Cox models or target-trial emulation are needed to avoid it.",
+        distractors: ["Immortal time bias creates illusory survival benefits in observational studies."]
+      },
+      {
+        id: "cc109", domain: 3, topic: "EBM / ITT vs Per-Protocol",
+        stem: "Why is Intention-to-Treat (ITT) analysis preferred as the primary analysis in superiority ICU RCTs?",
+        options: ["It preserves randomization and prevents attrition/selection bias, reflecting real-world effectiveness", "It excludes all patients who died early", "It maximizes Type I error", "It always produces larger effect sizes than per-protocol"],
+        answer: 0,
+        explanation: "ITT analyzes all participants in the groups to which they were randomized regardless of adherence, preserving baseline balance and giving a conservative estimate.",
+        distractors: ["Per-protocol can introduce bias by excluding non-adherent or deteriorating patients."]
+      },
+      {
+        id: "cc110", domain: 3, topic: "EBM / Hazard Ratio",
+        stem: "A sepsis trial reports a 90-day mortality Hazard Ratio of 0.78 (95% CI 0.64-0.95). What does this mean?",
+        options: ["At any point in time, the intervention group had a 22% lower hazard (instantaneous rate) of death, and it is statistically significant", "Mortality was 78% higher", "The result is not statistically significant", "Odds ratio equals 0.22"],
+        answer: 0,
+        explanation: "HR < 1.0 favors the intervention (1 - 0.78 = 22% relative hazard reduction); because the 95% CI (0.64-0.95) excludes 1.0, p < 0.05.",
+        distractors: ["A 95% CI excluding 1.0 confirms statistical significance."]
+      },
+      {
+        id: "cc111", domain: 3, topic: "EBM / Type I & II Error",
+        stem: "An underpowered ICU trial (n = 80) finds a 6% mortality difference with p = 0.24 and concludes 'the drug has no effect.' Which statistical error is most likely?",
+        options: ["Type II error (beta; false negative due to insufficient power)", "Type I error (alpha; false positive)", "Recall bias", "Hawthorne effect"],
+        answer: 0,
+        explanation: "Failure to reject a false null hypothesis due to inadequate sample size/power (typically targeting 80-90% power, beta 0.10-0.20) is a Type II error.",
+        distractors: ["Type I error is falsely concluding a difference exists when none does."]
+      },
+      {
+        id: "cc112", domain: 3, topic: "EBM / Subgroup Analysis",
+        stem: "A negative overall ICU RCT (p = 0.42) shows a p = 0.03 benefit in one of 12 unadjusted post-hoc subgroups. How should this be applied to practice?",
+        options: ["Treat as hypothesis-generating only due to multiplicity/Type I error risk; do not change standard practice without confirmation", "Immediately adopt as a new Class I guideline", "Ignore the primary endpoint completely", "Report NNT = 1"],
+        answer: 0,
+        explanation: "Testing multiple unadjusted post-hoc subgroups inflates false-positive (Type I) error; subgroup findings should be biologically plausible, prespecified, and confirmed in dedicated trials.",
+        distractors: ["Unadjusted post-hoc subgroups frequently fail replication."]
+      },
+      {
+        id: "cc113", domain: 3, topic: "EBM / Confounding",
+        stem: "In a retrospective cohort study of albumin in septic shock, albumin recipients had higher mortality before adjustment. What is the most likely bias?",
+        options: ["Confounding by indication (sicker patients with refractory shock were more likely to receive albumin)", "Lead-time bias", "Publication bias", "Instrument calibration bias"],
+        answer: 0,
+        explanation: "Clinicians preferentially give rescue therapies like albumin to sicker patients, creating confounding by indication unless rigorously adjusted.",
+        distractors: ["Lead-time bias applies to screening studies."]
+      },
+      {
+        id: "cc114", domain: 3, topic: "EBM / Meta-Analysis Heterogeneity",
+        stem: "A meta-analysis of corticosteroid trials in ARDS reports I^2 = 78% (p < 0.01). What does I^2 = 78% indicate?",
+        options: ["Substantial between-study heterogeneity; examine differences in steroid type, timing, and ARDS etiology", "Zero variability across trials", "Exact homogeneity", "p-value for publication bias"],
+        answer: 0,
+        explanation: "I^2 > 50-75% indicates substantial heterogeneity across included studies, warranting random-effects modeling and exploration of clinical/methodologic differences.",
+        distractors: ["High I^2 means pooled point estimates must be interpreted cautiously."]
+      },
+      {
+        id: "cc115", domain: 3, topic: "EBM / Composite Endpoints",
+        stem: "An ICU trial uses a composite primary endpoint of 'death, RRT initiation, or transient doubling of SCr' and finds p = 0.01 driven solely by transient SCr doubling. What is the limitation?",
+        options: ["Components vary widely in clinical importance, and the less severe surrogate component drives the composite", "Composite endpoints are illegal in critical care", "Sample size was too large", "Randomization failed"],
+        answer: 0,
+        explanation: "Composite endpoints are misleading when components have unequal clinical weight and the least important component drives the statistical difference.",
+        distractors: ["Always inspect each individual component of a composite endpoint."]
+      },
+      {
+        id: "cc116", domain: 3, topic: "EBM / EFIC Research",
+        stem: "A cardiac arrest resuscitation trial enrolls unconscious patients without prior consent under FDA 21 CFR 50.24. What is this regulatory pathway called?",
+        options: ["Exception From Informed Consent (EFIC) for emergency research, requiring community consultation and public disclosure", "HIPAA waiver of billing", "Compassionate use IND only", "Retrospective chart review exemption"],
+        answer: 0,
+        explanation: "EFIC permits emergency research in life-threatening conditions when consent is impossible, requiring IRB approval, community consultation, public disclosure, and notifying LARs as soon as feasible.",
+        distractors: ["Retrospective exemption does not apply to prospective interventional trials."]
+      },
+      {
+        id: "cc117", domain: 3, topic: "EBM / Diagnostic Testing",
+        stem: "A rapid MRSA nasal PCR for ICU pneumonia has a sensitivity of 92% and specificity of 90% in a unit with 10% MRSA prevalence. What is its key clinical utility?",
+        options: ["Very high Negative Predictive Value (>98%), allowing safe de-escalation of empiric vancomycin", "High Positive Predictive Value confirming MRSA in 99% of positives", "Replacing blood cultures in endocarditis", "Diagnosing fungal pneumonia"],
+        answer: 0,
+        explanation: "At low-to-moderate prevalence (~10%), high sensitivity yields an NPV >98-99%, making negative MRSA nasal swabs a powerful tool to stop empiric vancomycin in pneumonia.",
+        distractors: ["PPV is much lower at 10% prevalence."]
+      },
+      {
+        id: "cc118", domain: 3, topic: "EBM / Kaplan-Meier & Censoring",
+        stem: "In a 28-day ICU survival curve, a patient discharged alive on day 10 is lost to follow-up at day 14. How is this patient handled in Kaplan-Meier analysis?",
+        options: ["Right-censored at day 14 (contributes survival data up to day 14 without assuming death)", "Counted as a death on day 14", "Deleted from day 0", "Counted as alive at day 100"],
+        answer: 0,
+        explanation: "Censoring allows subjects to contribute person-time until last known follow-up; informative censoring (if lost patients were sicker) can bias results.",
+        distractors: ["Deleting from day 0 or assuming death biases survival estimates."]
+      },
+      {
+        id: "cc119", domain: 3, topic: "EBM / Continuous vs Dichotomous",
+        stem: "Why is 'ventilator-free days (VFDs) at day 28' preferred over 'mean ventilator duration among survivors' in ARDS trials?",
+        options: ["VFDs penalize early mortality (death within 28 days = 0 VFDs) so high early mortality cannot artificially shorten ventilator duration", "VFDs are easier to fake", "Mean duration ignores extubation", "VFDs require no sample size calculation"],
+        answer: 0,
+        explanation: "If a toxic drug kills patients on day 2, 'mean ventilator days' looks falsely shorter; assigning 0 VFDs to non-survivors accounts for competing mortality risk.",
+        distractors: ["VFDs combine survival and liberation from mechanical ventilation."]
+      },
+      {
+        id: "cc120", domain: 3, topic: "EBM / Skewed ICU Data",
+        stem: "ICU length of stay (LOS) in a sepsis trial is heavily right-skewed (several outliers >45 days). Which summary statistics and nonparametric test are most appropriate?",
+        options: ["Median with interquartile range (IQR) and Mann-Whitney U (Wilcoxon rank-sum) test", "Mean with SD and unpaired t-test", "Mode only", "Chi-square test"],
+        answer: 0,
+        explanation: "Right-skewed continuous data (LOS, costs, biomarkers) should be summarized with median/IQR and compared with nonparametric rank tests (Mann-Whitney U).",
+        distractors: ["Means are distorted by extreme outliers; chi-square is for categorical data."]
+      },
+      {
+        id: "cc121", domain: 3, topic: "Education / Precepting",
+        stem: "When precepting a PGY2 Critical Care pharmacy resident mid-rotation using the Four Preceptor Roles, which role is most appropriate when the resident is competent but needs autonomy on ICU rounds?",
+        options: ["Facilitating (monitoring from a distance and encouraging independent decision-making)", "Direct instruction (lecturing exclusively)", "Modeling (doing all rounding interventions for them)", "Refusing all feedback"],
+        answer: 0,
+        explanation: "ASHP's Four Preceptor Roles progress from Direct Instruction -> Modeling -> Coaching -> Facilitating as the learner gains competence.",
+        distractors: ["Modeling is for early orientation, not advanced autonomy."]
+      },
+      {
+        id: "cc122", domain: 3, topic: "Education / Patient & Family",
+        stem: "When educating a family about a patient's new LVAD anticoagulation and bleeding/stroke signs before ICU transfer, which technique best confirms comprehension?",
+        options: ["Teach-back method (asking the family to explain key signs and dosing in their own words)", "Handing a 40-page packet without discussion", "Using medical jargon like 'supratherapeutic INR'", "Waiting until 5 minutes before hospital discharge"],
+        answer: 0,
+        explanation: "Teach-back verifies understanding and identifies gaps immediately in high-risk medication education.",
+        distractors: ["Passive handouts alone result in poor retention."]
+      },
+      {
+        id: "cc123", domain: 3, topic: "EBM / Number Needed to Harm",
+        stem: "In an ICU trial, acute kidney injury occurred in 18% of patients receiving Drug A vs 10% receiving Drug B. What is the NNH?",
+        options: ["NNH = 13 (1 / 0.08 = 12.5, rounded up)", "NNH = 8", "NNH = 80", "NNH = 1.8"],
+        answer: 0,
+        explanation: "Absolute Risk Increase = 18% - 10% = 8% (0.08). NNH = 1 / 0.08 = 12.5 -> 13 patients treated with Drug A to cause 1 additional AKI.",
+        distractors: ["Lower NNH means higher harm risk."]
+      },
+      {
+        id: "cc124", domain: 3, topic: "EBM / GRADE Guidelines",
+        stem: "In GRADE methodology (used by SSC 2026 and KDIGO 2026), what does a 'Strong Recommendation' vs a 'Conditional (Weak) Suggestion' mean?",
+        options: ["Strong ('we recommend') applies to most patients; Conditional ('we suggest') means benefits/risks are closer or evidence certainty is lower, requiring individualized decisions", "Strong means zero side effects", "Conditional means the drug is illegal", "They have identical clinical meaning"],
+        answer: 0,
+        explanation: "GRADE separates strength of recommendation (strong vs conditional) from certainty of evidence (high, moderate, low, very low).",
+        distractors: ["Even strong recommendations can occasionally have low-certainty evidence (e.g., 1-hour antibiotics)."]
+      },
+      {
+        id: "cc125", domain: 3, topic: "EBM / Bias in Retrospective Studies",
+        stem: "A study compares two vasopressors by reviewing charts where investigators knew which drug was given when adjudicating 'ischemic bowel'. Which bias threatens internal validity?",
+        options: ["Detection / observer bias (lack of blinded outcome adjudication)", "Randomization failure", "Regression to the mean", "Berkson's bias"],
+        answer: 0,
+        explanation: "Unblinded subjective outcome assessment introduces observer/detection bias; blinded adjudication mitigates this.",
+        distractors: ["Regression to the mean occurs with extreme baseline measurements."]
+      },
+      {
+        id: "cc126", domain: 3, topic: "EBM / PK Study Design",
+        stem: "When designing a pharmacokinetic study of meropenem in CRRT patients, which sampling strategy best characterizes clearance?",
+        options: ["Paired pre-filter, post-filter, and effluent samples across a dosing interval plus dialysate/ultrafiltrate flow rates", "A single random serum level 3 days later", "Urine levels only in anuric patients", "Measuring drug concentration only in the IV bag"],
+        answer: 0,
+        explanation: "Calculating sieving coefficient (Sc) or saturation coefficient (Sd) and CRRT clearance requires simultaneous plasma and effluent concentrations plus exact flow rates.",
+        distractors: ["Anuric patients produce no urine."]
+      },
+      {
+        id: "cc127", domain: 3, topic: "EBM / Odds Ratio vs Relative Risk",
+        stem: "When an ICU outcome is common (e.g., delirium incidence 45%), how does the Odds Ratio (OR) behave compared with the Relative Risk (RR)?",
+        options: ["The OR exaggerates the magnitude of effect further away from 1.0 compared with the RR", "OR and RR are identical at 45% incidence", "OR is always closer to 1.0 than RR", "OR equals ARR"],
+        answer: 0,
+        explanation: "OR approximates RR only when outcome incidence is rare (<10%). When common (>10%), OR is further from 1.0 than RR.",
+        distractors: ["Never interpret an OR as an RR when events are common."]
+      },
+      {
+        id: "cc128", domain: 3, topic: "EBM / Multiple Comparisons",
+        stem: "An ICU biomarker study tests 20 independent cytokines for correlation with mortality using alpha = 0.05 without adjustment. What is the probability of at least one false-positive finding by chance?",
+        options: ["~64% (1 - 0.95^20)", "5%", "0.25%", "100%"],
+        answer: 0,
+        explanation: "Family-wise Type I error = 1 - (1 - 0.05)^20 = 64.2%. Apply Bonferroni or false discovery rate adjustments when testing multiple hypotheses.",
+        distractors: ["Unadjusted testing inflates false positives dramatically."]
+      },
+      {
+        id: "cc129", domain: 3, topic: "Education / Journal Club",
+        stem: "When leading an ICU journal club on a positive sepsis trial, which question best assesses external validity (generalizability)?",
+        options: ["Do the trial's inclusion/exclusion criteria, baseline severity, and co-interventions match our ICU patient population?", "Was the p-value <0.05?", "Was the sample size calculation performed?", "Were the authors blinded?"],
+        answer: 0,
+        explanation: "Internal validity asks whether the study's results are true/unbiased; external validity asks whether those results apply to your real-world ICU patients.",
+        distractors: ["Blinding and p-values assess internal validity/precision."]
+      },
+      {
+        id: "cc130", domain: 3, topic: "EBM / Confidence Interval Width",
+        stem: "A pilot trial of a new sepsis therapy reports RR 0.72 (95% CI 0.25-2.08). What does the wide confidence interval indicate?",
+        options: ["High imprecision (small sample size / few events), making the result inconclusive", "Definitive proof of benefit", "Definitive proof of harm", "Zero random error"],
+        answer: 0,
+        explanation: "A wide 95% CI spanning 1.0 (from 0.25 to 2.08) reflects poor precision and insufficient power to rule out either substantial benefit or harm.",
+        distractors: ["Wide CIs crossing 1.0 are inconclusive."]
+      }
+    ];
+
+    const FLASHCARDS = [
+      { id: "ccf1", domain: 1, topic: "Shock / SSC 2026", front: "First-line vasopressor in adult septic shock & target MAP for age >=65y?", back: "Norepinephrine first-line; SSC 2026 suggests initial MAP target 60-65 mmHg for adults >=65y (and >=65 mmHg generally)." },
+      { id: "ccf2", domain: 1, topic: "Shock / SSC 2026", front: "Preferred initial resuscitation fluid in sepsis (and key exception)?", back: "Balanced crystalloids (LR or Plasma-Lyte) over 0.9% NaCl, EXCEPT 0.9% NaCl in traumatic brain injury (TBI)." },
+      { id: "ccf3", domain: 1, topic: "Shock / Vasopressin", front: "Standard fixed-dose vasopressin rate in septic shock?", back: "0.03 units/min IV (adjunct to norepinephrine; higher rates increase ischemia/arrhythmia risk)." },
+      { id: "ccf4", domain: 1, topic: "Shock / Steroids", front: "Refractory septic shock corticosteroid regimen (SSC 2026)?", back: "IV hydrocortisone 200 mg/day (50 mg IV q6h or continuous infusion) when ongoing vasopressors are needed." },
+      { id: "ccf5", domain: 1, topic: "Shock / Cardiogenic", front: "Preferred inotrope in a patient on chronic carvedilol?", back: "Milrinone (PDE-3 inhibitor; bypasses beta-1 receptors). Watch for hypotension and renal accumulation." },
+      { id: "ccf6", domain: 1, topic: "Shock / Vasoplegia", front: "Rescue therapy for refractory post-CPB vasoplegia (inhibits guanylate cyclase)?", back: "Methylene blue 1-2 mg/kg IV (avoid in G6PD deficiency and with SSRIs/SNRIs due to serotonin syndrome)." },
+      { id: "ccf7", domain: 1, topic: "Shock / Extravasation", front: "Antidote for peripheral norepinephrine extravasation?", back: "Phentolamine 5-10 mg in 10 mL 0.9% NaCl injected SC around the site (terbutaline is alternative)." },
+      { id: "ccf8", domain: 1, topic: "Shock / Transfusion", front: "RBC transfusion threshold in stabilized septic shock (SSC 2026)?", back: "Hemoglobin <7.0 g/dL (restrictive strategy; exclude active hemorrhage or acute myocardial ischemia)." },
+      { id: "ccf9", domain: 1, topic: "PADIS 2025 / Sedation", front: "Sedative suggested over propofol for light sedation in ventilated adults (PADIS 2025)?", back: "Dexmedetomidine (reduces delirium prevalence RR 0.55; monitor for bradycardia/hypotension)." },
+      { id: "ccf10", domain: 1, topic: "PADIS 2025 / Delirium", front: "PADIS 2025 stance on routine antipsychotics for ICU delirium?", back: "Insufficient evidence to recommend antipsychotics for delirium treatment; prioritize nonpharmacologic ABCDEF bundle." },
+      { id: "ccf11", domain: 1, topic: "PADIS 2025 / Sleep", front: "Pharmacologic sleep aid conditionally recommended in PADIS 2025?", back: "Melatonin (plus nonpharmacologic light/noise control; avoid benzodiazepines/anticholinergics)." },
+      { id: "ccf12", domain: 1, topic: "Sedation / PRIS", front: "Hallmarks & action for Propofol-Related Infusion Syndrome (PRIS)?", back: "High-dose (>67-80 mcg/kg/min) or >48h propofol -> lactic acidosis, rhabdomyolysis, hyperkalemia, lipemia, Brugada ECG. Stop propofol immediately." },
+      { id: "ccf13", domain: 1, topic: "Sedation / Propylene Glycol", front: "Excipient causing hyperosmolar anion gap acidosis with high-dose IV lorazepam?", back: "Propylene glycol (also in IV diazepam; monitor osmolar gap)." },
+      { id: "ccf14", domain: 1, topic: "Neuro / Status Epilepticus", front: "ESETT second-line weight-based doses after benzodiazepines?", back: "Levetiracetam 60 mg/kg (max 4,500 mg), Fosphenytoin 20 mg PE/kg (max 1,500 mg PE), or Valproate 40 mg/kg (max 3,000 mg)." },
+      { id: "ccf15", domain: 1, topic: "Neuro / Elevated ICP", front: "Preferred osmotherapy in a hypotensive TBI patient with elevated ICP?", back: "Hypertonic saline (3% or 23.4%) because mannitol causes osmotic diuresis and worsens hypotension." },
+      { id: "ccf16", domain: 1, topic: "Neuro / aSAH", front: "Mandatory CCB for aneurysmal subarachnoid hemorrhage (dose & duration)?", back: "Nimodipine 60 mg PO/NG q4h x 21 days (split to 30 mg q2h if hypotensive; NEVER give IV)." },
+      { id: "ccf17", domain: 1, topic: "Neuro / Ischemic Stroke", front: "BP limits before and 24h after IV alteplase/tenecteplase?", back: "<185/110 mmHg pre-lysis, then <180/105 mmHg for 24 hours (use labetalol or nicardipine)." },
+      { id: "ccf18", domain: 1, topic: "Neuro / ICH", front: "Target SBP in acute spontaneous intracerebral hemorrhage?", back: "Smoothly titrate to SBP 130-140 mmHg (nicardipine/clevidipine/labetalol); avoid precipitous >60-90 mmHg drops." },
+      { id: "ccf19", domain: 1, topic: "Neuro / RSI", front: "When is succinylcholine contraindicated due to lethal hyperkalemia?", back: ">24-48h after major burns, crush injury, denervation/stroke, or prolonged ICU immobility (use rocuronium 1.2 mg/kg)." },
+      { id: "ccf20", domain: 1, topic: "Neuro / Phenytoin", front: "Winter-Tozer Corrected Phenytoin equation?", back: "Corrected = Measured / [(0.2 x Albumin) + 0.1] (normal renal). Target total 10-20 mcg/mL or free 1-2 mcg/mL." },
+      { id: "ccf21", domain: 1, topic: "Neuro / Myasthenia Gravis", front: "Antibiotics to AVOID in myasthenic crisis?", back: "Aminoglycosides, fluoroquinolones, macrolides, and polymyxins (worsen neuromuscular blockade)." },
+      { id: "ccf22", domain: 1, topic: "Neuro / Pain Scales", front: "Validated behavioral pain scales in non-communicative ICU adults?", back: "Behavioral Pain Scale (BPS) and Critical-Care Pain Observation Tool (CPOT)." },
+      { id: "ccf23", domain: 1, topic: "ARDS / Ventilation", front: "ARDSNet low tidal volume & plateau pressure targets?", back: "4-8 mL/kg PBW (target 6 mL/kg PBW) and plateau pressure <=30 cm H2O." },
+      { id: "ccf24", domain: 1, topic: "ARDS / SSC 2026", front: "Prone duration & NMBA strategy in moderate-to-severe ARDS?", back: "Prone >12 hours/day; intermittent NMBA boluses over continuous infusion; NO incremental PEEP titration." },
+      { id: "ccf25", domain: 1, topic: "Pulmonary / NMBA", front: "Why is cisatracurium preferred in hepatic/renal failure?", back: "Organ-independent Hofmann elimination (target 1-2/4 TOF twitches alongside ventilator synchrony)." },
+      { id: "ccf26", domain: 1, topic: "Pulmonary / Status Asthmaticus", front: "IV adjunct bronchodilator for severe refractory asthma?", back: "Magnesium sulfate 2 g IV over 20 min (and/or ketamine infusion)." },
+      { id: "ccf27", domain: 1, topic: "Pulmonary / COPD", front: "Evidence-based steroid duration for acute COPD exacerbation?", back: "Prednisone 40 mg PO (or IV equivalent) daily for 5 days (REDUCE trial)." },
+      { id: "ccf28", domain: 1, topic: "Pulmonary / Inhaled", front: "Inhaled selective pulmonary vasodilators for refractory ARDS/RV failure?", back: "Inhaled epoprostenol (iEPO) or inhaled nitric oxide (iNO) \u2014 minimal systemic hypotension." },
+      { id: "ccf29", domain: 1, topic: "Sepsis / Timing", front: "SSC 2026 antimicrobial timing in definite/probable sepsis or shock?", back: "Immediately, ideally within 1 hour of recognition." },
+      { id: "ccf30", domain: 1, topic: "ICU ID / ARC", front: "What is Augmented Renal Clearance (ARC) and its PK impact?", back: "CrCl >130 mL/min (young trauma/burn/sepsis) -> rapid clearance of beta-lactams & vancomycin; use max doses + extended infusions." },
+      { id: "ccf31", domain: 1, topic: "ICU ID / Candidemia", front: "First-line therapy for candidemia in critically ill adults?", back: "Echinocandin (micafungin 100 mg IV daily or caspofungin) + central line removal." },
+      { id: "ccf32", domain: 1, topic: "ICU ID / Necrotizing Fasciitis", front: "Empiric 3-part regimen for necrotizing fasciitis?", back: "MRSA agent (vanc/linezolid) + broad Gram-neg/anaerobe (pip-tazo/mero) + antitoxin (clindamycin or linezolid) + urgent surgery." },
+      { id: "ccf33", domain: 1, topic: "ICU ID / Meningitis", front: "Empiric bacterial meningitis regimen for age >50 or alcoholic?", back: "Vancomycin + ceftriaxone 2 g IV q12h + ampicillin 2 g IV q4h (Listeria) + early dexamethasone." },
+      { id: "ccf34", domain: 1, topic: "ICU ID / CRRT", front: "Key rule for initial antibiotic dosing on CRRT?", back: "Always give a FULL unadjusted loading dose (expanded Vd), then adjust maintenance to CRRT effluent rate." },
+      { id: "ccf35", domain: 1, topic: "ICU ID / Fulminant CDI", front: "Regimen for fulminant C. difficile (shock, ileus, megacolon)?", back: "Vancomycin 500 mg PO/NG q6h + metronidazole 500 mg IV q8h (+ rectal vancomycin enemas if ileus)." },
+      { id: "ccf36", domain: 1, topic: "ICU ID / CRE", front: "IDSA 2026 preferred agents for KPC-producing CRE?", back: "Ceftazidime-avibactam, meropenem-vaborbactam, or imipenem-cilastatin-relebactam (avoid polymyxins)." },
+      { id: "ccf37", domain: 1, topic: "ICU ID / Daptomycin", front: "Why is daptomycin contraindicated in MRSA pneumonia?", back: "Inactivated by pulmonary surfactant (use vancomycin or linezolid)." },
+      { id: "ccf38", domain: 1, topic: "ICU ID / Linezolid", front: "Two major linezolid toxicities in ICU patients?", back: "Thrombocytopenia/myelosuppression (especially >14 days) and serotonin syndrome with SSRIs/SNRIs." },
+      { id: "ccf39", domain: 1, topic: "ICU ID / AKI Risk", front: "Highest-risk empiric antibiotic pair for synergistic AKI?", back: "Vancomycin + piperacillin-tazobactam (prefer cefepime or meropenem when appropriate)." },
+      { id: "ccf40", domain: 1, topic: "Renal / KDIGO 2026 CRRT", front: "Standard delivered CRRT effluent dose per KDIGO?", back: "20-25 mL/kg/hour (prescribe ~25-30 mL/kg/h to cover downtime)." },
+      { id: "ccf41", domain: 1, topic: "Renal / Citrate Toxicity", front: "Diagnostic ratio for regional citrate toxicity on CRRT?", back: "Total Ca (mmol/L) / Ionized Ca (mmol/L) >2.5 + worsening high anion gap metabolic acidosis." },
+      { id: "ccf42", domain: 1, topic: "Electrolytes / Hyperkalemia", front: "Immediate myocardial stabilizer in hyperkalemia with ECG changes?", back: "IV calcium gluconate 1-2 g (or CaCl2 1 g central), followed by insulin + dextrose and albuterol." },
+      { id: "ccf43", domain: 1, topic: "Electrolytes / Hyponatremia", front: "Max 24h Na correction limit in chronic hyponatremia?", back: "<=8 mEq/L per 24h (initial 4-6 mEq/L bolus for seizures with 3% NaCl) to prevent osmotic demyelination." },
+      { id: "ccf44", domain: 1, topic: "Acid-Base / Winter's", front: "Winter's Formula for expected PaCO2 in metabolic acidosis?", back: "Expected PaCO2 = (1.5 x HCO3-) + 8 +/- 2 mmHg." },
+      { id: "ccf45", domain: 1, topic: "Acid-Base / KDIGO 2026", front: "KDIGO 2026 recommendation for AKI with severe acidemia (pH <7.20)?", back: "Suggests IV sodium bicarbonate over immediate RRT unless another urgent RRT indication exists." },
+      { id: "ccf46", domain: 1, topic: "Renal / TLS", front: "Rapidly degrades existing uric acid in Tumor Lysis Syndrome?", back: "Rasburicase (contraindicated in G6PD deficiency \u2014 check G6PD first)." },
+      { id: "ccf47", domain: 1, topic: "CV / Aortic Dissection", front: "Exact drug sequence in acute aortic dissection?", back: "Beta-blocker FIRST (esmolol/labetalol -> HR <60), THEN vasodilator (nicardipine/clevidipine -> SBP 100-120)." },
+      { id: "ccf48", domain: 1, topic: "CV / HIT", front: "First-line anticoagulants in suspected HIT (4Ts >=4)?", back: "Stop all heparins; start argatroban or bivalirudin. Wait until platelets >150k before bridging to warfarin." },
+      { id: "ccf49", domain: 1, topic: "Anticoagulation / Warfarin", front: "Emergent warfarin reversal for ICH or life-threatening bleed?", back: "4-Factor PCC + Vitamin K 10 mg IV over 10-30 min (never FFP alone)." },
+      { id: "ccf50", domain: 1, topic: "Anticoagulation / DOACs", front: "Specific reversal agents for dabigatran vs apixaban/rivaroxaban?", back: "Dabigatran -> Idarucizumab 5 g IV. Apixaban/Rivaroxaban -> Andexanet alfa (or 4F-PCC)." },
+      { id: "ccf51", domain: 1, topic: "CV / Massive PE", front: "Systemic thrombolytic dose for massive PE (hypotension)?", back: "Alteplase 100 mg IV over 2 hours (50 mg bolus in cardiac arrest)." },
+      { id: "ccf52", domain: 1, topic: "CV / Torsades", front: "Immediate treatment for torsades de pointes?", back: "Magnesium sulfate 2 g IV (avoid QTc-prolonging antiarrhythmics like amiodarone/procainamide)." },
+      { id: "ccf53", domain: 1, topic: "CV / ACS Warning", front: "P2Y12 inhibitor contraindicated in prior stroke/TIA?", back: "Prasugrel (boxed warning for ICH in prior stroke/TIA)." },
+      { id: "ccf54", domain: 1, topic: "Tox / CCB & BB", front: "High-dose insulin euglycemic therapy (HIET) dosing?", back: "1 unit/kg IV bolus + 1-10 units/kg/h infusion with dextrose and K+ monitoring." },
+      { id: "ccf55", domain: 1, topic: "Tox / TCA", front: "Antidote for TCA overdose with QRS >100 ms or hypotension?", back: "Sodium bicarbonate 1-2 mEq/kg IV bolus (target pH 7.45-7.55 and QRS narrowing)." },
+      { id: "ccf56", domain: 1, topic: "Tox / Toxic Alcohols", front: "Antidote for methanol or ethylene glycol poisoning?", back: "Fomepizole 15 mg/kg IV load, then 10 mg/kg q12h (+ hemodialysis if severe acidosis/AKI)." },
+      { id: "ccf57", domain: 1, topic: "Endocrine / Thyroid Storm", front: "Why must PTU be given >=1h BEFORE potassium iodide (SSKI)?", back: "To block new hormone synthesis first and prevent iodine from fueling thyroid hormone production (Jod-Basedow)." },
+      { id: "ccf58", domain: 1, topic: "Endocrine / SSC Glycemia", front: "SSC 2026 insulin initiation threshold and target BG?", back: "Initiate IV insulin at >=180 mg/dL; target 144-180 mg/dL (avoid 80-110 mg/dL)." },
+      { id: "ccf59", domain: 1, topic: "Prophylaxis / SSC VTE", front: "Preferred VTE prophylaxis agent in SSC 2026?", back: "LMWH (e.g., enoxaparin) over UFH unless contraindicated or severe renal failure." },
+      { id: "ccf60", domain: 1, topic: "Nutrition / Refeeding", front: "Key prevention for refeeding syndrome in malnourished ICU patients?", back: "Thiamine 100-300 mg IV before feeds, start 10-20 kcal/kg/day, and monitor/replete PO4, K+, Mg." },
+      { id: "ccf61", domain: 2, topic: "Practice Mgmt / Smart Pumps", front: "Top smart-pump safeguard against 10x vasopressor errors?", back: "Hard upper limits in DERS library + standardized single concentration + avoid basic-mode bypass." },
+      { id: "ccf62", domain: 2, topic: "Practice Mgmt / ABCDEF", front: "What does ABCDEF stand for in ICU Liberation?", back: "A: Pain; B: Both SAT/SBT; C: Choice of analgesia/sedation; D: Delirium; E: Early mobility; F: Family." },
+      { id: "ccf63", domain: 2, topic: "Practice Mgmt / NMBAs", front: "ISMP best practice for neuromuscular blockers in ICUs?", back: "Segregated storage in warning-labeled bins/kits, auxiliary paralyzing-agent labels, restricted ADC access." },
+      { id: "ccf64", domain: 2, topic: "Practice Mgmt / Transitions", front: "Top ICU medications to deprescribe at floor transfer?", back: "Unneeded stress ulcer prophylaxis (PPI/H2RA), ICU-started antipsychotics, and temporary midodrine." },
+      { id: "ccf65", domain: 2, topic: "Practice Mgmt / Y-Site", front: "Why must IV phenytoin never be Y-sited with D5W or pressors?", back: "Alkaline pH (~12) causes rapid precipitation in dextrose and with acidic drugs; use dedicated line + 0.9% NaCl flush." },
+      { id: "ccf66", domain: 2, topic: "Practice Mgmt / ECMO", front: "Drug properties predicting high ECMO circuit sequestration?", back: "High lipophilicity (logP) and high protein binding (e.g., fentanyl, midazolam, propofol, voriconazole)." },
+      { id: "ccf67", domain: 2, topic: "Practice Mgmt / SUP", front: "Primary indications for ICU stress ulcer prophylaxis?", back: "Mechanical ventilation >48 hours or coagulopathy (platelets <50k, INR >1.5, aPTT >2x), plus GI bleed history/TBI/burn." },
+      { id: "ccf68", domain: 3, topic: "EBM / NNT", front: "How are ARR and NNT calculated?", back: "ARR = Control Event Rate - Experimental Event Rate; NNT = 1 / ARR (always round up to whole patient)." },
+      { id: "ccf69", domain: 3, topic: "EBM / Non-Inferiority", front: "When is non-inferiority met?", back: "When the entire 95% CI of the treatment difference lies better than (does not cross) the prespecified non-inferiority margin." },
+      { id: "ccf70", domain: 3, topic: "EBM / Fragility Index", front: "What does a Fragility Index of 1 or 2 mean?", back: "Flipping just 1-2 patient outcomes reverses statistical significance (low robustness)." },
+      { id: "ccf71", domain: 3, topic: "EBM / Immortal Time Bias", front: "What causes immortal time bias in ICU cohort studies?", back: "Misclassifying pre-treatment survival time as 'treated' time when exposure begins after cohort entry." },
+      { id: "ccf72", domain: 3, topic: "EBM / MRSA Nasal PCR", front: "Primary stewardship value of negative MRSA nasal PCR in pneumonia?", back: "High Negative Predictive Value (>98%) at typical prevalence -> safely de-escalate empiric vancomycin." },
+      { id: "ccf73", domain: 3, topic: "EBM / VFDs", front: "Why use Ventilator-Free Days (VFDs) instead of mean vent days?", back: "Assigns 0 VFDs to deaths within 28 days, preventing early mortality from falsely shortening ventilator duration." },
+      { id: "ccf74", domain: 3, topic: "EBM / Skewed Data", front: "Appropriate summary & test for right-skewed ICU LOS?", back: "Median + IQR and nonparametric Mann-Whitney U (Wilcoxon rank-sum) test." },
+      { id: "ccf75", domain: 3, topic: "EBM / EFIC", front: "What is EFIC in cardiac arrest/trauma trials (21 CFR 50.24)?", back: "Exception From Informed Consent: requires IRB approval, community consultation, public disclosure, and prompt LAR notification." }
+    ];
+
+    const STORAGE_KEY = "bcccp_prep_state_v1";
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+
+    function defaultState() {
+      return { streak: 0, lastStudyDate: null, dailyGoal: 15, todayDate: todayStr(), todayAnswered: 0, questionStats: {}, flashcardStats: {} };
+    }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const st = Object.assign(defaultState(), JSON.parse(raw));
+        if (st.todayDate !== todayStr()) { st.todayDate = todayStr(); st.todayAnswered = 0; }
+        return st;
+      } catch (e) { return defaultState(); }
+    }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+    let state = loadState();
+
+    function updateSM2(rec, q) {
+      let ease = rec.ease || 2.5, reps = rec.reps || 0, interval = rec.interval || 0;
+      if (q < 3) { reps = 0; interval = 1; }
+      else { interval = reps === 0 ? 1 : reps === 1 ? 4 : Math.round(interval * ease); reps += 1; }
+      ease = Math.max(1.3, ease + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)));
+      const d = new Date(); d.setDate(d.getDate() + interval);
+      return { ...rec, ease: Number(ease.toFixed(2)), reps, interval, due: d.toISOString().slice(0, 10) };
+    }
+    const isDue = r => !r || !r.due || r.due <= todayStr();
+
+    function recordDailyActivity() {
+      const t = todayStr();
+      if (state.lastStudyDate !== t) {
+        const diff = state.lastStudyDate ? Math.round((new Date(t) - new Date(state.lastStudyDate)) / 86400000) : 0;
+        state.streak = diff === 1 ? state.streak + 1 : 1;
+        state.lastStudyDate = t;
+      }
+      state.todayAnswered += 1;
+      saveState();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.remove("hidden");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+
+    const tabs = ["hub", "practice", "flashcards", "lab", "resources"];
+    function switchTab(target) {
+      tabs.forEach(t => document.getElementById(`view-${t}`).classList.toggle("hidden", t !== target));
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === target;
+        if (btn.closest("nav")) {
+          btn.className = active
+            ? "tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition bg-white text-slate-900 shadow-sm"
+            : "tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition text-slate-600 hover:text-slate-900";
+        } else {
+          btn.className = active
+            ? "tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-rose-700 font-semibold nav-label"
+            : "tab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-500 nav-label";
+        }
+      });
+      if (target === "hub") renderHub();
+      if (target === "flashcards") renderFlashcard();
+    }
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+    let domainChartInstance = null;
+    function getDomainStats(dId) {
+      const qs = QUESTIONS.filter(q => q.domain === dId);
+      let attempts = 0, correct = 0;
+      qs.forEach(q => { const s = state.questionStats[q.id]; if (s) { attempts += s.attempts || 0; correct += s.correct || 0; } });
+      return { attempts, correct, pct: attempts ? Math.round((correct / attempts) * 100) : 0, totalQ: qs.length };
+    }
+
+    function renderHub() {
+      document.getElementById("header-streak").textContent = `${state.streak}d`;
+      document.getElementById("stat-today").textContent = state.todayAnswered;
+      document.getElementById("stat-goal").textContent = state.dailyGoal;
+      document.getElementById("goal-bar").style.width = `${Math.min(100, Math.round((state.todayAnswered / Math.max(1, state.dailyGoal)) * 100))}%`;
+
+      const dueQs = QUESTIONS.filter(q => isDue(state.questionStats[q.id])).length;
+      document.getElementById("stat-due").textContent = dueQs;
+      document.getElementById("daily-queue-count").textContent = Math.min(10, Math.max(5, dueQs));
+
+      let att = 0, corr = 0;
+      Object.values(state.questionStats).forEach(s => { att += s.attempts || 0; corr += s.correct || 0; });
+      document.getElementById("stat-accuracy").textContent = att ? `${Math.round((corr / att) * 100)}%` : "\u2014";
+
+      const metrics = DOMAINS.map(d => ({ ...d, ...getDomainStats(d.id) }));
+      document.getElementById("domain-cards-list").innerHTML = metrics.map(d => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-slate-900 truncate">D${d.id}: ${d.short} (${d.weight}%)</div>
+            <div class="text-[11px] text-slate-500">${d.totalQ} cases &bull; Accuracy: <span class="font-bold ${d.pct >= 75 ? 'text-rose-600' : 'text-amber-600'}">${d.attempts ? d.pct + '%' : 'Unassessed'}</span></div>
+          </div>
+          <button data-drill-domain="${d.id}" class="drill-btn shrink-0 px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-emerald-500 text-xs font-semibold text-rose-700">Drill</button>
+        </div>
+      `).join("");
+      document.querySelectorAll(".drill-btn").forEach(b => b.addEventListener("click", () => {
+        switchTab("practice");
+        document.getElementById("select-mode").value = "domain";
+        document.getElementById("select-domain").value = b.dataset.drillDomain;
+        document.getElementById("select-length").value = "all";
+        startSession();
+      }));
+
+      const ctx = document.getElementById("domainChart").getContext("2d");
+      if (domainChartInstance) domainChartInstance.destroy();
+      domainChartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: metrics.map(d => `D${d.id}: ${d.short}`),
+          datasets: [
+            { label: "Your Accuracy (%)", data: metrics.map(d => d.pct), backgroundColor: metrics.map(d => d.pct >= 75 ? "rgba(5, 150, 105, 0.85)" : "rgba(245, 158, 11, 0.8)"), borderRadius: 6 },
+            { label: "BPS Exam Weight (%)", data: metrics.map(d => d.weight), backgroundColor: "rgba(99, 102, 241, 0.35)", borderColor: "rgba(99, 102, 241, 0.8)", borderWidth: 1, borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100, ticks: { callback: v => v + "%" } } } }
+      });
+    }
+
+    // ==================== PRACTICE ENGINE ====================
+    let autoCoverEnabled = true, qPaceInterval = null;
+    let session = { mode: "adaptive", queue: [], index: 0, selectedOption: null, answered: false, results: [], highlightMode: false, coverOptions: true, struckOptions: new Set(), timerInterval: null, secondsRemaining: 0, totalSeconds: 0, qStartTime: Date.now(), usedCoverThisQ: false, optOrder: [0, 1, 2, 3], tvFocusIdx: 0 };
+
+    function startSession() {
+      clearInterval(session.timerInterval);
+      const mode = document.getElementById("select-mode").value;
+      const dVal = document.getElementById("select-domain").value;
+      const lVal = document.getElementById("select-length").value;
+      let pool = dVal === "all" ? [...QUESTIONS] : QUESTIONS.filter(q => q.domain === Number(dVal));
+
+      if (mode === "adaptive") {
+        pool.sort((a, b) => {
+          const da = isDue(state.questionStats[a.id]) ? 0 : 1, db = isDue(state.questionStats[b.id]) ? 0 : 1;
+          return da !== db ? da - db : (state.questionStats[a.id]?.correct || 0) - (state.questionStats[b.id]?.correct || 0);
+        });
+      } else { pool.sort(() => Math.random() - 0.5); }
+
+      const queue = pool.slice(0, lVal === "all" ? pool.length : Math.min(pool.length, Number(lVal)));
+      session = { mode, queue, index: 0, selectedOption: null, answered: false, results: [], highlightMode: false, coverOptions: true, struckOptions: new Set(), timerInterval: null, secondsRemaining: queue.length * 90, totalSeconds: queue.length * 90, qStartTime: Date.now(), usedCoverThisQ: false };
+
+      document.getElementById("session-summary").classList.add("hidden");
+      document.getElementById("question-container").classList.remove("hidden");
+      const banner = document.getElementById("bps-banner");
+      if (mode === "bps") {
+        banner.classList.remove("hidden");
+        document.getElementById("timer-readout").textContent = formatTime(session.secondsRemaining);
+        session.timerInterval = setInterval(() => {
+          session.secondsRemaining -= 1;
+          document.getElementById("timer-readout").textContent = formatTime(Math.max(0, session.secondsRemaining));
+          const el = session.totalSeconds - session.secondsRemaining;
+          document.getElementById("pace-readout").textContent = `${Math.round(el / Math.max(1, session.results.length))}s/q`;
+          if (session.secondsRemaining <= 0) { clearInterval(session.timerInterval); finishSession(); }
+        }, 1000);
+      } else { banner.classList.add("hidden"); }
+      renderQuestion();
+    }
+
+    const formatTime = s => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+
+    function renderQuestion() {
+      const q = session.queue[session.index];
+      session.selectedOption = null; session.answered = false; session.struckOptions = new Set(); session.qStartTime = Date.now();
+      session.optOrder = [0, 1, 2, 3];
+      for (let i = session.optOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [session.optOrder[i], session.optOrder[j]] = [session.optOrder[j], session.optOrder[i]];
+      }
+      session.tvFocusIdx = 0;
+      session.coverOptions = autoCoverEnabled && session.mode !== "bps";
+      session.usedCoverThisQ = session.coverOptions;
+      clearInterval(qPaceInterval);
+      const paceEl = document.getElementById("live-q-pace");
+      if (paceEl) {
+        paceEl.textContent = "0s / 90s target";
+        paceEl.className = "font-mono font-bold text-indigo-700";
+        qPaceInterval = setInterval(() => {
+          if (session.answered) return;
+          const sec = Math.round((Date.now() - session.qStartTime) / 1000);
+          paceEl.textContent = `${sec}s / 90s target`;
+          paceEl.className = sec > 90 ? "font-mono font-bold text-rose-600" : "font-mono font-bold text-indigo-700";
+        }, 1000);
+      }
+
+      document.getElementById("q-progress-pill").textContent = `Question ${session.index + 1} of ${session.queue.length}`;
+      document.getElementById("q-domain-pill").textContent = `Domain ${q.domain}`;
+      document.getElementById("q-topic-pill").textContent = q.topic;
+
+      const stemEl = document.getElementById("q-stem");
+      stemEl.innerHTML = q.stem.split(" ").map(w => `<span class="stem-word rounded px-0.5">${w}</span>`).join(" ");
+      stemEl.querySelectorAll(".stem-word").forEach(sp => sp.addEventListener("click", () => { if (session.highlightMode) sp.classList.toggle("stem-highlight"); }));
+
+      renderOptions();
+      document.getElementById("btn-submit-answer").disabled = true;
+      document.getElementById("btn-submit-answer").classList.remove("hidden");
+      document.getElementById("btn-next-question").classList.add("hidden");
+      document.getElementById("rationale-panel").classList.add("hidden");
+    }
+
+    function renderOptions() {
+      const q = session.queue[session.index], optsEl = document.getElementById("q-options"), letters = ["A", "B", "C", "D"];
+      if (session.coverOptions && !session.answered) {
+        optsEl.innerHTML = `<div class="p-6 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-center space-y-2"><div class="text-sm font-bold text-slate-700">Options Covered (Active Recall)</div><p class="text-xs text-slate-500">Predict your pharmacotherapy answer before revealing A&ndash;D.</p><button id="btn-reveal-covered" class="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">Reveal Options</button></div>`;
+        document.getElementById("btn-reveal-covered").addEventListener("click", () => { session.coverOptions = false; renderOptions(); });
+        return;
+      }
+      const shuffledCorrect = session.optOrder.indexOf(q.correct);
+      optsEl.innerHTML = session.optOrder.map((origIdx, idx) => {
+        const txt = q.options[origIdx], sel = session.selectedOption === idx, struck = session.struckOptions.has(idx), isTvFocus = tvMode && !session.answered && session.tvFocusIdx === idx;
+        let cls = "border-slate-200 hover:border-rose-400 bg-white";
+        if (session.answered) {
+          if (idx === shuffledCorrect) cls = "border-emerald-500 bg-rose-50";
+          else if (sel && idx !== shuffledCorrect) cls = "border-rose-400 bg-rose-50";
+          else cls = "border-slate-200 bg-slate-50 opacity-75";
+        } else if (sel) cls = "border-emerald-600 bg-rose-50 ring-2 ring-emerald-500/20";
+        return `<div class="flex items-stretch gap-2"><button data-opt-idx="${idx}" class="opt-btn flex-1 text-left p-3.5 rounded-xl border transition flex items-start gap-3 ${cls} ${isTvFocus ? 'tv-focus' : ''}" ${session.answered ? "disabled" : ""}><span class="w-6 h-6 rounded-md text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${sel ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700'}">${letters[idx]}</span><span class="text-sm text-slate-800 leading-snug ${struck ? 'option-struck' : ''}">${txt}</span></button>${!session.answered ? `<button data-strike-idx="${idx}" class="strike-btn px-2.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-400 hover:text-slate-700" title="Strikeout"><i data-lucide="strikethrough" class="w-4 h-4"></i></button>` : ""}</div>`;
+      }).join("");
+      lucide.createIcons();
+      optsEl.querySelectorAll(".opt-btn").forEach(b => b.addEventListener("click", () => {
+        session.selectedOption = Number(b.dataset.optIdx);
+        document.getElementById("btn-submit-answer").disabled = false;
+        if (tvMode && !session.answered) {
+          document.getElementById("btn-submit-answer").click();
+          const nxt = document.getElementById("btn-next-question");
+          if (nxt && !nxt.classList.contains("hidden")) { nxt.scrollIntoView({ behavior: "smooth", block: "center" }); nxt.focus(); }
+        } else { renderOptions(); }
+      }));
+      optsEl.querySelectorAll(".strike-btn").forEach(b => b.addEventListener("click", () => { const i = Number(b.dataset.strikeIdx); session.struckOptions.has(i) ? session.struckOptions.delete(i) : session.struckOptions.add(i); renderOptions(); }));
+    }
+
+    document.getElementById("btn-auto-cover").addEventListener("click", () => {
+      autoCoverEnabled = !autoCoverEnabled;
+      const b = document.getElementById("btn-auto-cover");
+      b.innerHTML = `<i data-lucide="shield" class="w-3.5 h-3.5"></i> Auto-Cover: ${autoCoverEnabled ? "ON" : "OFF"}`;
+      b.className = autoCoverEnabled
+        ? "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-emerald-500 bg-rose-50 text-xs font-semibold text-emerald-800 transition"
+        : "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-100 transition";
+      lucide.createIcons();
+      if (!session.answered) { session.coverOptions = autoCoverEnabled; if (autoCoverEnabled) session.usedCoverThisQ = true; renderOptions(); }
+      showToast(autoCoverEnabled ? "Auto-Cover ON: predict before viewing A-D." : "Auto-Cover OFF.");
+    });
+
+    document.getElementById("btn-toggle-highlight").addEventListener("click", () => {
+      session.highlightMode = !session.highlightMode;
+      showToast(session.highlightMode ? "Highlight mode ON: click words in stem." : "Highlight mode OFF.");
+    });
+    document.getElementById("btn-cover-options").addEventListener("click", () => { session.coverOptions = !session.coverOptions; renderOptions(); });
+
+    document.getElementById("btn-submit-answer").addEventListener("click", () => {
+      if (session.selectedOption === null || session.answered) return;
+      const q = session.queue[session.index], shuffledCorrect = session.optOrder.indexOf(q.correct), isCorrect = session.selectedOption === shuffledCorrect, timeSec = Math.round((Date.now() - session.qStartTime) / 1000);
+      session.answered = true;
+      session.results.push({ qId: q.id, domain: q.domain, correct: isCorrect, timeSec, usedStrike: session.struckOptions.size > 0, usedCover: session.usedCoverThisQ });
+      const prev = state.questionStats[q.id] || { ease: 2.5, interval: 0, reps: 0, attempts: 0, correct: 0 };
+      prev.attempts = (prev.attempts || 0) + 1;
+      if (isCorrect) prev.correct = (prev.correct || 0) + 1;
+      state.questionStats[q.id] = updateSM2(prev, isCorrect ? 4 : 1);
+      recordDailyActivity();
+
+      if (session.mode === "bps") {
+        if (session.index + 1 < session.queue.length) { session.index += 1; renderQuestion(); }
+        else finishSession();
+        return;
+      }
+      renderOptions();
+      document.getElementById("btn-submit-answer").classList.add("hidden");
+      document.getElementById("btn-next-question").classList.remove("hidden");
+      document.getElementById("btn-next-question").textContent = session.index + 1 < session.queue.length ? "Next Question \u2192" : "View Summary \u2192";
+      const v = document.getElementById("rationale-verdict");
+      v.className = isCorrect ? "p-4 rounded-xl border border-emerald-300 bg-rose-50 text-rose-900 text-sm font-semibold" : "p-4 rounded-xl border border-rose-300 bg-rose-50 text-rose-900 text-sm font-semibold";
+      v.textContent = isCorrect ? `Correct! (${timeSec}s)` : `Incorrect (${timeSec}s) \u2014 Answer: ${["A","B","C","D"][shuffledCorrect]}. ${q.options[q.correct]}`;
+      document.getElementById("rationale-explanation").textContent = q.rationale;
+      document.getElementById("rationale-source").textContent = `Reference: ${q.source}`;
+      document.getElementById("rationale-distractors").textContent = q.distractors;
+      document.getElementById("rationale-anchor").textContent = q.anchor;
+      document.getElementById("rationale-panel").classList.remove("hidden");
+    });
+
+    document.querySelectorAll(".sm2-btn").forEach(b => b.addEventListener("click", () => {
+      const q = session.queue[session.index];
+      state.questionStats[q.id] = updateSM2(state.questionStats[q.id] || {}, Number(b.dataset.sm2));
+      saveState(); showToast(`Scheduled in ${state.questionStats[q.id].interval} day(s).`);
+      if (session.index + 1 < session.queue.length) { session.index += 1; renderQuestion(); } else finishSession();
+    }));
+
+    document.getElementById("btn-next-question").addEventListener("click", () => {
+      if (session.index + 1 < session.queue.length) { session.index += 1; renderQuestion(); } else finishSession();
+    });
+
+    function finishSession() {
+      clearInterval(session.timerInterval);
+      document.getElementById("question-container").classList.add("hidden");
+      document.getElementById("bps-banner").classList.add("hidden");
+      document.getElementById("session-summary").classList.remove("hidden");
+      const total = session.results.length, corr = session.results.filter(r => r.correct).length;
+      const avgSec = total ? Math.round(session.results.reduce((s, r) => s + r.timeSec, 0) / total) : 0;
+      const strikePct = total ? Math.round((session.results.filter(r => r.usedStrike).length / total) * 100) : 0;
+      const coverPct = total ? Math.round((session.results.filter(r => r.usedCover).length / total) * 100) : 0;
+      document.getElementById("summary-score").textContent = `${total ? Math.round((corr / total) * 100) : 0}%`;
+      document.getElementById("summary-subtitle").textContent = `${corr} of ${total} correct \u2022 Avg pace: ${avgSec}s/q (target \u226490s) \u2022 Used Cover: ${coverPct}% \u2022 Used Strikeout: ${strikePct}%`;
+      const byD = {};
+      session.results.forEach(r => { if (!byD[r.domain]) byD[r.domain] = { c: 0, t: 0 }; byD[r.domain].t++; if (r.correct) byD[r.domain].c++; });
+      document.getElementById("summary-domain-breakdown").innerHTML = Object.entries(byD).map(([id, v]) => {
+        const d = DOMAINS.find(x => x.id === Number(id)), p = Math.round((v.c / v.t) * 100);
+        return `<div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><div class="text-xs font-bold text-slate-600">D${d.id}: ${d.short}</div><div class="text-lg font-extrabold ${p >= 75 ? 'text-rose-600' : 'text-amber-600'}">${v.c}/${v.t} (${p}%)</div></div>`;
+      }).join("");
+      const missed = session.results.filter(r => !r.correct);
+      document.getElementById("summary-review-list").innerHTML = missed.length === 0
+        ? `<div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-sm font-semibold text-emerald-800">Clean sweep! Zero missed items.</div>`
+        : missed.map(m => { const q = QUESTIONS.find(x => x.id === m.qId); return `<div class="p-4 rounded-xl border border-rose-200 bg-rose-50/40 space-y-1"><div class="text-sm font-bold text-slate-900">${q.stem}</div><div class="text-xs font-semibold text-rose-700">Correct: ${q.options[q.correct]}</div><div class="text-xs text-slate-700">${q.rationale}</div></div>`; }).join("");
+    }
+
+    document.getElementById("btn-launch-session").addEventListener("click", startSession);
+    document.getElementById("btn-summary-restart").addEventListener("click", startSession);
+    document.getElementById("btn-summary-hub").addEventListener("click", () => switchTab("hub"));
+    document.getElementById("btn-start-daily").addEventListener("click", () => { switchTab("practice"); document.getElementById("select-mode").value = "adaptive"; document.getElementById("select-domain").value = "all"; document.getElementById("select-length").value = "10"; startSession(); });
+    document.getElementById("btn-start-bps").addEventListener("click", () => { switchTab("practice"); document.getElementById("select-mode").value = "bps"; document.getElementById("select-domain").value = "all"; document.getElementById("select-length").value = "15"; startSession(); });
+    document.getElementById("quick-flashcards").addEventListener("click", () => switchTab("flashcards"));
+    document.getElementById("quick-practice").addEventListener("click", () => { switchTab("practice"); startSession(); });
+    document.getElementById("quick-lab").addEventListener("click", () => switchTab("lab"));
+
+    // ==================== FLASHCARDS ====================
+    let fcIndex = 0, fcDeck = [...FLASHCARDS];
+    function filterFlashcards() {
+      const f = document.getElementById("fc-filter").value;
+      fcDeck = f === "due" ? FLASHCARDS.filter(c => isDue(state.flashcardStats[c.id])) : f === "all" ? [...FLASHCARDS] : FLASHCARDS.filter(c => c.category === f);
+      if (fcDeck.length === 0) fcDeck = [...FLASHCARDS];
+      fcIndex = 0; renderFlashcard();
+    }
+    function renderFlashcard() {
+      const card = fcDeck[fcIndex % fcDeck.length];
+      document.getElementById("fc-inner").classList.remove("is-flipped");
+      document.getElementById("fc-index").textContent = (fcIndex % fcDeck.length) + 1;
+      document.getElementById("fc-total").textContent = fcDeck.length;
+      document.getElementById("fc-category").textContent = card.category;
+      document.getElementById("fc-front").textContent = card.front;
+      document.getElementById("fc-back").textContent = card.back;
+      document.getElementById("fc-ref").textContent = card.ref;
+    }
+    document.getElementById("fc-card-wrapper").addEventListener("click", () => document.getElementById("fc-inner").classList.toggle("is-flipped"));
+    document.getElementById("fc-filter").addEventListener("change", filterFlashcards);
+    document.querySelectorAll(".fc-rate-btn").forEach(b => b.addEventListener("click", () => {
+      const card = fcDeck[fcIndex % fcDeck.length];
+      state.flashcardStats[card.id] = updateSM2(state.flashcardStats[card.id] || {}, Number(b.dataset.fcRate));
+      saveState(); showToast(`Card scheduled in ${state.flashcardStats[card.id].interval} day(s).`);
+      fcIndex = (fcIndex + 1) % fcDeck.length; renderFlashcard();
+    }));
+
+    // ==================== CLINICAL & EBM LAB ====================
+    function calcABG() {
+      const ph = Number(document.getElementById("abg-ph").value) || 7.40;
+      const co2 = Number(document.getElementById("abg-co2").value) || 40;
+      const hco3 = Number(document.getElementById("abg-hco3").value) || 24;
+      const comp = (ph >= 7.35 && ph <= 7.45 && (co2 < 35 || co2 > 45 || hco3 < 22 || hco3 > 26));
+      let primary = "Normal Acid-Base Balance", detail = "pH, PaCO2, and HCO3- are within reference ranges.";
+      if (ph < 7.40 && (hco3 < 22 || co2 > 45)) {
+        if (hco3 < 22 && (ph < 7.35 || co2 < 35)) {
+          const expCo2 = 1.5 * hco3 + 8;
+          primary = (comp ? "Compensated" : "Uncompensated/Partial") + " Metabolic Acidosis";
+          detail = `Winter's expected PaCO2: ${(expCo2 - 2).toFixed(0)}-${(expCo2 + 2).toFixed(0)} mmHg (measured: ${co2}).`;
+        } else {
+          primary = (comp ? "Compensated" : "Uncompensated") + " Respiratory Acidosis";
+          detail = "Elevated PaCO2 driving acidemia.";
+        }
+      } else if (ph > 7.40 && (hco3 > 26 || co2 < 35)) {
+        if (hco3 > 26 && (ph > 7.45 || co2 > 45)) {
+          primary = (comp ? "Compensated" : "Uncompensated") + " Metabolic Alkalosis";
+          detail = "Elevated HCO3- with compensatory CO2 retention.";
+        } else {
+          primary = (comp ? "Compensated" : "Uncompensated") + " Respiratory Alkalosis";
+          detail = "Low PaCO2 driving alkalemia.";
+        }
+      }
+      document.getElementById("res-abg-interp").textContent = primary;
+      document.getElementById("res-abg-detail").textContent = detail;
+    }
+    function calcCG() {
+      const age = Math.max(18, Number(document.getElementById("cg-age").value) || 65);
+      const wt = Math.max(20, Number(document.getElementById("cg-wt").value) || 70);
+      const scr = Math.max(0.2, Number(document.getElementById("cg-scr").value) || 1.0);
+      const sex = Number(document.getElementById("cg-sex").value) || 1;
+      const crcl = (((140 - age) * wt) / (72 * scr)) * sex;
+      document.getElementById("res-cg").textContent = `${crcl.toFixed(1)} mL/min`;
+    }
+    function calcEBM() {
+      const cer = Math.max(0, Number(document.getElementById("ebm-cer").value) || 0) / 100;
+      const eer = Math.max(0, Number(document.getElementById("ebm-eer").value) || 0) / 100;
+      const arr = Math.abs(cer - eer), rrr = cer > 0 ? (arr / cer) : 0, nnt = arr > 0 ? (1 / arr) : 0;
+      document.getElementById("res-arr").textContent = `${(arr * 100).toFixed(1)}%`;
+      document.getElementById("res-rrr").textContent = `${(rrr * 100).toFixed(1)}%`;
+      document.getElementById("res-nnt").textContent = arr > 0 ? `${Math.round(nnt)}` : "\u2014";
+    }
+    document.querySelectorAll(".abg-input").forEach(i => i.addEventListener("input", calcABG));
+    document.querySelectorAll(".cg-input").forEach(i => i.addEventListener("input", calcCG));
+    document.querySelectorAll(".ebm-input").forEach(i => i.addEventListener("input", calcEBM));
+    document.getElementById("btn-load-abg-bps").addEventListener("click", () => {
+      document.getElementById("abg-ph").value = 7.45;
+      document.getElementById("abg-co2").value = 55;
+      document.getElementById("abg-hco3").value = 40;
+      calcABG();
+      showToast("Loaded BPS NG-suction case (Compensated Metabolic Alkalosis).");
+    });
+
+    // ==================== SETTINGS ====================
+    document.getElementById("btn-settings").addEventListener("click", () => { document.getElementById("input-daily-goal").value = state.dailyGoal; document.getElementById("reset-confirm-box").classList.add("hidden"); document.getElementById("settings-modal").classList.remove("hidden"); });
+    document.getElementById("btn-close-settings").addEventListener("click", () => { state.dailyGoal = Math.max(5, Math.min(100, Number(document.getElementById("input-daily-goal").value) || 15)); saveState(); renderHub(); document.getElementById("settings-modal").classList.add("hidden"); });
+    document.getElementById("btn-export-json").addEventListener("click", () => { const b = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }); const u = URL.createObjectURL(b); const a = document.createElement("a"); a.href = u; a.download = `bcccp_prep_${todayStr()}.json`; a.click(); URL.revokeObjectURL(u); showToast("Progress exported."); });
+    document.getElementById("btn-reset-progress").addEventListener("click", () => document.getElementById("reset-confirm-box").classList.remove("hidden"));
+    document.getElementById("btn-cancel-reset").addEventListener("click", () => document.getElementById("reset-confirm-box").classList.add("hidden"));
+    document.getElementById("btn-confirm-reset").addEventListener("click", () => { state = defaultState(); saveState(); renderHub(); document.getElementById("settings-modal").classList.add("hidden"); showToast("Progress reset."); });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      renderHub();
+      calcABG();
+      calcCG();
+      calcEBM();
+      startSession();
+    });
+
+    // ==================== TV / TREADMILL MODE & REMOTE SHORTCUTS ====================
+    let tvMode = false;
+    function toggleTvMode() {
+      tvMode = !tvMode;
+      document.body.classList.toggle("tv-mode", tvMode);
+      const b = document.getElementById("btn-tv-mode");
+      if (b) {
+        b.className = tvMode
+          ? "px-2.5 py-1 rounded-lg border border-sky-500 bg-sky-600 text-xs font-bold text-white transition"
+          : "px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition";
+        b.textContent = tvMode ? "Treadmill TV: ON" : "Treadmill TV";
+      }
+      if (tvMode && !session.answered && session.coverOptions) { session.coverOptions = false; }
+      renderOptions();
+      showToast(tvMode ? "Treadmill TV ON: Shuffled options, large text, D-pad Up/Down + Enter." : "Treadmill TV OFF.");
+    }
+    const tvBtnEl = document.getElementById("btn-tv-mode");
+    if (tvBtnEl) tvBtnEl.addEventListener("click", toggleTvMode);
+
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+      const key = e.key.toLowerCase();
+      if (key === "t") { toggleTvMode(); return; }
+
+      const practiceVisible = !document.getElementById("view-practice").classList.contains("hidden");
+      const fcVisible = !document.getElementById("view-flashcards").classList.contains("hidden");
+
+      if (practiceVisible) {
+        if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !session.answered && !session.coverOptions) {
+          e.preventDefault();
+          const len = session.queue[session.index].options.length;
+          session.tvFocusIdx = e.key === "ArrowDown" ? (session.tvFocusIdx + 1) % len : (session.tvFocusIdx - 1 + len) % len;
+          session.selectedOption = session.tvFocusIdx;
+          document.getElementById("btn-submit-answer").disabled = false;
+          renderOptions();
+        } else if (["1", "2", "3", "4"].includes(key) && !session.answered && !session.coverOptions) {
+          const idx = Number(key) - 1;
+          if (idx < session.queue[session.index].options.length) {
+            session.tvFocusIdx = idx;
+            session.selectedOption = idx;
+            document.getElementById("btn-submit-answer").disabled = false;
+            renderOptions();
+          }
+        } else if (e.key === "Enter" || e.key === " ") {
+          if (session.coverOptions && !session.answered) {
+            e.preventDefault();
+            session.coverOptions = false;
+            if (typeof updateCoverBtnUI === "function") updateCoverBtnUI();
+            renderOptions();
+          } else if (!session.answered && session.selectedOption !== null) {
+            e.preventDefault();
+            document.getElementById("btn-submit-answer").click();
+          } else if (session.answered) {
+            e.preventDefault();
+            document.getElementById("btn-next-question").click();
+          }
+        } else if (key === "n" || e.key === "ArrowRight") {
+          if (session.answered) document.getElementById("btn-next-question").click();
+        }
+      } else if (fcVisible) {
+        if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          document.getElementById("fc-inner").classList.toggle("is-flipped");
+        } else if (["1", "2", "3", "4"].includes(key)) {
+          const rates = [1, 3, 4, 5];
+          const btn = document.querySelector(`.fc-rate-btn[data-fc-rate="${rates[Number(key)-1]}"]`);
+          if (btn) btn.click();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
